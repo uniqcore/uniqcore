@@ -353,7 +353,7 @@ UQCore.Commands.Add('911p', Lang:t('commands.police_report'), { { name = 'messag
     if args[1] then message = table.concat(args, ' ') else message = Lang:t('commands.civilian_call') end
     local ped = GetPlayerPed(src)
     local coords = GetEntityCoords(ped)
-    local players = UQCore.Functions.GetQBPlayers()
+    local players = UQCore.Functions.GetUQPlayers()
     for _, v in pairs(players) do
         if v and v.PlayerData.job.type == 'leo' and v.PlayerData.job.onduty then
             local alertData = { title = Lang:t('commands.emergency_call'), coords = { x = coords.x, y = coords.y, z = coords.z }, description = message }

@@ -21,10 +21,10 @@ Used Car Sale for UQ-Core Framework :blue_car:
 
 
 ## Dependencies
-- [uq-core](https://github.com/uqcore-framework/uq-core)
-- [uq-garages](https://github.com/uqcore-framework/uq-garages) - Vehicle ownership
-- [uq-phone](https://github.com/uqcore-framework/uq-phone) - For the e-mail
-- [uq-logs](https://github.com/uqcore-framework/uq-logs) - Keep event logs
+- [uq-core](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-core)
+- [uq-garages](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-garages) - Vehicle ownership
+- [uq-phone](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-phone) - For the e-mail
+- [uq-logs](https://github.com/qbcore-framework/qb-logs) - Keep event logs
 
 ## Screenshots
 ![Put Vehicle On Sale](https://imgur.com/bzE9e3o.png)

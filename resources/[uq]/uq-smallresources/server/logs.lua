@@ -36,7 +36,7 @@ local Webhooks = {
     ['911'] = '',
     ['palert'] = '',
     ['house'] = '',
-    ['qbjobs'] = '',
+    ['uqjobs'] = '',
 }
 
 local colors = { -- https://www.spycolor.com/
@@ -83,7 +83,7 @@ RegisterNetEvent('uq-log:server:CreateLog', function(name, title, color, message
         logQueue[name][#logQueue[name] + 1] = { webhook = webHook, data = embedData }
 
         if #logQueue[name] >= 10 then
-            local postData = { username = 'QB Logs', embeds = {} }
+            local postData = { username = 'UQ Logs', embeds = {} }
 
             if tag then
                 postData.content = '@everyone'
@@ -129,7 +129,7 @@ Citizen.CreateThread(function()
             timer = 0
             for name, queue in pairs(logQueue) do
                 if #queue > 0 then
-                    local postData = { username = 'QB Logs', embeds = {} }
+                    local postData = { username = 'UQ Logs', embeds = {} }
                     for i = 1, #queue do
                         postData.embeds[#postData.embeds + 1] = queue[i].data[1]
                     end

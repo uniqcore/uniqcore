@@ -21,10 +21,10 @@ Spawn Selector for UQ-Core Framework :eagle:
 
 
 ## Dependencies
-- [uq-core](https://github.com/uqcore-framework/uq-core)
-- [uq-houses](https://github.com/uqcore-framework/uq-houses) - Lets player select the house
-- [uq-apartment](https://github.com/uqcore-framework/uq-apartment) - Lets player select the apartment
-- [uq-garages](https://github.com/uqcore-framework/uq-garages) - For house garages
+- [uq-core](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-core)
+- [uq-houses](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-houses) - Lets player select the house
+- [uq-apartment](https://github.com/qbcore-framework/qb-apartment) - Lets player select the apartment
+- [uq-garages](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-garages) - For house garages
 
 ## Screenshots
 ![Spawn selector](https://i.imgur.com/nz0mPGe.png)
@@ -46,7 +46,7 @@ ensure uq-garages
 ## Configuration
 An example to add spawn option
 ```
-QB.Spawns = {
+UQ.Spawns = {
     ["spawn1"] = { -- Needs to be unique
         coords = vector4(1.1, -1.1, 1.1, 180.0), -- Coords player will be spawned
         location = "spawn1", -- Needs to be unique

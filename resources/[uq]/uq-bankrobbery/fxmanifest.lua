@@ -1,4 +1,5 @@
 fx_version 'cerulean'
+provide 'qb-bankrobbery'
 game 'gta5'
 lua54 'yes'
 use_fxv2_oal 'yes'

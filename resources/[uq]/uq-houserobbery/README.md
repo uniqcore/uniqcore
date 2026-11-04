@@ -2,7 +2,7 @@
 House Robberies For UQ-Core
 
 ## Dependencies
-- [uq-minigames](https://github.com/uqcore-framework/uq-minigames)
+- [uq-minigames](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-minigames)
 
 # License
 

@@ -58,7 +58,7 @@ local grapeLocations = {
 }
 
 local function log(debugMessage)
-	print(('^6[^3qb-vineyard^6]^0 %s'):format(debugMessage))
+	print(('^6[^3uq-vineyard^6]^0 %s'):format(debugMessage))
 end
 
 local function CreateBlip()

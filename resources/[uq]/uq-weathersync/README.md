@@ -21,7 +21,7 @@ Synced weather and time for UQ-Core Framework :sunrise:
 
 
 ## Dependencies
-- [uq-core](https://github.com/uqcore-framework/uq-core)
+- [uq-core](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-core)
 
 ## Features
 - Syncs the weather for all players

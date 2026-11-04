@@ -20,13 +20,13 @@ Advanced Phone for UQ-Core Framework :iphone:
     along with this program.  If not, see <https://www.gnu.org/licenses/>
 
 ## Dependencies
-- [uq-core](https://github.com/uqcore-framework/uq-core)
-- [uq-policejob](https://github.com/uqcore-framework/uq-policejob) - MEOS, handcuff check etc. 
-- [uq-crypto](https://github.com/uqcore-framework/uq-crypto) - Crypto currency trading 
-- [uq-lapraces](https://github.com/uqcore-framework/uq-lapraces) - Creating routes and racing 
-- [uq-houses](https://github.com/uqcore-framework/uq-houses) - House and Key Management App
-- [uq-garages](https://github.com/uqcore-framework/uq-garages) - For Garage App
-- [uq-banking](https://github.com/uqcore-framework/uq-banking) - For Banking App
+- [uq-core](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-core)
+- [uq-policejob](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-policejob) - MEOS, handcuff check etc. 
+- [uq-crypto](https://github.com/qbcore-framework/qb-crypto) - Crypto currency trading 
+- [uq-lapraces](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-lapraces) - Creating routes and racing 
+- [uq-houses](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-houses) - House and Key Management App
+- [uq-garages](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-garages) - For Garage App
+- [uq-banking](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-banking) - For Banking App
 - [screenshot-basic](https://github.com/citizenfx/screenshot-basic) - For Taking Photos
 - A Webhook for hosting photos (Discord or Imgur can provide this)
 

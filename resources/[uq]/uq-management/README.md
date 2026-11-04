@@ -4,12 +4,12 @@
 - Allows for multiple boss menu locations!
 
 ## Dependencies
-- [uq-core](https://github.com/uqcore-framework/uq-core)
-- [uq-smallresources](https://github.com/uqcore-framework/uq-smallresources) (For the Logs)
-- [uq-input](https://github.com/uqcore-framework/uq-input)
-- [uq-menu](https://github.com/uqcore-framework/uq-menu)
-- [uq-inventory](https://github.com/uqcore-framework/uq-inventory)
-- [uq-clothing](https://github.com/uqcore-framework/uq-clothing)
+- [uq-core](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-core)
+- [uq-smallresources](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-smallresources) (For the Logs)
+- [uq-input](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-input)
+- [uq-menu](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-menu)
+- [uq-inventory](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-inventory)
+- [uq-clothing](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-clothing)
 
 # License
 

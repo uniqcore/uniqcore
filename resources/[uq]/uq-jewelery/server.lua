@@ -9,7 +9,7 @@ local flags = {}
 
 UQCore.Functions.CreateCallback('uq-jewellery:server:getCops', function(source, cb)
     local amount = 0
-    for _, v in pairs(UQCore.Functions.GetQBPlayers()) do
+    for _, v in pairs(UQCore.Functions.GetUQPlayers()) do
         if (v.PlayerData.job.name == 'police' or v.PlayerData.job.type == 'leo') and v.PlayerData.job.onduty then
             amount = amount + 1
         end

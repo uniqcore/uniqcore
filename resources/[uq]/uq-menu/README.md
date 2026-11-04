@@ -16,14 +16,14 @@ This is a modified version of **[NH Context](https://forum.cfx.re/t/no-longer-su
 | params.isAction? | Whether the event is a function | boolean | false |
 | params.isServer? | Whether the event is the name of a server event | boolean | false |
 | params.isCommand? | Whether the event is the name of command | boolean | false |
-| params.isQBCommand? | Whether the event is the name of a uqcore command | boolean | false |
+| params.isUQCommand? | Whether the event is the name of a uqcore command | boolean | false |
 | params.args? | Arguments for the events/commans/function | table | nil |
 
 
 # Examples
 
 ```LUA
-RegisterCommand("qbmenutest", function(source, args, raw)
+RegisterCommand("uqmenutest", function(source, args, raw)
     exports["uq-menu"]:openMenu({
         {
             header = "Main Title",

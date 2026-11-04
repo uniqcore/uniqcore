@@ -1,3 +1,29 @@
+## UniqCore example server.cfg (excerpt) - merge with your own config
+
+endpoint_add_tcp "0.0.0.0:30120"
+endpoint_add_udp "0.0.0.0:30120"
+set mysql_connection_string "mysql://user:password@localhost/uniqcore?charset=utf8mb4"
+
+sv_hostname "My UniqCore Server"
+sv_maxclients 48
+set onesync on
+sets locale "en-US"
+
+## Required libraries (order matters)
 ensure oxmysql
+ensure PolyZone
+ensure progressbar
+ensure menuv
+ensure pma-voice            # optional
+
+## Core first, then everything else
 ensure uq-core
+ensure uq-loading
+ensure uq-multicharacter
+ensure uq-spawn
 ensure [uq]
+
+## Permissions
+add_ace group.admin command allow
+add_ace group.admin uqadmin.join allow     # allowed to join while the server is closed
+add_principal group.admin identifier.license:YOUR_LICENSE_HERE   # replace with your own license identifier

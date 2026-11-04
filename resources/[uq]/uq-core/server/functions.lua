@@ -120,10 +120,10 @@ function UQCore.Functions.GetPlayers()
     return sources
 end
 
----Will return an array of QB Player class instances
+---Will return an array of UQ Player class instances
 ---unlike the GetPlayers() wrapper which only returns IDs
 ---@return table
-function UQCore.Functions.GetQBPlayers()
+function UQCore.Functions.GetUQPlayers()
     return UQCore.Players
 end
 
@@ -737,3 +737,6 @@ for functionName, func in pairs(UQCore.Functions) do
         exports(functionName, func)
     end
 end
+
+-- Legacy alias (QBCore name) kept for third-party scripts
+UQCore.Functions.GetQBPlayers = UQCore.Functions.GetUQPlayers

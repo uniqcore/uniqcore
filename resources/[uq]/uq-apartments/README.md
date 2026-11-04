@@ -21,12 +21,12 @@ Apartments System for UQ-Core Framework :office:
 
 
 ## Dependencies
-- [uq-core](https://github.com/uqcore-framework/uq-core)
-- [uq-clothing](https://github.com/uqcore-framework/uq-clothing) - To save outfits
-- [uq-houses](https://github.com/uqcore-framework/uq-houses) - House logic
-- [uq-interior](https://github.com/uqcore-framework/uq-interior) - Interior logic
-- [uq-weathersync](https://github.com/uqcore-framework/uq-weathersync) - To desync weather while inside
-- [uq-spawn](https://github.com/uqcore-framework/uq-spawn) - To spawn the player at apartment if last location was in apartment
+- [uq-core](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-core)
+- [uq-clothing](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-clothing) - To save outfits
+- [uq-houses](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-houses) - House logic
+- [uq-interior](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-interior) - Interior logic
+- [uq-weathersync](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-weathersync) - To desync weather while inside
+- [uq-spawn](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-spawn) - To spawn the player at apartment if last location was in apartment
 
 ## Screenshots
 ![Inside Apartment](https://i.imgur.com/mp3XL4Y.jpg)

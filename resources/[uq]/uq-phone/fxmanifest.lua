@@ -1,4 +1,5 @@
 fx_version 'bodacious'
+provide 'qb-phone'
 game 'gta5'
 lua54 'yes'
 author 'Kakarot'

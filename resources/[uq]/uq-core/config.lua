@@ -106,7 +106,7 @@ UQCore.Config.Player.PlayerDefaults = {
 }
 
 UQCore.Config.Server = {}                                    -- General server config
-UQCore.Config.Server.Closed = false                          -- Set server closed (no one can join except people with ace permission 'qbadmin.join')
+UQCore.Config.Server.Closed = false                          -- Set server closed (no one can join except people with ace permission 'uqadmin.join')
 UQCore.Config.Server.ClosedReason = 'Server Closed'          -- Reason message to display when people can't join the server
 UQCore.Config.Server.Uptime = 0                              -- Time the server has been up.
 UQCore.Config.Server.Whitelist = false                       -- Enable or disable whitelist on the server

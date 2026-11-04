@@ -7,6 +7,7 @@ description 'Core resource for the framework, contains all the core functionalit
 version '1.3.0'
 
 shared_scripts {
+    'shared/compat.lua',
     'config.lua',
     'shared/locale.lua',
     'locale/en.lua',

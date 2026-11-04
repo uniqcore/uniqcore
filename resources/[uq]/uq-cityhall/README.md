@@ -2,10 +2,10 @@
 City Services for UQ-Core Framework
 
 ## Dependencies
-- [uq-core](https://github.com/uqcore-framework/uq-core)
+- [uq-core](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-core)
 - [PolyZone](https://github.com/mkafrin/PolyZone) - For Interaction (DrawText and uq-target both require this)
 - [uq-target](https://github.com/BerkieBb/uq-target) - For Interaction (Optional)
-- [uq-phone](https://github.com/uqcore-framework/uq-phone) - For E-Mail
+- [uq-phone](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-phone) - For E-Mail
 
 ## Features
 - Ability to request birth certificate when lost

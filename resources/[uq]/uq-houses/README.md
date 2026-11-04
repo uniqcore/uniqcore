@@ -20,17 +20,17 @@ Real Estate for UQ-Core Framework :house_with_garden:
     along with this program.  If not, see <https://www.gnu.org/licenses/>
 
 ## Dependencies
-- [uq-core](https://github.com/uqcore-framework/uq-core)
-- [uq-radialmenu](https://github.com/uqcore-framework/uq-radialmenu) - For the menu in screenshots
-- [uq-anticheat](https://github.com/uqcore-framework/uq-anticheat) - Anti Cheat 
-- [uq-phone](https://github.com/uqcore-framework/uq-phone) - Houses app
-- [uq-multicharacter](https://github.com/uqcore-framework/uq-multicharacter) - Checking if player is inside after character chosen (You need to edit the lines if you don't use this)
-- [uq-garages](https://github.com/uqcore-framework/uq-garages) - House Garage
-- [uq-interior](https://github.com/uqcore-framework/uq-interior) - Necessary for house interiors
-- [uq-clothing](https://github.com/uqcore-framework/uq-clothing) - Outfits
-- [uq-weathersync](https://github.com/uqcore-framework/uq-weathersync) - Desync weather inside house
-- [uq-weed](https://github.com/uqcore-framework/uq-weed) - Weed plant
-- [uq-minigames](https://github.com/uqcore-framework/uq-minigames) - Skills
+- [uq-core](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-core)
+- [uq-radialmenu](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-radialmenu) - For the menu in screenshots
+- [uq-anticheat](https://github.com/qbcore-framework/qb-anticheat) - Anti Cheat 
+- [uq-phone](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-phone) - Houses app
+- [uq-multicharacter](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-multicharacter) - Checking if player is inside after character chosen (You need to edit the lines if you don't use this)
+- [uq-garages](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-garages) - House Garage
+- [uq-interior](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-interior) - Necessary for house interiors
+- [uq-clothing](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-clothing) - Outfits
+- [uq-weathersync](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-weathersync) - Desync weather inside house
+- [uq-weed](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-weed) - Weed plant
+- [uq-minigames](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-minigames) - Skills
 
 ## Screenshots
 ![Buy House](https://imgur.com/4eQnRqA.png)

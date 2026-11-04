@@ -2,8 +2,8 @@
 EMS Job and Death/Wound Logic for UQ-Core Framework :ambulance:
 
 ## Dependencies
-- [uq-core](https://github.com/uqcore-framework/uq-core) (Required)
-- [uq-phone](https://github.com/uqcore-framework/uq-phone) (Required)
+- [uq-core](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-core) (Required)
+- [uq-phone](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-phone) (Required)
 - [uq-target](https://github.com/BerkieBb/uq-target) (Optional)
 - [PolyZone](https://github.com/mkafrin/PolyZone) (Required)
 

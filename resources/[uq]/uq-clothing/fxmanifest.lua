@@ -1,4 +1,5 @@
 fx_version 'cerulean'
+provide 'qb-clothing'
 game 'gta5'
 lua54 'yes'
 author 'Kakarot'

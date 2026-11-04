@@ -20,16 +20,16 @@ Police Job for UQ-Core Framework :police_officer:
     along with this program.  If not, see <https://www.gnu.org/licenses/>
 
 ## Dependencies
-- [uq-core](https://github.com/uqcore-framework/uq-core)
-- [uq-bossmenu](https://github.com/uqcore-framework/uq-bossmenu)  (Deprecated) - For the boss menu
-- [uq-management](https://github.com/uqcore-framework/uq-management) (Replaces uq-bossmenu) - For the boss/gang menu
-- [uq-garages](https://github.com/uqcore-framework/uq-garages) - For the vehicle spawner
-- [uq-clothing](https://github.com/uqcore-framework/uq-clothing) - For the locker room
-- [uq-phone](https://github.com/uqcore-framework/uq-phone) - For the MEOS app and notifications etc.
-- [uq-log](https://github.com/uqcore-framework/uq-logs) - (Deprecated) - For logging certain events
-- [uq-smallresources](https://github.com/uqcore-framework/uq-smallresources) (Replaces uq-log) - uq-log was added to uq-smallresources
-- [uq-menu](https://github.com/uqcore-framework/uq-menu) - For the vehicle menus
-- [uq-input](https://github.com/uqcore-framework/uq-input) - For accessing evidence stashes
+- [uq-core](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-core)
+- [uq-bossmenu](https://github.com/qbcore-framework/qb-bossmenu)  (Deprecated) - For the boss menu
+- [uq-management](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-management) (Replaces uq-bossmenu) - For the boss/gang menu
+- [uq-garages](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-garages) - For the vehicle spawner
+- [uq-clothing](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-clothing) - For the locker room
+- [uq-phone](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-phone) - For the MEOS app and notifications etc.
+- [uq-log](https://github.com/qbcore-framework/qb-logs) - (Deprecated) - For logging certain events
+- [uq-smallresources](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-smallresources) (Replaces uq-log) - uq-log was added to uq-smallresources
+- [uq-menu](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-menu) - For the vehicle menus
+- [uq-input](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-input) - For accessing evidence stashes
 
 
 ## Screenshots

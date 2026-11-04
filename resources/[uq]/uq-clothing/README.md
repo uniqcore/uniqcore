@@ -20,7 +20,7 @@ Clothing for UQ-Core Framework :dress:
     along with this program.  If not, see <https://www.gnu.org/licenses/>
 
 ## Dependencies
-- [uq-core](https://github.com/uqcore-framework/uq-core)
+- [uq-core](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-core)
 
 ## Screenshots
 ![image](https://user-images.githubusercontent.com/66404074/153545004-6337e685-d3a5-478c-8fa2-e50f4b1d2030.png)

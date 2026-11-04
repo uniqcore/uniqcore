@@ -5,9 +5,9 @@ This doorlock system is based on [nui_doorlock by thelindat](https://github.com/
 
 ## Dependencies
 
-* [uq-core](https://github.com/uqcore-framework/uq-core)
-* [uq-input](https://github.com/uqcore-framework/uq-input) - For Making New Doors
-* [uq-minigames](https://github.com/uqcore-framework/uq-minigames) - For Lockpicking Doors
+* [uq-core](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-core)
+* [uq-input](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-input) - For Making New Doors
+* [uq-minigames](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-minigames) - For Lockpicking Doors
 
 ## Features
 

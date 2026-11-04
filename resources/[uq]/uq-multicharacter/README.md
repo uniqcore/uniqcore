@@ -23,11 +23,11 @@ Added support for setting default number of characters per player per Rockstar l
 
 
 ## Dependencies
-- [uq-core](https://github.com/uqcore-framework/uq-core)
-- [uq-spawn](https://github.com/uqcore-framework/uq-spawn) - Spawn selector
-- [uq-apartments](https://github.com/uqcore-framework/uq-apartments) - For giving the player a apartment after creating a character.
-- [uq-clothing](https://github.com/uqcore-framework/uq-clothing) - For the character creation and saving outfits.
-- [uq-weathersync](https://github.com/uqcore-framework/uq-weathersync) - For adjusting the weather while player is creating a character.
+- [uq-core](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-core)
+- [uq-spawn](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-spawn) - Spawn selector
+- [uq-apartments](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-apartments) - For giving the player a apartment after creating a character.
+- [uq-clothing](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-clothing) - For the character creation and saving outfits.
+- [uq-weathersync](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-weathersync) - For adjusting the weather while player is creating a character.
 
 ## Screenshots
 ![Character Selection](https://cdn.discordapp.com/attachments/934470871333105674/1014215694394589294/unknown.png)

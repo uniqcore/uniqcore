@@ -59,7 +59,7 @@ RegisterNetEvent('police:server:TakeOutImpound', function(plate, garage)
 end)
 
 RegisterNetEvent('police:server:FlaggedPlateTriggered', function(coords, plate)
-    for _, Player in pairs(UQCore.Functions.GetQBPlayers()) do
+    for _, Player in pairs(UQCore.Functions.GetUQPlayers()) do
         if Player then
             if (Player.PlayerData.job.name == 'police' and Player.PlayerData.job.onduty) then
                 local veh_plate = plate:upper()

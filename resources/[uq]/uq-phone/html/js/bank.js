@@ -6,7 +6,7 @@ $(document).on('click', '.bank-app-account', function(e){
     copyText.setSelectionRange(0, 99999);
     document.execCommand("copy");
 
-    QB.Phone.Notifications.Add("fas fa-university", "QBank", "Account number. copied!", "#badc58", 1750);
+    UQ.Phone.Notifications.Add("fas fa-university", "UQBank", "Account number. copied!", "#badc58", 1750);
 });
 
 var CurrentTab = "accounts";
@@ -46,27 +46,27 @@ $(document).on('click', '.bank-app-header-button', function(e){
     }
 })
 
-QB.Phone.Functions.DoBankOpen = function() {
-    QB.Phone.Data.PlayerData.money.bank = (QB.Phone.Data.PlayerData.money.bank).toFixed();
-    $(".bank-app-account-number").val(QB.Phone.Data.PlayerData.charinfo.account);
-    $(".bank-app-account-balance").html("&#36; "+QB.Phone.Data.PlayerData.money.bank);
-    $(".bank-app-account-balance").data('balance', QB.Phone.Data.PlayerData.money.bank);
+UQ.Phone.Functions.DoBankOpen = function() {
+    UQ.Phone.Data.PlayerData.money.bank = (UQ.Phone.Data.PlayerData.money.bank).toFixed();
+    $(".bank-app-account-number").val(UQ.Phone.Data.PlayerData.charinfo.account);
+    $(".bank-app-account-balance").html("&#36; "+UQ.Phone.Data.PlayerData.money.bank);
+    $(".bank-app-account-balance").data('balance', UQ.Phone.Data.PlayerData.money.bank);
 
     $(".bank-app-loaded").css({"display":"none", "padding-left":"30vh"});
     $(".bank-app-accounts").css({"left":"30vh"});
-    $(".qbank-logo").css({"left": "0vh"});
-    $("#qbank-text").css({"opacity":"0.0", "left":"9vh"});
+    $(".uqbank-logo").css({"left": "0vh"});
+    $("#uqbank-text").css({"opacity":"0.0", "left":"9vh"});
     $(".bank-app-loading").css({
         "display":"block",
         "left":"0vh",
     });
     setTimeout(function(){
         CurrentTab = "accounts";
-        $(".qbank-logo").animate({
+        $(".uqbank-logo").animate({
             left: -12+"vh"
         }, 500);
         setTimeout(function(){
-            $("#qbank-text").animate({
+            $("#uqbank-text").animate({
                 opacity: 1.0,
                 left: 14+"vh"
             });
@@ -84,13 +84,13 @@ QB.Phone.Functions.DoBankOpen = function() {
 }
 
 $(document).on('click', '.bank-app-account-actions', function(e){
-    QB.Phone.Animations.TopSlideDown(".bank-app-transfer", 400, 0);
+    UQ.Phone.Animations.TopSlideDown(".bank-app-transfer", 400, 0);
 });
 
 $(document).on('click', '#cancel-transfer', function(e){
     e.preventDefault();
 
-    QB.Phone.Animations.TopSlideUp(".bank-app-transfer", 400, -100);
+    UQ.Phone.Animations.TopSlideUp(".bank-app-transfer", 400, -100);
 });
 
 $(document).on('click', '#accept-transfer', function(e){
@@ -111,14 +111,14 @@ $(document).on('click', '#accept-transfer', function(e){
 
                     $(".bank-app-account-balance").html("&#36; " + (data.NewBalance).toFixed(0));
                     $(".bank-app-account-balance").data('balance', (data.NewBalance).toFixed(0));
-                    QB.Phone.Notifications.Add("fas fa-university", "QBank", "You have transfered &#36; "+amount+"!", "#badc58", 1500);
+                    UQ.Phone.Notifications.Add("fas fa-university", "UQBank", "You have transfered &#36; "+amount+"!", "#badc58", 1500);
                 } else {
-                    QB.Phone.Notifications.Add("fas fa-university", "QBank", "You don't have enough balance!", "#badc58", 1500);
+                    UQ.Phone.Notifications.Add("fas fa-university", "UQBank", "You don't have enough balance!", "#badc58", 1500);
                 }
-                QB.Phone.Animations.TopSlideUp(".bank-app-transfer", 400, -100);
+                UQ.Phone.Animations.TopSlideUp(".bank-app-transfer", 400, -100);
             });
     } else {
-        QB.Phone.Notifications.Add("fas fa-university", "QBank", "Fill out all fields!", "#badc58", 1750);
+        UQ.Phone.Notifications.Add("fas fa-university", "UQBank", "Fill out all fields!", "#badc58", 1750);
     }
 });
 
@@ -154,17 +154,17 @@ $(document).on('click', '.pay-invoice', function(event){
                         $("#"+InvoiceId).remove();
                     }, 100);
                 });
-                QB.Phone.Notifications.Add("fas fa-university", "QBank", "You have paid &#36;"+InvoiceData.amount+"!", "#badc58", 1500);
+                UQ.Phone.Notifications.Add("fas fa-university", "UQBank", "You have paid &#36;"+InvoiceData.amount+"!", "#badc58", 1500);
                 var amountData = $(".bank-app-account-balance").data('balance');
                 var NewAmount = (amountData - InvoiceData.amount).toFixed();
                 $("#bank-transfer-amount").val(NewAmount);
                 $(".bank-app-account-balance").data('balance', NewAmount);
             } else {
-                QB.Phone.Notifications.Add("fas fa-university", "QBank", "You don't have enough balance!", "#badc58", 1500);
+                UQ.Phone.Notifications.Add("fas fa-university", "UQBank", "You don't have enough balance!", "#badc58", 1500);
             }
         });
     } else {
-        QB.Phone.Notifications.Add("fas fa-university", "QBank", "You don't have enough balance!", "#badc58", 1500);
+        UQ.Phone.Notifications.Add("fas fa-university", "UQBank", "You don't have enough balance!", "#badc58", 1500);
     }
 });
 
@@ -180,7 +180,7 @@ $(document).on('click', '.decline-invoice', async function(event) {
         invoiceId: InvoiceData.id,
     }));
     if(resp === true) {
-        QB.Phone.Notifications.Add("fas fa-university", "QBank", "You declined the invoice", "#8c7ae6")
+        UQ.Phone.Notifications.Add("fas fa-university", "UQBank", "You declined the invoice", "#8c7ae6")
         $("#"+InvoiceId).animate({
             left: 30+"vh",
         }, 300, function(){
@@ -189,11 +189,11 @@ $(document).on('click', '.decline-invoice', async function(event) {
             }, 100);
         });
     } else {
-        QB.Phone.Notifications.Add("fas fa-university", "QBank", "Couldnt decline this invoice...", "#8c7ae6")
+        UQ.Phone.Notifications.Add("fas fa-university", "UQBank", "Couldnt decline this invoice...", "#8c7ae6")
     }
 });
 
-QB.Phone.Functions.LoadBankInvoices = function(invoices) {
+UQ.Phone.Functions.LoadBankInvoices = function(invoices) {
     if (invoices !== null) {
         $(".bank-app-invoices-list").html("");
 
@@ -206,7 +206,7 @@ QB.Phone.Functions.LoadBankInvoices = function(invoices) {
     }
 }
 
-QB.Phone.Functions.LoadContactsWithNumber = function(myContacts) {
+UQ.Phone.Functions.LoadContactsWithNumber = function(myContacts) {
     var ContactsObject = $(".bank-app-my-contacts-list");
     $(ContactsObject).html("");
     var TotalContacts = 0;
@@ -221,7 +221,7 @@ QB.Phone.Functions.LoadContactsWithNumber = function(myContacts) {
     if (myContacts !== null) {
         $.each(myContacts, function(i, contact){
             var RandomNumber = Math.floor(Math.random() * 6);
-            var ContactColor = QB.Phone.ContactColors[RandomNumber];
+            var ContactColor = UQ.Phone.ContactColors[RandomNumber];
             var ContactElement = '<div class="bank-app-my-contact" data-bankcontactid="'+i+'"> <div class="bank-app-my-contact-firstletter">'+((contact.name).charAt(0)).toUpperCase()+'</div> <div class="bank-app-my-contact-name">'+contact.name+'</div> </div>'
             TotalContacts = TotalContacts + 1
             $(ContactsObject).append(ContactElement);
@@ -233,13 +233,13 @@ QB.Phone.Functions.LoadContactsWithNumber = function(myContacts) {
 $(document).on('click', '.bank-app-my-contacts-list-back', function(e){
     e.preventDefault();
 
-    QB.Phone.Animations.TopSlideUp(".bank-app-my-contacts", 400, -100);
+    UQ.Phone.Animations.TopSlideUp(".bank-app-my-contacts", 400, -100);
 });
 
 $(document).on('click', '.bank-transfer-mycontacts-icon', function(e){
     e.preventDefault();
 
-    QB.Phone.Animations.TopSlideDown(".bank-app-my-contacts", 400, 0);
+    UQ.Phone.Animations.TopSlideDown(".bank-app-my-contacts", 400, 0);
 });
 
 $(document).on('click', '.bank-app-my-contact', function(e){
@@ -249,7 +249,7 @@ $(document).on('click', '.bank-app-my-contact', function(e){
     if (PressedContactData.iban !== "" && PressedContactData.iban !== undefined && PressedContactData.iban !== null) {
         $("#bank-transfer-iban").val(PressedContactData.iban);
     } else {
-        QB.Phone.Notifications.Add("fas fa-university", "QBank", "There is no bank account attached to this number!", "#badc58", 2500);
+        UQ.Phone.Notifications.Add("fas fa-university", "UQBank", "There is no bank account attached to this number!", "#badc58", 2500);
     }
-    QB.Phone.Animations.TopSlideUp(".bank-app-my-contacts", 400, -100);
+    UQ.Phone.Animations.TopSlideUp(".bank-app-my-contacts", 400, -100);
 });

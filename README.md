@@ -1,6 +1,45 @@
 # UniqCore
-1. `resources/[uq]` klasörünü sunucunun resources dizinine kopyala (oxmysql ayrıca kurulmalı).
-2. `sql/uqcore.sql` dosyasını ardından diğer `sql/*.sql` dosyalarını içe aktar.
-3. `server.cfg.example` sırasını kullan.
-4. Üçüncü parti qb scriptleri için `uq-core` içinde `provide 'qb-core'` var; event isimleri (`QBCore:`) için ayrıca shim gerekir.
-Not: QB.Phone gibi dahili JS değişken adları bilerek değiştirilmedi (davranışı etkilemez).
+
+UniqCore is an open-source roleplay framework for FiveM, forked from the QBCore Framework
+(GPL-3.0). It ships the full core and the complete set of standard resources under the
+`uq-` prefix, with a compatibility layer so existing QBCore scripts keep working.
+
+> Status: **v0.1.0 (pre-release)**. The rename is complete and statically checked, but the
+> framework has not been through full in-game testing yet. Test on a staging server first.
+
+## What is included
+
+- `uq-core` - core framework (players, jobs, gangs, items, vehicles, commands, callbacks)
+- 58 resources: multicharacter, spawn, inventory, HUD, target, menu, input, radial menu, banking,
+  apartments, houses, garages, vehicle shop, police, ambulance, mechanic, and more
+- `sql/install.sql` - one-file database install (re-runnable)
+- `tools/uq-convert.py` - converts third-party QBCore resources to native UniqCore naming
+- Compatibility layer for QBCore scripts (see [docs/MIGRATION.md](docs/MIGRATION.md))
+
+## Naming
+
+| QBCore | UniqCore |
+|---|---|
+| `qb-core`, `qb-*` resources | `uq-core`, `uq-*` |
+| `QBCore` global / object | `UQCore` |
+| `QBCore:Server:*`, `QBCore:Client:*` events | `UQCore:Server:*`, `UQCore:Client:*` |
+| `[qb]` resource folder | `[uq]` |
+| ace permission `qbadmin.join` | `uqadmin.join` (old one is still accepted) |
+
+## Quick start
+
+1. Install the dependencies and database - see [docs/INSTALL.md](docs/INSTALL.md)
+2. Copy `resources/[uq]` into your server's `resources` folder
+3. Use `server.cfg.example` as the base for your `server.cfg`
+
+## Requirements
+
+- FXServer (recent recommended artifact), OneSync enabled
+- MariaDB 10.5+ or MySQL 8+
+- `oxmysql`, `PolyZone`, `progressbar`, `menuv`; optional: `pma-voice`, `screenshot-basic`
+
+## License and credits
+
+UniqCore is distributed under **GPL-3.0**, the same license as QBCore. Original license files and
+copyright notices are preserved. See [NOTICE.md](NOTICE.md). Because of the license, the framework
+source must remain open; paid add-ons, support, and hosting are separate from it.

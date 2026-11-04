@@ -95,7 +95,7 @@ RegisterNetEvent('hospital:server:ambulanceAlert', function(text)
 	local src = source
 	local ped = GetPlayerPed(src)
 	local coords = GetEntityCoords(ped)
-	local players = UQCore.Functions.GetQBPlayers()
+	local players = UQCore.Functions.GetUQPlayers()
 	for _, v in pairs(players) do
 		if v.PlayerData.job.name == 'ambulance' and v.PlayerData.job.onduty then
 			TriggerClientEvent('hospital:client:ambulanceAlert', v.PlayerData.source, coords, text)
@@ -233,7 +233,7 @@ RegisterNetEvent('hospital:server:SendDoctorAlert', function(hospitalName)
 	local src = source
 	if not doctorCalled then
 		doctorCalled = true
-		local players = UQCore.Functions.GetQBPlayers()
+		local players = UQCore.Functions.GetUQPlayers()
 		for _, v in pairs(players) do
 			if v.PlayerData.job.name == 'ambulance' and v.PlayerData.job.onduty then
 				TriggerClientEvent('UQCore:Notify', v.PlayerData.source, Lang:t('info.dr_needed', { hospital = hospitalName }), 'ambulance')
@@ -306,7 +306,7 @@ end)
 
 UQCore.Functions.CreateCallback('hospital:GetDoctors', function(_, cb)
 	local amount = 0
-	local players = UQCore.Functions.GetQBPlayers()
+	local players = UQCore.Functions.GetUQPlayers()
 	for _, v in pairs(players) do
 		if v.PlayerData.job.name == 'ambulance' and v.PlayerData.job.onduty then
 			amount = amount + 1
@@ -356,7 +356,7 @@ UQCore.Commands.Add('911e', Lang:t('info.ems_report'), { { name = 'message', hel
 	if args[1] then message = table.concat(args, ' ') else message = Lang:t('info.civ_call') end
 	local ped = GetPlayerPed(src)
 	local coords = GetEntityCoords(ped)
-	local players = UQCore.Functions.GetQBPlayers()
+	local players = UQCore.Functions.GetUQPlayers()
 	for _, v in pairs(players) do
 		if v.PlayerData.job.name == 'ambulance' and v.PlayerData.job.onduty then
 			TriggerClientEvent('hospital:client:ambulanceAlert', v.PlayerData.source, coords, message)

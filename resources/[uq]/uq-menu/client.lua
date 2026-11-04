@@ -84,7 +84,7 @@ RegisterNUICallback('clickedButton', function(option, cb)
                     TriggerServerEvent(data.params.event, data.params.args)
                 elseif data.params.isCommand then
                     ExecuteCommand(data.params.event)
-                elseif data.params.isQBCommand then
+                elseif data.params.isUQCommand then
                     TriggerServerEvent('UQCore:CallCommand', data.params.event, data.params.args)
                 elseif data.params.isAction then
                     data.params.event(data.params.args)

@@ -344,7 +344,7 @@ menu7:AddButton({
 })
 
 --[[
-    QB Core Admin Menu button functions below.
+    UQ Core Admin Menu button functions below.
 --]]
 
 --[[

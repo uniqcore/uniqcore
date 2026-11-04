@@ -1,8 +1,8 @@
 # uq-inventory
 
 ## Dependencies
-- [uq-core](https://github.com/uqcore-framework/uq-core)
-- [uq-smallresources](https://github.com/uqcore-framework/uq-smallresources) - For logging transfer and other history
+- [uq-core](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-core)
+- [uq-smallresources](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-smallresources) - For logging transfer and other history
 
 ## Features
 - Stashes (Personal and/or Shared)
@@ -12,7 +12,7 @@
 - Item Drops
 
 ## Documentation
-https://docs.uqcore.org/uqcore-documentation/uqcore-resources/uq-inventory
+https://github.com/uniqcore/uniqcore/tree/main/docs
 
 ## Installation
 ### Manual

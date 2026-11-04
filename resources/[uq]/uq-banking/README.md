@@ -7,7 +7,7 @@
 - Auto creation of job/gang accounts on bank first open
 - Boss-only access to job/gang accounts
 
-Documentation: https://docs.uqcore.org/uqcore-documentation/uqcore-resources/uq-banking
+Documentation: https://github.com/uniqcore/uniqcore/tree/main/docs
 
 # License
 

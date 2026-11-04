@@ -1,4 +1,5 @@
 fx_version "cerulean"
+provide 'qb-fuel'
 game "gta5"
 
 author "Cocodrulo"

@@ -21,7 +21,7 @@ Base scripts for UQ-Core Framework :building_construction:
 
 
 ## Dependencies
-- [uq-core](https://github.com/uqcore-framework/uq-core)
+- [uq-core](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-core)
 
 ## Features
 - Consumeable foods/beverages/drinks/drugs (sandwich, water_bottle, tosti, beer, vodka etc.)

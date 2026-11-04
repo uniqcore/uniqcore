@@ -47,7 +47,7 @@ targetoptions = {
     options = { -- This is your options table, in this table all the options will be specified for the target to accept
       { -- This is the first table with options, you can make as many options inside the options table as you want
         num = 1, -- This is the position number of your option in the list of options in the uq-target context menu (OPTIONAL)
-        type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
+        type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "uqcommand", this is OPTIONAL and will only work if the event is also specified
         event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or uqcore registered command, NOTICE: Normal command can't have arguments passed through, UQCore registered ones can have arguments passed through
         icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
         label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
@@ -83,7 +83,7 @@ exports['uq-target']:AddCircleZone("name", vector3(x, y, z), 1.5, { -- The name 
   options = { -- This is your options table, in this table all the options will be specified for the target to accept
     { -- This is the first table with options, you can make as many options inside the options table as you want
       num = 1, -- This is the position number of your option in the list of options in the uq-target context menu (OPTIONAL)
-      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
+      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "uqcommand", this is OPTIONAL and will only work if the event is also specified
       event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or uqcore registered command, NOTICE: Normal command can't have arguments passed through, UQCore registered ones can have arguments passed through
       icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
       label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
@@ -163,7 +163,7 @@ targetoptions = {
     options = { -- This is your options table, in this table all the options will be specified for the target to accept
       { -- This is the first table with options, you can make as many options inside the options table as you want
         num = 1, -- This is the position number of your option in the list of options in the uq-target context menu (OPTIONAL)
-        type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
+        type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "uqcommand", this is OPTIONAL and will only work if the event is also specified
         event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or uqcore registered command, NOTICE: Normal command can't have arguments passed through, UQCore registered ones can have arguments passed through
         icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
         label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
@@ -202,7 +202,7 @@ exports['uq-target']:AddBoxZone("name", vector3(x, y, z), 1.5, 1.6, { -- The nam
   options = { -- This is your options table, in this table all the options will be specified for the target to accept
     { -- This is the first table with options, you can make as many options inside the options table as you want
       num = 1, -- This is the position number of your option in the list of options in the uq-target context menu (OPTIONAL)
-      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
+      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "uqcommand", this is OPTIONAL and will only work if the event is also specified
       event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or uqcore registered command, NOTICE: Normal command can't have arguments passed through, UQCore registered ones can have arguments passed through
       icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
       label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
@@ -284,7 +284,7 @@ targetoptions = {
     options = { -- This is your options table, in this table all the options will be specified for the target to accept
       { -- This is the first table with options, you can make as many options inside the options table as you want
         num = 1, -- This is the position number of your option in the list of options in the uq-target context menu (OPTIONAL)
-        type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
+        type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "uqcommand", this is OPTIONAL and will only work if the event is also specified
         event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or uqcore registered command, NOTICE: Normal command can't have arguments passed through, UQCore registered ones can have arguments passed through
         icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
         label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
@@ -325,7 +325,7 @@ exports['uq-target']:AddPolyZone("name", points, {
   options = { -- This is your options table, in this table all the options will be specified for the target to accept
     { -- This is the first table with options, you can make as many options inside the options table as you want
       num = 1, -- This is the position number of your option in the list of options in the uq-target context menu (OPTIONAL)
-      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
+      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "uqcommand", this is OPTIONAL and will only work if the event is also specified
       event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or uqcore registered command, NOTICE: Normal command can't have arguments passed through, UQCore registered ones can have arguments passed through
       icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
       label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
@@ -408,7 +408,7 @@ exports['uq-target']:AddComboZone(zones, {
   options = { -- This is your options table, in this table all the options will be specified for the target to accept
     { -- This is the first table with options, you can make as many options inside the options table as you want
       num = 1, -- This is the position number of your option in the list of options in the uq-target context menu (OPTIONAL)
-      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
+      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "uqcommand", this is OPTIONAL and will only work if the event is also specified
       event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or uqcore registered command, NOTICE: Normal command can't have arguments passed through, UQCore registered ones can have arguments passed through
       icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
       label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
@@ -470,7 +470,7 @@ parameters = {
     options = { -- This is your options table, in this table all the options will be specified for the target to accept
       { -- This is the first table with options, you can make as many options inside the options table as you want
         num = 1, -- This is the position number of your option in the list of options in the uq-target context menu (OPTIONAL)
-        type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
+        type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "uqcommand", this is OPTIONAL and will only work if the event is also specified
         event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or uqcore registered command, NOTICE: Normal command can't have arguments passed through, UQCore registered ones can have arguments passed through
         icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
         label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
@@ -504,7 +504,7 @@ exports['uq-target']:AddTargetBone(bones, { -- The bones can be a string or a ta
   options = { -- This is your options table, in this table all the options will be specified for the target to accept
     { -- This is the first table with options, you can make as many options inside the options table as you want
       num = 1, -- This is the position number of your option in the list of options in the uq-target context menu (OPTIONAL)
-      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
+      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "uqcommand", this is OPTIONAL and will only work if the event is also specified
       event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or uqcore registered command, NOTICE: Normal command can't have arguments passed through, UQCore registered ones can have arguments passed through
       icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
       label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
@@ -568,7 +568,7 @@ CreateThread(function()
     options = { -- This is your options table, in this table all the options will be specified for the target to accept
       { -- This is the first table with options, you can make as many options inside the options table as you want
         num = 1, -- This is the position number of your option in the list of options in the uq-target context menu (OPTIONAL)
-        type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
+        type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "uqcommand", this is OPTIONAL and will only work if the event is also specified
         event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or uqcore registered command, NOTICE: Normal command can't have arguments passed through, UQCore registered ones can have arguments passed through
         icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
         label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
@@ -644,7 +644,7 @@ CreateThread(function()
     options = { -- This is your options table, in this table all the options will be specified for the target to accept
       { -- This is the first table with options, you can make as many options inside the options table as you want
         num = 1, -- This is the position number of your option in the list of options in the uq-target context menu (OPTIONAL)
-        type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
+        type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "uqcommand", this is OPTIONAL and will only work if the event is also specified
         event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or uqcore registered command, NOTICE: Normal command can't have arguments passed through, UQCore registered ones can have arguments passed through
         icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
         label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
@@ -708,7 +708,7 @@ parameters = {
     options = { -- This is your options table, in this table all the options will be specified for the target to accept
       { -- This is the first table with options, you can make as many options inside the options table as you want
         num = 1, -- This is the position number of your option in the list of options in the uq-target context menu (OPTIONAL)
-        type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
+        type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "uqcommand", this is OPTIONAL and will only work if the event is also specified
         event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or uqcore registered command, NOTICE: Normal command can't have arguments passed through, UQCore registered ones can have arguments passed through
         icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
         label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
@@ -741,7 +741,7 @@ exports['uq-target']:AddTargetModel(models, { -- This defines the models, can be
   options = { -- This is your options table, in this table all the options will be specified for the target to accept
     { -- This is the first table with options, you can make as many options inside the options table as you want
       num = 1, -- This is the position number of your option in the list of options in the uq-target context menu (OPTIONAL)
-      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
+      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "uqcommand", this is OPTIONAL and will only work if the event is also specified
       event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or uqcore registered command, NOTICE: Normal command can't have arguments passed through, UQCore registered ones can have arguments passed through
       icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
       label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
@@ -853,7 +853,7 @@ parameters = {
   options = { -- This is your options table, in this table all the options will be specified for the target to accept
     { -- This is the first table with options, you can make as many options inside the options table as you want
       num = 1, -- This is the position number of your option in the list of options in the uq-target context menu (OPTIONAL)
-      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
+      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "uqcommand", this is OPTIONAL and will only work if the event is also specified
       event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or uqcore registered command, NOTICE: Normal command can't have arguments passed through, UQCore registered ones can have arguments passed through
       icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
       label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
@@ -882,7 +882,7 @@ exports['uq-target']:AddGlobalPed({
   options = { -- This is your options table, in this table all the options will be specified for the target to accept
     { -- This is the first table with options, you can make as many options inside the options table as you want
       num = 1, -- This is the position number of your option in the list of options in the uq-target context menu (OPTIONAL)
-      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
+      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "uqcommand", this is OPTIONAL and will only work if the event is also specified
       event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or uqcore registered command, NOTICE: Normal command can't have arguments passed through, UQCore registered ones can have arguments passed through
       icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
       label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
@@ -938,7 +938,7 @@ parameters = {
   options = { -- This is your options table, in this table all the options will be specified for the target to accept
     { -- This is the first table with options, you can make as many options inside the options table as you want
       num = 1, -- This is the position number of your option in the list of options in the uq-target context menu (OPTIONAL)
-      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
+      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "uqcommand", this is OPTIONAL and will only work if the event is also specified
       event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or uqcore registered command, NOTICE: Normal command can't have arguments passed through, UQCore registered ones can have arguments passed through
       icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
       label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
@@ -967,7 +967,7 @@ exports['uq-target']:AddGlobalVehicle({
   options = { -- This is your options table, in this table all the options will be specified for the target to accept
     { -- This is the first table with options, you can make as many options inside the options table as you want
       num = 1, -- This is the position number of your option in the list of options in the uq-target context menu (OPTIONAL)
-      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
+      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "uqcommand", this is OPTIONAL and will only work if the event is also specified
       event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or uqcore registered command, NOTICE: Normal command can't have arguments passed through, UQCore registered ones can have arguments passed through
       icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
       label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
@@ -1023,7 +1023,7 @@ parameters = {
   options = { -- This is your options table, in this table all the options will be specified for the target to accept
     { -- This is the first table with options, you can make as many options inside the options table as you want
       num = 1, -- This is the position number of your option in the list of options in the uq-target context menu (OPTIONAL)
-      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
+      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "uqcommand", this is OPTIONAL and will only work if the event is also specified
       event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or uqcore registered command, NOTICE: Normal command can't have arguments passed through, UQCore registered ones can have arguments passed through
       icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
       label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
@@ -1052,7 +1052,7 @@ exports['uq-target']:AddGlobalObject({
   options = { -- This is your options table, in this table all the options will be specified for the target to accept
     { -- This is the first table with options, you can make as many options inside the options table as you want
       num = 1, -- This is the position number of your option in the list of options in the uq-target context menu (OPTIONAL)
-      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
+      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "uqcommand", this is OPTIONAL and will only work if the event is also specified
       event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or uqcore registered command, NOTICE: Normal command can't have arguments passed through, UQCore registered ones can have arguments passed through
       icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
       label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
@@ -1108,7 +1108,7 @@ parameters = {
   options = { -- This is your options table, in this table all the options will be specified for the target to accept
     { -- This is the first table with options, you can make as many options inside the options table as you want
       num = 1, -- This is the position number of your option in the list of options in the uq-target context menu (OPTIONAL)
-      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
+      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "uqcommand", this is OPTIONAL and will only work if the event is also specified
       event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or uqcore registered command, NOTICE: Normal command can't have arguments passed through, UQCore registered ones can have arguments passed through
       icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
       label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
@@ -1137,7 +1137,7 @@ exports['uq-target']:AddGlobalPlayer({
   options = { -- This is your options table, in this table all the options will be specified for the target to accept
     { -- This is the first table with options, you can make as many options inside the options table as you want
       num = 1, -- This is the position number of your option in the list of options in the uq-target context menu (OPTIONAL)
-      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
+      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "uqcommand", this is OPTIONAL and will only work if the event is also specified
       event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or uqcore registered command, NOTICE: Normal command can't have arguments passed through, UQCore registered ones can have arguments passed through
       icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
       label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
@@ -1384,7 +1384,7 @@ datatable = {
     options = { -- This is your options table, in this table all the options will be specified for the target to accept
       { -- This is the first table with options, you can make as many options inside the options table as you want
         num = 1, -- This is the position number of your option in the list of options in the uq-target context menu (OPTIONAL)
-        type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
+        type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "uqcommand", this is OPTIONAL and will only work if the event is also specified
         event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or uqcore registered command, NOTICE: Normal command can't have arguments passed through, UQCore registered ones can have arguments passed through
         icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
         label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
@@ -1442,7 +1442,7 @@ exports['uq-target']:SpawnPed({
     options = { -- This is your options table, in this table all the options will be specified for the target to accept
       { -- This is the first table with options, you can make as many options inside the options table as you want
         num = 1, -- This is the position number of your option in the list of options in the uq-target context menu (OPTIONAL)
-        type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
+        type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "uqcommand", this is OPTIONAL and will only work if the event is also specified
         event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or uqcore registered command, NOTICE: Normal command can't have arguments passed through, UQCore registered ones can have arguments passed through
         icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
         label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
@@ -1497,7 +1497,7 @@ exports['uq-target']:SpawnPed({
       options = { -- This is your options table, in this table all the options will be specified for the target to accept
         { -- This is the first table with options, you can make as many options inside the options table as you want
           num = 1, -- This is the position number of your option in the list of options in the uq-target context menu (OPTIONAL)
-          type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
+          type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "uqcommand", this is OPTIONAL and will only work if the event is also specified
           event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or uqcore registered command, NOTICE: Normal command can't have arguments passed through, UQCore registered ones can have arguments passed through
           icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
           label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
@@ -1549,7 +1549,7 @@ exports['uq-target']:SpawnPed({
       options = { -- This is your options table, in this table all the options will be specified for the target to accept
         { -- This is the first table with options, you can make as many options inside the options table as you want
           num = 1, -- This is the position number of your option in the list of options in the uq-target context menu (OPTIONAL)
-          type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
+          type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "uqcommand", this is OPTIONAL and will only work if the event is also specified
           event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or uqcore registered command, NOTICE: Normal command can't have arguments passed through, UQCore registered ones can have arguments passed through
           icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
           label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string

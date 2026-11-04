@@ -1,4 +1,5 @@
 fx_version 'cerulean'
+provide 'qb-radio'
 game 'gta5'
 
 description 'UQ-Radio'

@@ -7,7 +7,7 @@ local updatingCops = false
 
 local function UpdateBlips()
     local dutyPlayers = {}
-    local players = UQCore.Functions.GetQBPlayers()
+    local players = UQCore.Functions.GetUQPlayers()
     for i = 1, #players do
         local v = players[i]
         if v and (v.PlayerData.job.type == 'leo' or v.PlayerData.job.type == 'ems') and v.PlayerData.job.onduty then
@@ -31,7 +31,7 @@ end
 
 local function GetCurrentCops()
     local amount = 0
-    local players = UQCore.Functions.GetQBPlayers()
+    local players = UQCore.Functions.GetUQPlayers()
     for _, v in pairs(players) do
         if v and v.PlayerData.job.type == 'leo' and v.PlayerData.job.onduty then
             amount += 1
@@ -44,7 +44,7 @@ end
 
 UQCore.Functions.CreateCallback('police:GetDutyPlayers', function(_, cb)
     local dutyPlayers = {}
-    local players = UQCore.Functions.GetQBPlayers()
+    local players = UQCore.Functions.GetUQPlayers()
     for _, v in pairs(players) do
         if v and v.PlayerData.job.type == 'leo' and v.PlayerData.job.onduty then
             dutyPlayers[#dutyPlayers + 1] = {
@@ -59,7 +59,7 @@ end)
 
 UQCore.Functions.CreateCallback('police:GetCops', function(_, cb)
     local amount = 0
-    local players = UQCore.Functions.GetQBPlayers()
+    local players = UQCore.Functions.GetUQPlayers()
     for _, v in pairs(players) do
         if v and v.PlayerData.job.type == 'leo' and v.PlayerData.job.onduty then
             amount = amount + 1
@@ -94,7 +94,7 @@ end)
 
 UQCore.Functions.CreateCallback('police:server:IsPoliceForcePresent', function(_, cb)
     local retval = false
-    local players = UQCore.Functions.GetQBPlayers()
+    local players = UQCore.Functions.GetUQPlayers()
     for _, v in pairs(players) do
         if v and v.PlayerData.job.type == 'leo' and v.PlayerData.job.grade.level >= 2 then
             retval = true
@@ -150,7 +150,7 @@ RegisterNetEvent('police:server:policeAlert', function(text)
     local src = source
     local ped = GetPlayerPed(src)
     local coords = GetEntityCoords(ped)
-    local players = UQCore.Functions.GetQBPlayers()
+    local players = UQCore.Functions.GetUQPlayers()
     for _, v in pairs(players) do
         if v and v.PlayerData.job.type == 'leo' and v.PlayerData.job.onduty then
             local alertData = { title = Lang:t('info.new_call'), coords = { x = coords.x, y = coords.y, z = coords.z }, description = text }
@@ -162,7 +162,7 @@ end)
 
 RegisterNetEvent('police:server:UpdateCurrentCops', function()
     local amount = 0
-    local players = UQCore.Functions.GetQBPlayers()
+    local players = UQCore.Functions.GetUQPlayers()
     if updatingCops then return end
     updatingCops = true
     for _, v in pairs(players) do

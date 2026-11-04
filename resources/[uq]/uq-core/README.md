@@ -1,6 +1,6 @@
 # uq-core
 
-### [Official UQCore Documentation](https://docs.uqcore.org)
+### [Official UQCore Documentation](https://github.com/uniqcore/uniqcore/tree/main/docs)
 
 # License
 

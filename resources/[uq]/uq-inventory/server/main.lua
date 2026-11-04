@@ -110,7 +110,7 @@ end)
 
 AddEventHandler('onResourceStart', function(resourceName)
     if resourceName ~= GetCurrentResourceName() then return end
-    local Players = UQCore.Functions.GetQBPlayers()
+    local Players = UQCore.Functions.GetUQPlayers()
     for k in pairs(Players) do
         UQCore.Functions.AddPlayerMethod(k, 'AddItem', function(item, amount, slot, info, reason)
             return AddItem(k, item, amount, slot, info, reason)

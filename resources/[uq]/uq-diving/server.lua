@@ -31,7 +31,7 @@ end
 -- Events
 
 RegisterNetEvent('uq-diving:server:CallCops', function(coords)
-    for _, Player in pairs(UQCore.Functions.GetQBPlayers()) do
+    for _, Player in pairs(UQCore.Functions.GetUQPlayers()) do
         if Player then
             if Player.PlayerData.job.type == 'leo' and Player.PlayerData.job.onduty then
                 local msg = Lang:t('info.cop_msg')

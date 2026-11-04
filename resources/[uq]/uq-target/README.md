@@ -16,7 +16,7 @@ uq-target is a targeting solution that allows interaction with any predefined en
 
 ## Optional Dependency
 
-* [UQCore](https://github.com/uqcore-framework/uq-core)
+* [UQCore](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-core)
 
 ## Information
 

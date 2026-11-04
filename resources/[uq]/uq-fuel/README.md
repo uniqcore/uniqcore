@@ -4,7 +4,7 @@ Fuel and fuelstations system for Fivem :fuelpump:
 
 ## Dependencies
 
--   [uq-core](https://github.com/uqcore-framework/uq-core) (Required)
+-   [uq-core](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-core) (Required)
 -   [uq-target](https://github.com/BerkieBb/uq-target) (Required)
 -   [PolyZone](https://github.com/mkafrin/PolyZone) (Required)
 

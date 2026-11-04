@@ -18,9 +18,9 @@ local permissions = {
     ['clothing'] = 'admin'
 }
 
-function GetQBPlayers()
+function GetUQPlayers()
     local playerReturn = {}
-    local players = UQCore.Functions.GetQBPlayers()
+    local players = UQCore.Functions.GetUQPlayers()
 
     for id, player in pairs(players) do
         local playerPed = GetPlayerPed(id)
@@ -45,7 +45,7 @@ end)
 
 -- Get Players
 UQCore.Functions.CreateCallback('test:getplayers', function(_, cb) -- WORKS
-    local players = GetQBPlayers()
+    local players = GetUQPlayers()
     cb(players)
 end)
 
@@ -87,7 +87,7 @@ end
 -- Events
 RegisterNetEvent('uq-admin:server:GetPlayersForBlips', function()
     local src = source
-    local players = GetQBPlayers()
+    local players = GetUQPlayers()
     TriggerClientEvent('uq-admin:client:Show', src, players)
 end)
 

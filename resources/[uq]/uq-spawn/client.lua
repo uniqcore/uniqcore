@@ -64,7 +64,7 @@ RegisterNetEvent('uq-spawn:client:setupSpawns', function(cData, new, apps)
             Wait(500)
             SendNUIMessage({
                 action = 'setupLocations',
-                locations = QB.Spawns,
+                locations = UQ.Spawns,
                 houses = myHouses,
                 isNew = new
             })
@@ -120,7 +120,7 @@ RegisterNUICallback('setCam', function(data, cb)
     elseif type == 'house' then
         SetCam(Houses[location].coords.enter)
     elseif type == 'normal' then
-        SetCam(QB.Spawns[location].coords)
+        SetCam(UQ.Spawns[location].coords)
     elseif type == 'appartment' then
         SetCam(Apartments.Locations[location].coords.enter)
     end
@@ -196,7 +196,7 @@ RegisterNUICallback('spawnplayer', function(data, cb)
         TriggerServerEvent('uq-apartments:server:SetInsideMeta', 0, 0, false)
         PostSpawnPlayer()
     elseif type == 'normal' then
-        local pos = QB.Spawns[location].coords
+        local pos = UQ.Spawns[location].coords
         PreSpawnPlayer()
         SetEntityCoords(ped, pos.x, pos.y, pos.z)
         TriggerServerEvent('UQCore:Server:OnPlayerLoaded')

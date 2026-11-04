@@ -49,7 +49,7 @@ local function onPlayerConnecting(name, _, deferrals)
     local src = source
     deferrals.defer()
 
-    if UQCore.Config.Server.Closed and not IsPlayerAceAllowed(src, 'qbadmin.join') then
+    if UQCore.Config.Server.Closed and not (IsPlayerAceAllowed(src, 'uqadmin.join') or IsPlayerAceAllowed(src, 'qbadmin.join')) then
         return deferrals.done(UQCore.Config.Server.ClosedReason)
     end
 
@@ -287,5 +287,5 @@ UQCore.Functions.CreateCallback('UQCore:Server:CreateVehicle', function(source, 
 end)
 
 --UQCore.Functions.CreateCallback('UQCore:HasItem', function(source, cb, items, amount)
--- https://github.com/uqcore-framework/uq-inventory/blob/e4ef156d93dd1727234d388c3f25110c350b3bcf/server/main.lua#L2066
+-- https://github.com/qbcore-framework/qb-inventory/blob/e4ef156d93dd1727234d388c3f25110c350b3bcf/server/main.lua#L2066
 --end)
