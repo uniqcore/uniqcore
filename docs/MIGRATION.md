@@ -1,25 +1,61 @@
 # Migrating from QBCore
 
-## Existing server data
+## Migration toolkit
 
-Database table names (`players`, `player_vehicles`, ...) are unchanged, so player data keeps working.
-Check for stored values that contain the old prefix and update them if needed:
+`tools/uq-migrate.py` (Python 3, no extra packages) does the migration in four steps. Nothing is
+changed unless you pass `--write` / `--rewrite`, and every write keeps a backup.
 
-```sql
-SELECT TABLE_NAME, COLUMN_NAME FROM information_schema.COLUMNS
-WHERE TABLE_SCHEMA = DATABASE() AND DATA_TYPE IN ('varchar','text','longtext','json');
--- then, per column that contains old values (back up first):
-UPDATE some_table SET some_column = REPLACE(some_column, 'qb-', 'uq-') WHERE some_column LIKE '%qb-%';
+```bash
+# 1. Scan your server: what runs as-is, what must be replaced, what is broken
+python tools/uq-migrate.py scan /path/to/server --html report.html
+
+# 2. Rewrite server.cfg (qb-core -> uq-core, [qb] -> [uq]); preview first, then --write
+python tools/uq-migrate.py cfg /path/to/server.cfg --add-qbx
+python tools/uq-migrate.py cfg /path/to/server.cfg --add-qbx --write
+
+# 3. Database: back up first, then compare the dump with the UniqCore schema
+mysqldump -u USER -p --routines DATABASE > before-uniqcore.sql
+python tools/uq-migrate.py db before-uniqcore.sql --out migration/
+mysql -u USER -p DATABASE < migration/uq-schema-migration.sql
+
+# 4. Optional: convert single scripts to native UniqCore naming
+python tools/uq-migrate.py convert /path/to/resources --only my-script --dry-run
 ```
 
-Replace `ensure qb-core` / `ensure [qb]` in `server.cfg` with `ensure uq-core` / `ensure [uq]`.
+### scan
+
+Every resource gets one status:
+
+| Status | Meaning |
+|---|---|
+| `ok` | Runs through the compatibility layer, no findings |
+| `replace` | Official `qb-*` resource that UniqCore already ships as `uq-*`. Remove the old one |
+| `attention` | Should run, but has a finding you should check |
+| `broken` | Uses something UniqCore does not provide (for example `exports['qb-crypto']`) |
+
+Findings: `MISSING_QB_DEP`, `TRIGGERS_CORE_EVENT` (script triggers a core event under the `QBCore:` name, see Known limits), `NUI_URL`, `OX_INVENTORY` (not bridged), `QBX_EXPORT_MISSING` (Qbox script calls an
+`exports.qbx_core` function the bridge does not have). The exit code is 1 when something is `broken`, so it can be
+used in CI.
+
+### db
+
+* Adds missing tables and columns from `sql/install.sql`. Nothing is dropped or changed. The script is safe to
+  run more than once. Indexes and foreign keys are not generated.
+* Your own tables are never touched.
+* Reports old `qb-*` resource names stored in your data, with a sample. `--rewrite NEW.sql` writes a rewritten copy
+  of the dump (exact resource names only, UniqCore tables only). Custom tables are skipped on purpose because free
+  text could be damaged; add one with `--rewrite-tables TABLE` if you checked it.
+* Old `qb-inventory` tables (`stashitems`, `gloveboxitems`, `trunkitems`) are detected. Move them with
+  `sql/resources/uq-inventory__migrate.sql` after the schema migration.
+
+Check the result on a copy of your database before you use it on the live one.
 
 ## Running QBCore scripts unchanged (compatibility layer)
 
 | Mechanism | What it does |
 |---|---|
 | `provide 'qb-*'` in every `uq-*` manifest | `exports['qb-core']`, `exports['qb-inventory']`, `dependency 'qb-target'` etc. resolve to the UniqCore resource |
-| Legacy event bridge (`uq-core/shared/compat.lua`) | `UQCore:*` events emitted by the core are also emitted as `QBCore:*`; core-handled events also accept the `QBCore:*` name |
+| Legacy event bridge (`uq-core/shared/compat.lua`) | Every `UQCore:*` event emitted by the core is also emitted as `QBCore:*`, so scripts that listen to `QBCore:Client:OnPlayerLoaded`, `QBCore:Client:OnJobUpdate`, ... work. Events that old scripts send *into* the core (`QBCore:Notify`, `QBCore:CallCommand`, `QBCore:ToggleDuty`, callbacks, ...) are also accepted under the `QBCore:` name |
 | `GetQBPlayers` alias | Old function name still works |
 | `qbadmin.join` ace | Still accepted next to `uqadmin.join` |
 
@@ -28,9 +64,10 @@ Typical third-party scripts (`local QBCore = exports['qb-core']:GetCoreObject()`
 ### Known limits
 
 - The bridge covers events emitted by `uq-core`, `uq-multicharacter` and `uq-spawn`. Events emitted by other `uq-*` resources only exist under the `UQCore:` name.
-- Core-handled events are not mirrored on emit (this prevents handlers from running twice), so a third-party script cannot *listen* to those under the `QBCore:` name. Trigger them as usual instead.
+- These events are emitted by the core and are only **mirrored** (old scripts can listen to them under the `QBCore:` name, the core handler stays under `UQCore:`): `Client:OnPlayerLoaded`, `Client:OnPlayerUnload`, `Client:OnPlayerUpdated`, `Client:OnSharedUpdate`, `Client:OnSharedUpdateMultiple`, `Client:PvpHasToggled`, `Client:VehicleInfo`, `Server:OnPlayerUpdated`. A script that *triggers* one of them under the `QBCore:` name does not reach the core handler.
+- Third-party multicharacter / spawn scripts trigger `QBCore:Server:OnPlayerLoaded`, which the core does not accept under that name. Use `uq-multicharacter` / `uq-spawn`, or convert the script. `uq-migrate.py scan` reports this as `TRIGGERS_CORE_EVENT`.
 - Scripts that hard-code NUI URLs like `https://qb-inventory/...` need converting.
-- Not yet verified in-game against a large set of third-party scripts - report problems as issues.
+- Not yet verified in-game against a large set of third-party scripts - report problems as issues. The event bridge is covered by `tools/test-compat.py`.
 
 ## Running Qbox scripts
 
