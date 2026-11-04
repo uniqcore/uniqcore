@@ -6,8 +6,13 @@
 
     * Emit  : when uq-core (or a resource that includes this file) triggers a
               "UQCore:*" event, the matching "QBCore:*" event is triggered too.
-    * Handle: events that uq-core itself handles (the DUAL list below) are also
-              registered under their "QBCore:*" name, so old scripts can call into the core.
+    * Handle: events that third-party scripts send INTO the core (the DUAL list below, minus
+              OUTWARD) are also registered under their "QBCore:*" name, so old scripts can call
+              into the core.
+    * Outward: events the core both handles and emits (the OUTWARD list below, for example
+              OnPlayerLoaded) are mirrored on emit like any other event. The core handler stays
+              registered under the "UQCore:*" name only, so it runs once while old scripts that
+              listen to "QBCore:*" are called too.
 
     Include it in another resource (mirror-only) with:
         shared_script '@uq-core/shared/compat.lua'
@@ -18,8 +23,8 @@
 local NEW, OLD = 'UQCore:', 'QBCore:'
 local IS_CORE = GetCurrentResourceName() == 'uq-core'
 
--- Events handled by uq-core. They are registered under both names and are NOT mirrored on emit
--- (mirroring them would run the core handler twice).
+-- Events handled by uq-core. Inbound ones are registered under both names and are NOT mirrored on emit
+-- (mirroring them would run the core handler twice). See OUTWARD below for the ones the core also emits.
 local DUAL = {
     ['UQCore:CallCommand'] = true,
     ['UQCore:Client:OnPlayerLoaded'] = true,
@@ -49,6 +54,24 @@ local DUAL = {
     ['UQCore:UpdatePlayer'] = true,
 }
 
+-- Subset of DUAL that the core emits itself. These are mirrored on emit and NOT aliased on receive.
+-- (A script that triggers one of these under the QBCore: name will not reach the core handler.)
+local OUTWARD = {
+    ['UQCore:Client:OnPlayerLoaded'] = true,
+    ['UQCore:Client:OnPlayerUnload'] = true,
+    ['UQCore:Client:OnPlayerUpdated'] = true,
+    ['UQCore:Client:OnSharedUpdate'] = true,
+    ['UQCore:Client:OnSharedUpdateMultiple'] = true,
+    ['UQCore:Client:PvpHasToggled'] = true,
+    ['UQCore:Client:VehicleInfo'] = true,
+    ['UQCore:Server:OnPlayerUpdated'] = true,
+}
+
+-- true for events the core receives under both names (and therefore must not mirror on emit)
+local function aliased(name)
+    return DUAL[name] and not OUTWARD[name]
+end
+
 local function toLegacy(name)
     if type(name) == 'string' and name:sub(1, #NEW) == NEW then
         return OLD .. name:sub(#NEW + 1)
@@ -61,7 +84,7 @@ local _TriggerEvent = TriggerEvent
 local seen = setmetatable({}, { __mode = 'k' })
 
 local function alias(name, fn)
-    if not IS_CORE or not DUAL[name] or type(fn) ~= 'function' then return end
+    if not IS_CORE or not aliased(name) or type(fn) ~= 'function' then return end
     local old = toLegacy(name)
     seen[fn] = seen[fn] or {}
     if seen[fn][old] then return end
@@ -71,7 +94,7 @@ end
 
 if IS_CORE then
     function RegisterNetEvent(name, fn)
-        if DUAL[name] then _RegisterNetEvent(toLegacy(name)) end
+        if aliased(name) then _RegisterNetEvent(toLegacy(name)) end
         local handler = _RegisterNetEvent(name, fn)
         alias(name, fn)
         return handler
@@ -88,7 +111,7 @@ end
 
 function TriggerEvent(name, ...)
     local ret = _TriggerEvent(name, ...)
-    if not DUAL[name] then
+    if not aliased(name) then
         local old = toLegacy(name)
         if old then _TriggerEvent(old, ...) end
     end
@@ -99,7 +122,7 @@ if IsDuplicityVersion() then
     local _TriggerClientEvent = TriggerClientEvent
     function TriggerClientEvent(name, target, ...)
         local ret = _TriggerClientEvent(name, target, ...)
-        if not DUAL[name] then
+        if not aliased(name) then
             local old = toLegacy(name)
             if old then _TriggerClientEvent(old, target, ...) end
         end
