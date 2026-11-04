@@ -15,6 +15,7 @@ UniqCore is an open-source roleplay framework for FiveM, forked from the QBCore 
 - `sql/install.sql` - one-file database install (re-runnable)
 - `tools/uq-convert.py` - converts third-party QBCore resources to native UniqCore naming
 - Compatibility layer for QBCore scripts (see [docs/MIGRATION.md](docs/MIGRATION.md))
+- `qbx_core` bridge: run Qbox (`qbx_core`) scripts on UniqCore (see [docs/QBOX.md](docs/QBOX.md))
 
 ## Naming
 
@@ -37,6 +38,7 @@ UniqCore is an open-source roleplay framework for FiveM, forked from the QBCore 
 - FXServer (recent recommended artifact), OneSync enabled
 - MariaDB 10.5+ or MySQL 8+
 - `oxmysql`, `PolyZone`, `progressbar`, `menuv`; optional: `pma-voice`, `screenshot-basic`
+- `ox_lib` only if you use the Qbox bridge (`qbx_core`)
 
 ## License and credits
 

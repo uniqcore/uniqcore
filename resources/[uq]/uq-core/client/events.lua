@@ -188,6 +188,8 @@ RegisterNetEvent('UQCore:Client:OnPlayerUpdated', function(key, val)
         TriggerEvent('UQCore:Client:OnGangUpdate', val.gang)
     elseif UQCore.PlayerData and key then
         UQCore.PlayerData[key] = val
+        -- QBCore sends the full PlayerData on every update; scripts (and QBX.PlayerData) rely on it
+        TriggerEvent('UQCore:Player:SetPlayerData', UQCore.PlayerData)
         if key == 'job' then TriggerEvent('UQCore:Client:OnJobUpdate', val) end
         if key == 'gang' then TriggerEvent('UQCore:Client:OnGangUpdate', val) end
     end

@@ -7,6 +7,7 @@ UniqCore is a fork of the QBCore Framework and its official resources
 
 - Resource names `qb-*` were renamed to `uq-*`, the `QBCore` object and `QBCore:*` events to `UQCore` / `UQCore:*`
 - Upstream README links, CI folders and branding were replaced
+- Added: Qbox bridge resource `qbx_core` (parts copied from https://github.com/Qbox-project/qbx_core, GPL-3.0; see docs/QBOX.md)
 - Added: legacy event bridge (`shared/compat.lua`), `provide 'qb-*'` aliases, `sql/install.sql`, `tools/uq-convert.py`, documentation
 
 ## Rules for this repository

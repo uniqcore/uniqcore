@@ -32,6 +32,10 @@ Typical third-party scripts (`local QBCore = exports['qb-core']:GetCoreObject()`
 - Scripts that hard-code NUI URLs like `https://qb-inventory/...` need converting.
 - Not yet verified in-game against a large set of third-party scripts - report problems as issues.
 
+## Running Qbox scripts
+
+Qbox (`qbx_core`) scripts are supported through the `qbx_core` bridge resource. See [QBOX.md](QBOX.md).
+
 ## Converting a script to native UniqCore
 
 ```bash

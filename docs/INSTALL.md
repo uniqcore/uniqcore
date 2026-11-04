@@ -7,7 +7,7 @@
 | FXServer | Recent recommended artifact; `set onesync on` |
 | Database | MariaDB 10.5+ or MySQL 8+ |
 | Libraries | `oxmysql`, `PolyZone`, `progressbar`, `menuv` |
-| Optional | `pma-voice` (voice), `screenshot-basic` (admin screenshots) |
+| Optional | `pma-voice` (voice), `screenshot-basic` (admin screenshots), `ox_lib` (needed for the Qbox bridge, see [QBOX.md](QBOX.md)) |
 
 Install the libraries from their official repositories and place them in your `resources` folder.
 

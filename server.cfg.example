@@ -14,10 +14,12 @@ ensure oxmysql
 ensure PolyZone
 ensure progressbar
 ensure menuv
+ensure ox_lib               # only needed for the Qbox bridge (qbx_core)
 ensure pma-voice            # optional
 
 ## Core first, then everything else
 ensure uq-core
+ensure qbx_core             # optional: Qbox compatibility bridge, see docs/QBOX.md
 ensure uq-loading
 ensure uq-multicharacter
 ensure uq-spawn
