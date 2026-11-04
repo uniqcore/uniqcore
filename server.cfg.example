@@ -1,0 +1,3 @@
+ensure oxmysql
+ensure uq-core
+ensure [uq]
