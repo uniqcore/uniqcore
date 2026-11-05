@@ -6,10 +6,10 @@
 |---|---|
 | FXServer | Recent recommended artifact; `set onesync on` |
 | Database | MariaDB 10.5+ or MySQL 8+ |
-| Libraries | `oxmysql` (install separately); `PolyZone`, `progressbar`, `menuv` are bundled in `resources/[uq-libs]` |
+| Libraries | `oxmysql`, `PolyZone`, `progressbar`, `menuv` |
 | Optional | `pma-voice` (voice), `screenshot-basic` (admin screenshots), `ox_lib` (needed for the Qbox bridge, see [QBOX.md](QBOX.md)) |
 
-Install `oxmysql` from its official repository. Copy `resources/[uq-libs]` (and optionally `resources/[uq-maps]`) to your server together with `resources/[uq]`.
+Install the libraries from their official repositories and place them in your `resources` folder.
 
 ## 2. Get UniqCore
 

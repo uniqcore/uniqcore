@@ -10,10 +10,8 @@ UniqCore is an open-source roleplay framework for FiveM, forked from the QBCore 
 ## What is included
 
 - `uq-core` - core framework (players, jobs, gangs, items, vehicles, commands, callbacks)
-- 60 `uq-` resources: multicharacter, spawn, inventory, HUD, target, menu, input, radial menu, banking,
-  apartments, houses, garages, vehicle shop, police, ambulance, mechanic, crypto, fitbit, trucker job and more
-- `[uq-libs]`: bundled QBCore libraries (PolyZone, menuv, progressbar, connectqueue, interact-sound,
-  safecracker, bob74_ipl) and `[uq-maps]`: bundled QBCore maps (dealer, hospital, prison)
+- 58 resources: multicharacter, spawn, inventory, HUD, target, menu, input, radial menu, banking,
+  apartments, houses, garages, vehicle shop, police, ambulance, mechanic, and more
 - `sql/install.sql` - one-file database install (re-runnable)
 - `tools/uq-convert.py` - converts third-party QBCore resources to native UniqCore naming
 - Compatibility layer for QBCore scripts (see [docs/MIGRATION.md](docs/MIGRATION.md))
@@ -40,8 +38,7 @@ UniqCore is an open-source roleplay framework for FiveM, forked from the QBCore 
 
 - FXServer (recent recommended artifact), OneSync enabled
 - MariaDB 10.5+ or MySQL 8+
-- `oxmysql` (not bundled); `PolyZone`, `progressbar`, `menuv` are bundled in `resources/[uq-libs]`;
-  optional (not bundled): `pma-voice`, `screenshot-basic`
+- `oxmysql`, `PolyZone`, `progressbar`, `menuv`; optional: `pma-voice`, `screenshot-basic`
 - `ox_lib` only if you use the Qbox bridge (`qbx_core`)
 
 ## License and credits

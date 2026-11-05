@@ -1,14 +1,6 @@
 # Changelog
 
 ## Unreleased
-- Imported the QBCore resources that were missing: `uq-crypto` (qb-crypto, with `crypto` table in `sql/install.sql`),
-  `uq-truckerjob` (qb-truckerjob) and `uq-fitbit` (qb-fitbit); all converted with `tools/uq-convert.py`, with `provide 'qb-*'` aliases
-- Added bundled QBCore libraries in `resources/[uq-libs]` (PolyZone, menuv, progressbar, connectqueue, interact-sound,
-  safecracker, bob74_ipl) and maps in `resources/[uq-maps]` (dealer_map, hospital_map, prison_map); see NOTICE.md for licenses
-- Fixed: job reputation. `uq-truckerjob` called a removed `AddJobReputation`; it now uses the core's `AddRep('trucker', n)`.
-  `uq-phone` trucker app and `/setmetadata trucker` now read/write `metadata.rep.trucker` (there is no `jobrep` metadata) and the
-  missing `exports['uq-trucker']:GetTier` is provided by `uq-truckerjob` (`Config.Tiers`)
-- uq-core: added `fitbit` to the default player metadata (needed by `uq-fitbit`)
 - Added `es_extended` bridge resource (`resources/[uq]/es_extended`): ESX server + client API on top of uq-core / uq-inventory
   (`ESX.GetPlayerFromId`, full `xPlayer`, callbacks, commands, usable items, OneSync helpers, `ESX.Game`, `ESX.Streaming`,
   `ESX.UI.Menu` registry, `esx:*` events, `@es_extended/imports.lua` and `locale.lua`); `black_money` account; optional

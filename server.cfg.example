@@ -10,16 +10,12 @@ set onesync on
 sets locale "en-US"
 
 ## Required libraries (order matters)
-ensure oxmysql              # not bundled: install from https://github.com/overextended/oxmysql
-ensure PolyZone             # bundled in resources/[uq-libs]
-ensure progressbar          # bundled
-ensure menuv                # bundled
-ensure interact-sound       # bundled
-ensure ox_lib               # not bundled; only needed for the Qbox bridge (qbx_core)
-ensure pma-voice            # not bundled; optional
-#ensure connectqueue        # bundled, optional join queue
-#ensure safecracker         # bundled, optional
-#ensure bob74_ipl           # bundled, optional (extra interiors)
+ensure oxmysql
+ensure PolyZone
+ensure progressbar
+ensure menuv
+ensure ox_lib               # only needed for the Qbox bridge (qbx_core)
+ensure pma-voice            # optional
 
 ## Core first, then everything else
 ensure uq-core
@@ -29,7 +25,6 @@ ensure uq-loading
 ensure uq-multicharacter
 ensure uq-spawn
 ensure [uq]
-#ensure [uq-maps]           # bundled optional maps: dealer_map, hospital_map, prison_map
 
 ## Permissions
 add_ace group.admin command allow
