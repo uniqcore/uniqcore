@@ -17,3 +17,15 @@ UniqCore is a fork of the QBCore Framework and its official resources
 - Any distribution of UniqCore or derivative works must provide the source under GPL-3.0
 
 Third-party resources keep their own authors and licenses; check each resource folder for its LICENSE.
+
+## Bundled libraries and maps (source: qbcore-fivem mirror of the former QBCore repositories)
+
+| Folder | License in source repository |
+|---|---|
+| `[uq]/uq-crypto`, `uq-truckerjob`, `uq-fitbit` | GPL-3.0 |
+| `[uq-libs]/PolyZone` | MIT (mkafrin) |
+| `[uq-libs]/menuv` | GPL-3.0 (ThymonA) |
+| `[uq-libs]/interact-sound` | MIT |
+| `[uq-libs]/bob74_ipl` | MIT |
+| `[uq-maps]/hospital_map` | license.md in folder |
+| `[uq-libs]/progressbar`, `connectqueue`, `safecracker`; `[uq-maps]/dealer_map`, `prison_map` | **no license file in the source repository** - confirm terms with the authors before redistributing |
