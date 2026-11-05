@@ -73,6 +73,9 @@ Typical third-party scripts (`local QBCore = exports['qb-core']:GetCoreObject()`
 
 Qbox (`qbx_core`) scripts are supported through the `qbx_core` bridge resource. See [QBOX.md](QBOX.md).
 
+ESX servers: the `es_extended` bridge runs ESX scripts, and `uq-migrate.py esx-scan / esx-cfg / esx-jobs / esx-items / esx-db`
+move the server and the database. See [ESX.md](ESX.md).
+
 ## Converting a script to native UniqCore
 
 ```bash

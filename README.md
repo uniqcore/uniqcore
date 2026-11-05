@@ -16,6 +16,7 @@ UniqCore is an open-source roleplay framework for FiveM, forked from the QBCore 
 - `tools/uq-convert.py` - converts third-party QBCore resources to native UniqCore naming
 - Compatibility layer for QBCore scripts (see [docs/MIGRATION.md](docs/MIGRATION.md))
 - `qbx_core` bridge: run Qbox (`qbx_core`) scripts on UniqCore (see [docs/QBOX.md](docs/QBOX.md))
+- `es_extended` bridge: run ESX scripts on UniqCore, plus ESX migration tools (see [docs/ESX.md](docs/ESX.md))
 
 ## Naming
 

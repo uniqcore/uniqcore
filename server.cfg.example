@@ -20,6 +20,7 @@ ensure pma-voice            # optional
 ## Core first, then everything else
 ensure uq-core
 ensure qbx_core             # optional: Qbox compatibility bridge, see docs/QBOX.md
+ensure es_extended          # optional: ESX compatibility bridge, see docs/ESX.md
 ensure uq-loading
 ensure uq-multicharacter
 ensure uq-spawn

@@ -1,6 +1,13 @@
 # Changelog
 
 ## Unreleased
+- Added `es_extended` bridge resource (`resources/[uq]/es_extended`): ESX server + client API on top of uq-core / uq-inventory
+  (`ESX.GetPlayerFromId`, full `xPlayer`, callbacks, commands, usable items, OneSync helpers, `ESX.Game`, `ESX.Streaming`,
+  `ESX.UI.Menu` registry, `esx:*` events, `@es_extended/imports.lua` and `locale.lua`); `black_money` account; optional
+  read-only `users` / `owned_vehicles` views (`sql/esx_compat_views.sql`)
+- `tools/uq-migrate.py`: `esx-scan`, `esx-cfg`, `esx-jobs`, `esx-items`, `esx-db` (characters, inventory, loadout, vehicles,
+  identifier rewrite of other ESX tables). Tests: `tools/test-esx-bridge.py`, `tools/test-esx-migrate.py`
+- Added docs/ESX.md
 - Fixed: scripts listening to `QBCore:Client:OnPlayerLoaded`, `OnPlayerUnload`, `OnPlayerUpdated`, `OnSharedUpdate(Multiple)`, `PvpHasToggled`, `VehicleInfo` and `QBCore:Server:OnPlayerUpdated` were never called, because the legacy bridge did not mirror events the core also handles. These are now mirrored (core handler still runs once). Added `tools/test-compat.py`
 - Fixed: `sql/install.sql` failed on a fresh database (foreign key `player_vehicles` -> `players` between different collations, then duplicate `ADD COLUMN`). `players` now has an explicit collation and every `ALTER` is guarded, so the file can be imported more than once as documented
 - Fixed: stale `AUTO_INCREMENT=N` counters from old dumps in the SQL files (new servers started ids at 4144, 325, ...)
