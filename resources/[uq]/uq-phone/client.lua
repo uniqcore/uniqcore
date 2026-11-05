@@ -889,7 +889,7 @@ RegisterNUICallback('RemoveApplication', function(data, cb)
 end)
 
 RegisterNUICallback('GetTruckerData', function(_, cb)
-    local TruckerMeta = UQCore.Functions.GetPlayerData().metadata['jobrep']['trucker']
+    local TruckerMeta = ((UQCore.Functions.GetPlayerData().metadata['rep'] or {})['trucker'] or 0)
     local TierData = exports['uq-trucker']:GetTier(TruckerMeta)
     cb(TierData)
 end)
