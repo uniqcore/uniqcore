@@ -30,6 +30,10 @@ UniqCore is an open-source roleplay framework for FiveM, forked from the QBCore 
 
 ## Quick start
 
+**txAdmin:** deploy with the recipe in [`txAdminRecipe/uniqcore.yaml`](txAdminRecipe/uniqcore.yaml) (see [docs/INSTALL.md](docs/INSTALL.md)).
+
+**Manual:**
+
 1. Install the dependencies and database - see [docs/INSTALL.md](docs/INSTALL.md)
 2. Copy `resources/[uq]` into your server's `resources` folder
 3. Use `server.cfg.example` as the base for your `server.cfg`

@@ -1,5 +1,13 @@
 # UniqCore installation guide
 
+## Quick install with txAdmin
+
+In txAdmin choose **Deploy**, then **Custom Template / Recipe URL**, and use the raw URL of
+[`txAdminRecipe/uniqcore.yaml`](../txAdminRecipe/uniqcore.yaml). The recipe downloads UniqCore, the
+required libraries and `pma-voice`, imports `sql/install.sql` and writes a ready `server.cfg`.
+The repository must be public for txAdmin to download it. The manual steps below are for servers
+without txAdmin.
+
 ## 1. Prerequisites
 
 | Requirement | Notes |

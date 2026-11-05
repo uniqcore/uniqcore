@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Added txAdmin deployment recipe (`txAdminRecipe/uniqcore.yaml`) and its `server.cfg`: installs UniqCore, oxmysql, ox_lib,
+  menuv, PolyZone, interact-sound, progressbar, pma-voice and imports `sql/install.sql`
 - Added `es_extended` bridge resource (`resources/[uq]/es_extended`): ESX server + client API on top of uq-core / uq-inventory
   (`ESX.GetPlayerFromId`, full `xPlayer`, callbacks, commands, usable items, OneSync helpers, `ESX.Game`, `ESX.Streaming`,
   `ESX.UI.Menu` registry, `esx:*` events, `@es_extended/imports.lua` and `locale.lua`); `black_money` account; optional

@@ -1,0 +1,91 @@
+$engine: 3
+$onesync: on
+name: UniqCore Framework
+version: 0.1.0
+author: UniqCore
+description: UniqCore, an open-source FiveM RP framework forked from QBCore - jobs, gangs, housing, inventory, phone and more, with QBCore, Qbox and ESX script compatibility.
+
+# NOTE: txAdmin downloads the repository anonymously, so github.com/uniqcore/uniqcore
+# must be public for this recipe to work.
+
+tasks:
+  # Base files: server.cfg, SQL and the [uq] resources all come from this repository
+  - action: download_github
+    src: https://github.com/uniqcore/uniqcore
+    ref: main
+    dest: ./tmp/uniqcore
+
+  - action: move_path
+    src: ./tmp/uniqcore/txAdminRecipe/server.cfg
+    dest: ./server.cfg
+
+  # Database
+  - action: connect_database
+  - action: query_database
+    file: ./tmp/uniqcore/sql/install.sql
+
+  # UniqCore resources
+  - action: move_path
+    src: ./tmp/uniqcore/resources/[uq]
+    dest: ./resources/[uq]
+
+  # Default FiveM resources (without the old chat)
+  - action: download_github
+    src: https://github.com/citizenfx/cfx-server-data
+    subpath: resources
+    dest: ./resources/[cfx-default]
+  - action: remove_path
+    path: ./resources/[cfx-default]/[gameplay]/chat
+
+  # Required libraries
+  - action: download_file
+    path: ./tmp/files/oxmysql.zip
+    url: https://github.com/overextended/oxmysql/releases/download/v2.14.3/oxmysql.zip
+  - action: unzip
+    src: ./tmp/files/oxmysql.zip
+    dest: ./resources/[standalone]
+
+  # ox_lib is needed by the qbx_core bridge, which starts together with [uq]
+  - action: download_file
+    path: ./tmp/files/ox_lib.zip
+    url: https://github.com/overextended/ox_lib/releases/download/v3.42.0/ox_lib.zip
+  - action: unzip
+    src: ./tmp/files/ox_lib.zip
+    dest: ./resources/[standalone]
+
+  - action: download_file
+    path: ./tmp/files/menuv.zip
+    url: https://github.com/ThymonA/menuv/releases/download/v1.4.1/menuv_v1.4.1.zip
+  - action: unzip
+    src: ./tmp/files/menuv.zip
+    dest: ./resources/[standalone]/menuv
+
+  - action: download_github
+    src: https://github.com/mkafrin/PolyZone
+    ref: master
+    dest: ./resources/[standalone]/PolyZone
+
+  - action: download_github
+    src: https://github.com/plunkettscott/interact-sound
+    ref: master
+    dest: ./resources/[standalone]/interact-sound
+
+  # progressbar: the original repository no longer exists. This is the community copy
+  # of the former QBCore resource (no license file). Replace it once UniqCore ships its own.
+  - action: download_github
+    src: https://github.com/qbcore-fivem/progressbar
+    ref: main
+    dest: ./resources/[standalone]/progressbar
+
+  - action: waste_time # prevent github throttling
+    seconds: 10
+
+  # Voice
+  - action: download_github
+    src: https://github.com/AvarianKnight/pma-voice
+    ref: main
+    dest: ./resources/[voice]/pma-voice
+
+  # Clean up
+  - action: remove_path
+    path: ./tmp
