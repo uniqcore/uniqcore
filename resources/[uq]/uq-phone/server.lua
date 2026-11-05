@@ -1066,9 +1066,9 @@ UQCore.Commands.Add('setmetadata', 'Set Player Metadata (God Only)', {}, false, 
     if args[1] then
         if args[1] == 'trucker' then
             if args[2] then
-                local newrep = Player.PlayerData.metadata['rep'] or {}
-                newrep.trucker = tonumber(args[2]) or 0
-                Player.Functions.SetMetaData('rep', newrep)
+                local newrep = Player.PlayerData.metadata['jobrep']
+                newrep.trucker = tonumber(args[2])
+                Player.SetMetaData('jobrep', newrep)
             end
         end
     end

@@ -75,7 +75,6 @@ UQCore.Config.Player.PlayerDefaults = {
         status = {},
         phone = {},
         rep = {},
-        fitbit = {},
         currentapartment = nil,
         callsign = 'NO CALLSIGN',
         bloodtype = function() return UQCore.Config.Player.Bloodtypes[math.random(1, #UQCore.Config.Player.Bloodtypes)] end,
