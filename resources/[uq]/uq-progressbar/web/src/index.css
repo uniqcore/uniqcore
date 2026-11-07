@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: 12 12 12; --paper: 254 254 254;
+  --g1: 228 228 229; --g2: 198 199 202; --g3: 145 146 150; --g4: 56 60 66; --g5: 44 48 53; --g6: 32 34 38; --g7: 18 19 21;
+  /* core tarafından (uq-ui) ezilir */
+  --brand: 0 248 185; --brand2: 64 229 255; --on: 12 12 12; --err: 255 74 74;
+  --radius: 0.35rem;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+}
+
+html { font-size: 1.4815vh; } /* 1080p = 16px, yüksekliğe göre ölçeklenir */
+body {
+  margin: 0; overflow: hidden; background: transparent; color: rgb(var(--paper));
+  font-family: 'Barlow', system-ui, sans-serif; -webkit-font-smoothing: antialiased; user-select: none;
+}
+
+.display { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.02em; font-weight: 700; line-height: 1; }
+.lbl { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(var(--g3)); font-weight: 500; }
+
+@keyframes uq-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes uq-rise { from { opacity: 0; transform: translateY(0.5rem); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) { * { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
