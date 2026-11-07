@@ -43,7 +43,7 @@ end, function()
 end)
 ```
 
-`Progressbar(name, label, duration, useWhileDead, canCancel, disableControls, animation, prop, propTwo, onFinish, onCancel)` requires the `progressbar` resource to be started.
+`Progressbar(name, label, duration, useWhileDead, canCancel, disableControls, animation, prop, propTwo, onFinish, onCancel)` requires the `uq-progressbar` resource (shipped with UniqCore) to be started.
 
 ## Callbacks
 

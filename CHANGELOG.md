@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- Added `uq-ui` (core UI theme: brand color, radius, font per player, `/uitheme`, broadcast to every NUI) and `uq-progressbar`
+  (React + Vite + Tailwind NUI, `progressbar`-compatible `Progress` export, also `provide`s `progressbar`). The external
+  `progressbar` download was removed from the txAdmin recipe and `server.cfg` files; `UQCore.Functions.Progressbar` now calls `uq-progressbar`
 - Added `tools/discord-setup`: builds the English community Discord (roles, channels, forums, rules/FAQ) and wires GitHub
   releases, commits, pull requests and issues into `#releases` / `#github-feed` via webhooks
 - Added release workflow: pushing a `v*` tag creates a GitHub release

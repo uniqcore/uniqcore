@@ -14,7 +14,7 @@ without txAdmin.
 |---|---|
 | FXServer | Recent recommended artifact; `set onesync on` |
 | Database | MariaDB 10.5+ or MySQL 8+ |
-| Libraries | `oxmysql`, `PolyZone`, `progressbar`, `menuv` |
+| Libraries | `oxmysql`, `PolyZone`, `menuv` (the progress bar ships as `uq-progressbar`) |
 | Optional | `pma-voice` (voice), `screenshot-basic` (admin screenshots), `ox_lib` (needed for the Qbox bridge, see [QBOX.md](QBOX.md)) |
 
 Install the libraries from their official repositories and place them in your `resources` folder.

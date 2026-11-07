@@ -191,8 +191,8 @@ function UQCore.Functions.Notify(text, texttype, length, icon)
 end
 
 function UQCore.Functions.Progressbar(name, label, duration, useWhileDead, canCancel, disableControls, animation, prop, propTwo, onFinish, onCancel)
-    if GetResourceState('progressbar') ~= 'started' then error('progressbar needs to be started in order for UQCore.Functions.Progressbar to work') end
-    exports['progressbar']:Progress({
+    if GetResourceState('uq-progressbar') ~= 'started' then error('uq-progressbar needs to be started in order for UQCore.Functions.Progressbar to work') end
+    exports['uq-progressbar']:Progress({
         name = name:lower(),
         duration = duration,
         label = label,

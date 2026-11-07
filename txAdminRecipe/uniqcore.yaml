@@ -70,13 +70,6 @@ tasks:
     ref: master
     dest: ./resources/[standalone]/interact-sound
 
-  # progressbar: the original repository no longer exists. This is the community copy
-  # of the former QBCore resource (no license file). Replace it once UniqCore ships its own.
-  - action: download_github
-    src: https://github.com/qbcore-fivem/progressbar
-    ref: main
-    dest: ./resources/[standalone]/progressbar
-
   - action: waste_time # prevent github throttling
     seconds: 10
 

@@ -42,7 +42,7 @@ UniqCore is an open-source roleplay framework for FiveM, forked from the QBCore 
 
 - FXServer (recent recommended artifact), OneSync enabled
 - MariaDB 10.5+ or MySQL 8+
-- `oxmysql`, `PolyZone`, `progressbar`, `menuv`; optional: `pma-voice`, `screenshot-basic`
+- `oxmysql`, `PolyZone`, `menuv`; optional: `pma-voice`, `screenshot-basic`
 - `ox_lib` only if you use the Qbox bridge (`qbx_core`)
 
 ## License and credits

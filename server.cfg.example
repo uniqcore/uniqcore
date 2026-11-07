@@ -12,7 +12,8 @@ sets locale "en-US"
 ## Required libraries (order matters)
 ensure oxmysql
 ensure PolyZone
-ensure progressbar
+ensure uq-ui
+ensure uq-progressbar
 ensure menuv
 ensure ox_lib               # only needed for the Qbox bridge (qbx_core)
 ensure pma-voice            # optional
