@@ -1,0 +1,23 @@
+{
+  "shots": [
+    {
+      "file": "preview.png",
+      "steps": [
+        { "after": 0, "message": { "action": "uq-progress:start", "data": { "label": "Repairing engine", "duration": 10000, "canCancel": true, "cancelKey": "X", "cancelText": "Cancel", "cancelledText": "Cancelled" } } }
+      ],
+      "wait": 5800,
+      "selector": "#root > div",
+      "pad": 40
+    },
+    {
+      "file": "preview-theme.png",
+      "theme": { "brand": "#ff3b4e", "radius": 0.5, "condensed": true },
+      "steps": [
+        { "after": 0, "message": { "action": "uq-progress:start", "data": { "label": "Lockpicking", "duration": 10000, "canCancel": true, "cancelKey": "X", "cancelText": "Cancel", "cancelledText": "Cancelled" } } }
+      ],
+      "wait": 3500,
+      "selector": "#root > div",
+      "pad": 40
+    }
+  ]
+}

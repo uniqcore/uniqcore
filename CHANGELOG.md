@@ -1,6 +1,13 @@
 # Changelog
 
 ## Unreleased
+- UI: `uq-streetraces` now has a React + Vite + Tailwind NUI on `ui/kit` (start lights, racer count, prize pool; theme from `uq-ui`,
+  fonts bundled instead of the Google Fonts CDN, no jQuery). The Lua side and its message format are unchanged.
+  `ui/kit` got `useNuiMessage` (listen to messages that carry their fields next to `action`) and `debugData` accepts such messages.
+  New `tools/check-nui-contract.py` (Lua messages/callbacks vs. UI) and `tools/ui-preview.py` (README preview images from `web/preview.json`);
+  `uq-progressbar` and `uq-streetraces` have preview images in their README
+- `uq-core`: character deletion also removes `phone_gallery`, `phone_tweets` and the personal `bank_statements` rows and logs a rolled back
+  delete; `Player.Save` keeps the last position instead of saving `0,0,0` when the ped is gone
 - Round 3 (security + missing pieces):
   - `uq-drugs`: `robCornerDrugs` / `giveStealItems` could duplicate items (unchecked `RemoveItem`, global stolen list); the client-triggered
     `updateDealerItems` (free money, stock tampering) was removed because shop purchases and stock already run server-side in `uq-inventory`
