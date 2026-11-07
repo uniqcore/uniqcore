@@ -133,7 +133,7 @@ RegisterNetEvent('uq-trunk:client:KidnapGetIn', function(veh)
                                 DetachEntity(ped, true, true)
                                 ClearPedTasks(ped)
                                 inTrunk = false
-                                TriggerServerEvent('uq-smallresources:trunk:server:setTrunkBusy', plate, nil)
+                                TriggerServerEvent('uq-trunk:server:setTrunkBusy', plate, false)
                                 SetEntityCoords(ped, vehCoords.x, vehCoords.y, vehCoords.z)
                                 SetEntityCollision(PlayerPedId(), true, true)
                                 TrunkCam(false)

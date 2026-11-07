@@ -29,6 +29,19 @@ local function UpdateBlips()
     TriggerClientEvent('police:client:UpdateBlips', -1, dutyPlayers)
 end
 
+local lastBlipUpdate = {}
+RegisterNetEvent('police:server:UpdateBlips', function()
+    local src = source
+    local now = GetGameTimer()
+    if lastBlipUpdate[src] and now - lastBlipUpdate[src] < 2000 then return end
+    lastBlipUpdate[src] = now
+    UpdateBlips()
+end)
+
+AddEventHandler('playerDropped', function()
+    lastBlipUpdate[source] = nil
+end)
+
 local function GetCurrentCops()
     local amount = 0
     local players = UQCore.Functions.GetUQPlayers()

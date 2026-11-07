@@ -962,7 +962,6 @@ local function reloadSkin(health)
     Citizen.Wait(1000)                               -- Safety Delay
 
     TriggerServerEvent('uq-clothes:loadPlayerSkin')  -- LOADING PLAYER'S CLOTHES
-    TriggerServerEvent('uq-clothing:loadPlayerSkin') -- LOADING PLAYER'S CLOTHES - Event 2
 
     SetPedMaxHealth(PlayerId(), maxhealth)
     Citizen.Wait(1000) -- Safety Delay
