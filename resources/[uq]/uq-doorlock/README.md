@@ -96,7 +96,7 @@ This doorlock system is based on [nui_doorlock by thelindat](https://github.com/
 
 # License
 
-    UQCore Framework
+    QBCore Framework
     Copyright (C) 2021 Hawaii_Beach, Linden, Joshua Eger
 
     This program is free software: you can redistribute it and/or modify

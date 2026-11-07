@@ -17,3 +17,13 @@ UniqCore is a fork of the QBCore Framework and its official resources
 - Any distribution of UniqCore or derivative works must provide the source under GPL-3.0
 
 Third-party resources keep their own authors and licenses; check each resource folder for its LICENSE.
+
+## Copyright notices
+
+The original QBCore copyright notices ("QBCore Framework, Copyright (C) 2021 Joshua Eger" and the variants that
+name other authors) are kept word for word in the files that carry them. Changes made by UniqCore are listed above
+and in the git history. Resources that had no LICENSE file (`es_extended`, `uq-hud`, `uq-progressbar`, `uq-ui`)
+now ship the GPL-3.0 text.
+
+Assets and libraries that are not covered by the GPL, and the ones whose terms still need to be confirmed, are
+listed in [THIRD_PARTY.md](THIRD_PARTY.md).

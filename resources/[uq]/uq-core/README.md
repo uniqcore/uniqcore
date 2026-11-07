@@ -4,7 +4,7 @@
 
 # License
 
-    UQCore Framework
+    QBCore Framework
     Copyright (C) 2015-2022 ESX (Jérémie N'gadi), Joshua Eger
 
     This program is free software: you can redistribute it and/or modify

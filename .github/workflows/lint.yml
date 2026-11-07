@@ -1,0 +1,29 @@
+name: Lint
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  luacheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download luacheck
+        run: |
+          curl -fsSL -o luacheck https://github.com/lunarmodules/luacheck/releases/download/v1.2.0/luacheck
+          chmod +x luacheck
+
+      - name: Lint Lua resources
+        # luacheck exits 1 for warnings and 2 for errors (syntax). Warnings are printed, only errors fail the job.
+        run: |
+          set +e
+          python3 tools/lint.py ./luacheck --formatter plain
+          code=$?
+          if [ "$code" -ge 2 ]; then exit "$code"; fi
+          exit 0

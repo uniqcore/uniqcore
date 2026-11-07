@@ -3,7 +3,7 @@ Taxi Job For UQ-Core
 
 # License
 
-    UQCore Framework
+    QBCore Framework
     Copyright (C) 2021 Joshua Eger
 
     This program is free software: you can redistribute it and/or modify

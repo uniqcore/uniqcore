@@ -50,8 +50,14 @@ UniqCore is an open-source roleplay framework for FiveM, forked from the QBCore 
 
 UniqCore is free and open source, distributed under **GPL-3.0**, the same license as QBCore. It is not sold.
 Original license files and copyright notices are preserved. See [NOTICE.md](NOTICE.md). Any fork or
-derivative must stay open source under the same license. Third-party assets (for example the K4MB1 shells in
+derivative must stay open source under the same license. Third-party assets and libraries are listed in
+[THIRD_PARTY.md](THIRD_PARTY.md). Third-party assets (for example the K4MB1 shells in
 `uq-interior`) keep their own authors and terms.
+
+## Development
+
+`python3 tools/lint.py` runs luacheck over every resource (it rewrites FiveM-only syntax such as `+=`, backtick hashes
+and `?.` in a temp copy first). The same check runs in GitHub Actions on every push and pull request.
 
 ## Security
 

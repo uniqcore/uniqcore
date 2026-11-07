@@ -3,7 +3,7 @@ Real Estate for UQ-Core Framework :house_with_garden:
 
 # License
 
-    UQCore Framework
+    QBCore Framework
     Copyright (C) 2021 Joshua Eger
 
     This program is free software: you can redistribute it and/or modify
