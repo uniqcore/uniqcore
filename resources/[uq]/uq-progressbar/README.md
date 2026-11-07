@@ -25,4 +25,5 @@ Blocking helper: add `client_script '@uq-progressbar/import.lua'`, then `if UQPr
 Colors, radius and font come from `uq-ui` (`/uitheme`). Set `Config.Debug = true` for the `/uqprogress [ms]` test command.
 
 ## NUI development
+Shared tokens, hooks and theme come from `ui/kit` (see [docs/UI.md](../../../docs/UI.md)).
 `cd web && npm i && npm run dev` (browser demo), `npm run build` writes `../html` (committed, no build step on the server).

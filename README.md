@@ -14,6 +14,7 @@ UniqCore is an open-source roleplay framework for FiveM, forked from the QBCore 
   apartments, houses, garages, vehicle shop, police, ambulance, mechanic, and more
 - `sql/install.sql` - one-file database install (re-runnable)
 - `tools/uq-convert.py` - converts third-party QBCore resources to native UniqCore naming
+- Shared NUI kit with a player-controlled theme: `uq-ui`, `ui/kit`, `uq-progressbar` (see [docs/UI.md](docs/UI.md))
 - Compatibility layer for QBCore scripts (see [docs/MIGRATION.md](docs/MIGRATION.md))
 - `qbx_core` bridge: run Qbox (`qbx_core`) scripts on UniqCore (see [docs/QBOX.md](docs/QBOX.md))
 - `es_extended` bridge: run ESX scripts on UniqCore, plus ESX migration tools (see [docs/ESX.md](docs/ESX.md))

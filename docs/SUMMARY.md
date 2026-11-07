@@ -34,6 +34,7 @@
 * [Resource overview](resources/overview.md)
 * [uq-inventory](resources/inventory.md)
 * [uq-target](resources/target.md)
+* [UI kit and theme](UI.md)
 
 ## Migration & Compatibility
 

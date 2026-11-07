@@ -10,5 +10,5 @@ broadcasts it to every UniqCore NUI, so all scripts follow the player's personal
 
 ## Using the theme in a script
 1. `fxmanifest.lua`: `client_script '@uq-ui/shared/theme.lua'`
-2. In the NUI, copy `uq-progressbar/web/src/kit/useTheme.ts` and call `useTheme()` once in `App.tsx`.
+2. In the NUI (built from `ui/template`), call `useTheme()` from `@uq/kit` once in `App.tsx`.
 3. Style with the token classes (`bg-brand`, `text-brand`, `rounded-uq`, `font-display`).

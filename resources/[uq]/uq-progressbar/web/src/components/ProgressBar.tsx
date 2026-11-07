@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { debugData, useNuiEvent } from '../kit/useNui'
+import { debugData, useNuiEvent } from '@uq/kit'
 
 interface StartData {
   label: string; duration: number; canCancel: boolean

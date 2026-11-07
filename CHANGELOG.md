@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Added shared NUI kit `ui/kit` (`@uq/kit`: design tokens, base styles, Tailwind preset, `useNuiEvent` / `fetchNui` / `useTheme`) and
+  `ui/template` for new script NUIs; `uq-progressbar` now builds on the kit instead of carrying its own copy. Added docs/UI.md
 - Added `uq-ui` (core UI theme: brand color, radius, font per player, `/uitheme`, broadcast to every NUI) and `uq-progressbar`
   (React + Vite + Tailwind NUI, `progressbar`-compatible `Progress` export, also `provide`s `progressbar`). The external
   `progressbar` download was removed from the txAdmin recipe and `server.cfg` files; `UQCore.Functions.Progressbar` now calls `uq-progressbar`
