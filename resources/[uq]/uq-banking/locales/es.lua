@@ -15,6 +15,7 @@ local Translations = {
     error = {
         error = 'Ocurrió un error',
         access = 'No autorizado',
+        daily_limit = 'Límite diario del cajero alcanzado',
         account = 'Cuenta no encontrada',
         accounts = 'Número máximo de cuentas creadas',
         user = 'Usuario ya añadido',

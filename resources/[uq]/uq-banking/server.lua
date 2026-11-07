@@ -52,6 +52,40 @@ local function hasAccountAccess(Player, citizenid, accountName)
     return false
 end
 
+-- Daily ATM limit. The server cannot see map props, so "at a bank branch" is checked against Config.locations;
+-- a withdrawal made anywhere else is treated as an ATM withdrawal and counts toward the daily limit.
+local BANK_BRANCH_RADIUS = 12.0
+
+local function isAtBankBranch(src)
+    local ped = GetPlayerPed(src)
+    if not ped or ped == 0 then return false end
+    local coords = GetEntityCoords(ped)
+    for i = 1, #Config.locations do
+        if #(coords - Config.locations[i]) <= BANK_BRANCH_RADIUS then return true end
+    end
+    return false
+end
+
+local function getAtmUsage(Player)
+    local today = os.date('%Y-%m-%d')
+    local usage = Player.PlayerData.metadata and Player.PlayerData.metadata['atmwithdrawn']
+    if type(usage) ~= 'table' or usage.day ~= today then return { day = today, total = 0 } end
+    return usage
+end
+
+-- Returns true when the withdrawal is allowed (does not record it)
+local function atmLimitAllows(src, Player, amount)
+    if not Config.useDailyLimit or isAtBankBranch(src) then return true end
+    return getAtmUsage(Player).total + amount <= Config.dailyLimit
+end
+
+local function recordAtmWithdrawal(src, Player, amount)
+    if not Config.useDailyLimit or isAtBankBranch(src) then return end
+    local usage = getAtmUsage(Player)
+    usage.total = usage.total + amount
+    Player.SetMetaData('atmwithdrawn', usage)
+end
+
 local function fail(cb, key)
     return cb({ success = false, message = Lang:t(key or 'error.error') })
 end
@@ -267,10 +301,12 @@ UQCore.Functions.CreateCallback('uq-banking:server:withdraw', function(source, c
     local withdrawAmount = validAmount(data.amount)
     if type(accountName) ~= 'string' or not withdrawAmount then return fail(cb) end
     local reason = cleanReason(data.reason, 'Bank Withdrawal')
+    if not atmLimitAllows(src, Player, withdrawAmount) then return fail(cb, 'error.daily_limit') end
     if accountName == 'checking' then
         if Player.PlayerData.money.bank < withdrawAmount then return fail(cb, 'error.money') end
         if not Player.RemoveMoney('bank', withdrawAmount, 'bank withdrawal') then return fail(cb) end
         Player.AddMoney('cash', withdrawAmount, 'bank withdrawal')
+        recordAtmWithdrawal(src, Player, withdrawAmount)
         if not CreateBankStatement(src, 'checking', withdrawAmount, reason, 'withdraw', 'player') then return fail(cb) end
         return cb({ success = true, message = Lang:t('success.withdraw') })
     end
@@ -279,6 +315,7 @@ UQCore.Functions.CreateCallback('uq-banking:server:withdraw', function(source, c
     if GetAccountBalance(accountName) < withdrawAmount then return fail(cb, 'error.money') end
     if not RemoveMoney(accountName, withdrawAmount) then return fail(cb) end
     Player.AddMoney('cash', withdrawAmount, 'bank account: ' .. accountName .. ' withdrawal')
+    recordAtmWithdrawal(src, Player, withdrawAmount)
     if not CreateBankStatement(src, accountName, withdrawAmount, reason, 'withdraw', Accounts[accountName].account_type) then return fail(cb) end
     cb({ success = true, message = Lang:t('success.withdraw') })
 end)

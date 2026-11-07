@@ -15,6 +15,7 @@ local Translations = {
     error = {
         error = 'Ein Fehler ist aufgetreten',
         access = 'Nicht autorisiert',
+        daily_limit = 'Tageslimit am Geldautomaten erreicht',
         account = 'Konto nicht gefunden',
         accounts = 'Maximale Anzahl von Konten erstellt',
         user = 'Benutzer bereits hinzugefügt',

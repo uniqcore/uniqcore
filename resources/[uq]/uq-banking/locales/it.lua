@@ -13,6 +13,7 @@ local Translations = {
     error = {
         error = 'Errore',
         access = 'Autorizzazione Negata',
+        daily_limit = 'Limite giornaliero del bancomat raggiunto',
         account = 'Conto Corrente non Trovato',
         accounts = 'Hai raggiunto il limite di Conti Correnti da poter creare',
         user = 'Utente già autorizzato',
