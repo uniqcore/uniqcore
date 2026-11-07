@@ -15,6 +15,7 @@ local Translations = {
     error = {
         error = 'An error occurred',
         access = 'Not authorized',
+        daily_limit = 'Daily ATM limit reached',
         account = 'Account not found',
         accounts = 'Max accounts created',
         user = 'User already added',

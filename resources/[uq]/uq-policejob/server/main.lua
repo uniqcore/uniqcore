@@ -26,8 +26,23 @@ local function UpdateBlips()
             }
         end
     end
-    TriggerClientEvent('police:client:UpdateBlips', -1, dutyPlayers)
+    for i = 1, #dutyPlayers do
+        TriggerClientEvent('police:client:UpdateBlips', dutyPlayers[i].source, dutyPlayers)
+    end
 end
+
+local lastBlipUpdate = {}
+RegisterNetEvent('police:server:UpdateBlips', function()
+    local src = source
+    local now = GetGameTimer()
+    if lastBlipUpdate[src] and now - lastBlipUpdate[src] < 2000 then return end
+    lastBlipUpdate[src] = now
+    UpdateBlips()
+end)
+
+AddEventHandler('playerDropped', function()
+    lastBlipUpdate[source] = nil
+end)
 
 local function GetCurrentCops()
     local amount = 0

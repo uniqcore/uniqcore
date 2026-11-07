@@ -383,14 +383,6 @@ RegisterNetEvent('uq-drugs:client:RefreshDealers', function(DealerData)
     InitZones()
 end)
 
-RegisterNetEvent('uq-drugs:client:updateDealerItems', function(itemData, amount)
-    TriggerServerEvent('uq-drugs:server:updateDealerItems', itemData, amount, currentDealer)
-end)
-
-RegisterNetEvent('uq-drugs:client:setDealerItems', function(itemData, amount, dealer)
-    Config.Dealers[dealer]['products'][itemData.slot].amount = Config.Dealers[dealer]['products'][itemData.slot].amount - amount
-end)
-
 RegisterNetEvent('uq-drugs:client:setLocation', function(locationData)
     if activeDelivery then
         SetMapBlip(activeDelivery['coords']['x'], activeDelivery['coords']['y'])

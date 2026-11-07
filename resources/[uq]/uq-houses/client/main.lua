@@ -1491,9 +1491,7 @@ end)
 -- NUI Callbacks
 
 RegisterNUICallback('HasEnoughMoney', function(cData, cb)
-    UQCore.Functions.TriggerCallback('uq-houses:server:HasEnoughMoney', function(_)
-        cb('ok')
-    end, cData.objectData)
+    cb('ok') -- the bank balance is checked server-side in uq-houses:server:buyHouse
 end)
 
 RegisterNUICallback('buy', function(_, cb)

@@ -1,6 +1,16 @@
 # Changelog
 
 ## Unreleased
+- Round 3 (security + missing pieces):
+  - `uq-drugs`: `robCornerDrugs` / `giveStealItems` could duplicate items (unchecked `RemoveItem`, global stolen list); the client-triggered
+    `updateDealerItems` (free money, stock tampering) was removed because shop purchases and stock already run server-side in `uq-inventory`
+  - `uq-policejob`: evidence events now use server-side DNA / blood type / fingerprint data and only on-duty police can clear blood drops;
+    added the missing `police:server:UpdateBlips` handler (2 s cooldown) and duty blips are now sent only to on-duty police/EMS instead of everyone
+  - `uq-banking`: `Config.useDailyLimit` is enforced on the server (withdrawals away from a bank branch count toward `Config.dailyLimit`)
+  - New resource `uq-crypto`: UQbit market used by the `uq-phone` crypto app (price, buy, sell, wallet transfer all validated on the server)
+  - Fixes: phone plate lookup callback name, trunk busy event name, house purchase UI no longer waits for a missing callback,
+    `uq-trucker` export guarded, `player_warns` table added to `sql/install.sql`, dead code removed (`SendEmergencyMessage`, `GetServerLogs`),
+    `interact-sound` documented as an optional resource in `server.cfg.example`
 - Security (round 2, server-side validation of client-controlled values):
   - `uq-banking`: amounts must be whole, finite and positive (a negative withdraw from a shared account used to *increase* it);
     job/gang accounts are limited to the boss of that exact job/gang (any boss could reach any job account); shared accounts

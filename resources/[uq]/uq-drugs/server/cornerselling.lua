@@ -27,13 +27,11 @@ end)
 RegisterNetEvent('uq-drugs:server:giveStealItems', function(drugType, amount)
     local src = source
     local Player = exports['uq-core']:GetPlayer(src)
-    if not Player or StolenDrugs == {} then return end
-    for k, v in pairs(StolenDrugs) do
-        if drugType == v.item and amount == v.amount then
-            exports['uq-inventory']:AddItem(src, drugType, amount, false, false, 'uq-drugs:server:giveStealItems')
-            table.remove(StolenDrugs, k)
-        end
-    end
+    local stolen = StolenDrugs[src]
+    if not Player or not stolen then return end
+    if drugType ~= stolen.item or amount ~= stolen.amount then return end
+    StolenDrugs[src] = nil
+    exports['uq-inventory']:AddItem(src, stolen.item, stolen.amount, false, false, 'uq-drugs:server:giveStealItems')
 end)
 
 RegisterNetEvent('uq-drugs:server:sellCornerDrugs', function(drugType, amount, price)
@@ -68,9 +66,13 @@ RegisterNetEvent('uq-drugs:server:robCornerDrugs', function(drugType, amount)
     local Player = exports['uq-core']:GetPlayer(src)
     local availableDrugs = getAvailableDrugs(src)
     if not availableDrugs or not Player then return end
-    local item = availableDrugs[drugType].item
-    exports['uq-inventory']:RemoveItem(src, item, amount, false, 'uq-drugs:server:robCornerDrugs')
-    table.insert(StolenDrugs, { item = item, amount = amount })
+    amount = tonumber(amount)
+    if not amount or amount ~= math.floor(amount) or amount < 1 or amount > 15 then return end
+    local drug = availableDrugs[drugType]
+    if not drug then return end
+    local item = drug.item
+    if not exports['uq-inventory']:RemoveItem(src, item, amount, false, 'uq-drugs:server:robCornerDrugs') then return end
+    StolenDrugs[src] = { item = item, amount = amount }
     TriggerClientEvent('uq-inventory:client:ItemBox', src, sharedItems[item], 'remove')
     TriggerClientEvent('uq-drugs:client:refreshAvailableDrugs', src, getAvailableDrugs(src))
 end)

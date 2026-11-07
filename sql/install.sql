@@ -377,3 +377,14 @@ UPDATE `house_plants` SET `stage` = 5 WHERE `stage` = 'stage-e';
 UPDATE `house_plants` SET `stage` = 6 WHERE `stage` = 'stage-f';
 UPDATE `house_plants` SET `stage` = 7 WHERE `stage` = 'stage-g';
 ALTER TABLE `house_plants` MODIFY COLUMN `stage` int(11) DEFAULT 1;
+
+-- uq-adminmenu warnings
+CREATE TABLE IF NOT EXISTS `player_warns` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `senderIdentifier` varchar(50) DEFAULT NULL,
+  `targetIdentifier` varchar(50) DEFAULT NULL,
+  `reason` longtext DEFAULT NULL,
+  `warnId` varchar(50) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `targetIdentifier` (`targetIdentifier`)
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

@@ -890,8 +890,8 @@ end)
 
 RegisterNUICallback('GetTruckerData', function(_, cb)
     local TruckerMeta = UQCore.Functions.GetPlayerData().metadata['jobrep']['trucker']
-    local TierData = exports['uq-trucker']:GetTier(TruckerMeta)
-    cb(TierData)
+    local ok, TierData = pcall(function() return exports['uq-trucker']:GetTier(TruckerMeta) end) -- uq-trucker is not part of this repo
+    cb(ok and TierData or false)
 end)
 
 RegisterNUICallback('GetGalleryData', function(_, cb)
@@ -1021,7 +1021,7 @@ RegisterNUICallback('FetchVehicleResults', function(data, cb)
     UQCore.Functions.TriggerCallback('uq-phone:server:GetVehicleSearchResults', function(result)
         if result ~= nil then
             for k, _ in pairs(result) do
-                UQCore.Functions.TriggerCallback('police:IsPlateFlagged', function(flagged)
+                UQCore.Functions.TriggerCallback('police:server:IsPlateFlagged', function(flagged)
                     result[k].isFlagged = flagged
                 end, result[k].plate)
                 Wait(50)
@@ -1036,7 +1036,7 @@ RegisterNUICallback('FetchVehicleScan', function(_, cb)
     local plate = UQCore.Functions.GetPlate(vehicle)
     local vehname = GetDisplayNameFromVehicleModel(GetEntityModel(vehicle)):lower()
     UQCore.Functions.TriggerCallback('uq-phone:server:ScanPlate', function(result)
-        UQCore.Functions.TriggerCallback('police:IsPlateFlagged', function(flagged)
+        UQCore.Functions.TriggerCallback('police:server:IsPlateFlagged', function(flagged)
             result.isFlagged = flagged
             if sharedVehicles[vehname] ~= nil then
                 result.label = sharedVehicles[vehname]['name']

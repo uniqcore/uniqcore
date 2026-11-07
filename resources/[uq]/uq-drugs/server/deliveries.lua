@@ -20,20 +20,6 @@ UQCore.Functions.CreateCallback('uq-drugs:server:RequestConfig', function(_, cb)
 end)
 
 -- Events
-RegisterNetEvent('uq-drugs:server:updateDealerItems', function(itemData, amount, dealer)
-    local src = source
-    local Player = exports['uq-core']:GetPlayer(src)
-    if not Player then return end
-    if Config.Dealers[dealer]['products'][itemData.slot].amount - 1 >= 0 then
-        Config.Dealers[dealer]['products'][itemData.slot].amount = Config.Dealers[dealer]['products'][itemData.slot].amount - amount
-        TriggerClientEvent('uq-drugs:client:setDealerItems', -1, itemData, amount, dealer)
-    else
-        exports['uq-inventory']:RemoveItem(src, itemData.name, amount, false, 'uq-drugs:server:updateDealerItems')
-        Player.AddMoney('cash', amount * Config.Dealers[dealer]['products'][itemData.slot].price, 'uq-drugs:server:updateDealerItems')
-        TriggerClientEvent('UQCore:Notify', src, Lang:t('error.item_unavailable'), 'error')
-    end
-end)
-
 RegisterNetEvent('uq-drugs:server:giveDeliveryItems', function(deliveryData)
     local src = source
     local Player = exports['uq-core']:GetPlayer(src)

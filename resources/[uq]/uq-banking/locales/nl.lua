@@ -15,6 +15,7 @@ local Translations = {
     error = {
         error = 'Er is error opgedoken',
         access = 'Je bent niet gemachtigd',
+        daily_limit = 'Dagelijkse geldautomaatlimiet bereikt',
         account = 'Account niet gevonden',
         accounts = 'Maximum aantal account gemaakt',
         user = 'Account reeds toegevoegd',
