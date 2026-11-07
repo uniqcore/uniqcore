@@ -486,10 +486,16 @@ end
 -- ─────────────────────────── save / persistence ─────────────────────────────
 
 function UQCore.Player.Save(source)
-    local ped        = GetPlayerPed(source)
-    local pcoords    = GetEntityCoords(ped)
     local PlayerData = UQCore.Players[source] and UQCore.Players[source].PlayerData
     if PlayerData then
+        -- The ped can already be gone while the player is dropping (or not spawned yet). In that case keep the last known
+        -- position instead of saving 0,0,0 (which would put the character under the map on the next login).
+        local pcoords = PlayerData.position
+        local ped     = GetPlayerPed(source)
+        if ped and ped ~= 0 then
+            local coords = GetEntityCoords(ped)
+            if coords.x ~= 0.0 or coords.y ~= 0.0 or coords.z ~= 0.0 then pcoords = coords end
+        end
         MySQL.insert('INSERT INTO players (citizenid, cid, license, name, money, charinfo, job, gang, position, metadata) VALUES (:citizenid, :cid, :license, :name, :money, :charinfo, :job, :gang, :position, :metadata) ON DUPLICATE KEY UPDATE cid = :cid, name = :name, money = :money, charinfo = :charinfo, job = :job, gang = :gang, position = :position, metadata = :metadata', {
             citizenid = PlayerData.citizenid,
             cid       = tonumber(PlayerData.cid),
@@ -545,21 +551,33 @@ local playertables = {
     { table = 'player_mails' },
     { table = 'player_outfits' },
     { table = 'player_vehicles' },
+    { table = 'phone_gallery' },
+    { table = 'phone_tweets' },
+    -- Only the personal account history. Rows of shared / job accounts also carry the citizenid of whoever made the
+    -- transaction, and they must stay as the audit trail of that account.
+    { table = 'bank_statements', extra = " AND account_name = 'checking'" },
 }
+
+local function buildDeleteQueries(citizenid)
+    local queries = {}
+    for i = 1, #playertables do
+        local t = playertables[i]
+        queries[i] = { query = ('DELETE FROM %s WHERE citizenid = ?%s'):format(t.table, t.extra or ''), values = { citizenid } }
+    end
+    return queries
+end
 
 function UQCore.Player.DeleteCharacter(source, citizenid)
     local license = UQCore.Functions.GetIdentifier(source, 'license')
     local result  = MySQL.scalar.await('SELECT license FROM players where citizenid = ?', { citizenid })
     if license == result then
-        local query   = 'DELETE FROM %s WHERE citizenid = ?'
-        local queries = {}
-        for i = 1, #playertables do
-            queries[i] = { query = query:format(playertables[i].table), values = { citizenid } }
-        end
-        MySQL.transaction(queries, function(result2)
+        local playerName = GetPlayerName(source) or 'unknown' -- read now, the player may be gone when the query finishes
+        MySQL.transaction(buildDeleteQueries(citizenid), function(result2)
             if result2 then
                 TriggerEvent('uq-log:server:CreateLog', 'joinleave', 'Character Deleted', 'red',
-                    '**' .. GetPlayerName(source) .. '** ' .. license .. ' deleted **' .. citizenid .. '**..')
+                    '**' .. playerName .. '** ' .. license .. ' deleted **' .. citizenid .. '**..')
+            else
+                UQCore.ShowError(resourceName, 'DeleteCharacter failed for ' .. citizenid .. ' - the delete transaction was rolled back (is a table from the delete list missing in the database?)')
             end
         end)
     else
@@ -571,8 +589,6 @@ end
 function UQCore.Player.ForceDeleteCharacter(citizenid)
     local result = MySQL.scalar.await('SELECT license FROM players where citizenid = ?', { citizenid })
     if not result then return end
-    local query    = 'DELETE FROM %s WHERE citizenid = ?'
-    local queries  = {}
     local existing = UQCore.Functions.GetPlayerByCitizenId(citizenid)
     if existing then
         local src = existing.PlayerData.source
@@ -581,13 +597,12 @@ function UQCore.Player.ForceDeleteCharacter(citizenid)
         UQCore.PlayersByCitizenId[citizenid] = nil
         DropPlayer(src, 'An admin deleted the character which you are currently using')
     end
-    for i = 1, #playertables do
-        queries[i] = { query = query:format(playertables[i].table), values = { citizenid } }
-    end
-    MySQL.transaction(queries, function(result2)
+    MySQL.transaction(buildDeleteQueries(citizenid), function(result2)
         if result2 then
             TriggerEvent('uq-log:server:CreateLog', 'joinleave', 'Character Force Deleted', 'red',
                 'Character **' .. citizenid .. '** got deleted')
+        else
+            UQCore.ShowError(resourceName, 'ForceDeleteCharacter failed for ' .. citizenid .. ' - the delete transaction was rolled back (is a table from the delete list missing in the database?)')
         end
     end)
 end
