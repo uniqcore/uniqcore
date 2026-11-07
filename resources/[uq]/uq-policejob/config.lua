@@ -1,6 +1,8 @@
 Config = {}
 Config.UseTarget = GetConvar('UseTarget', 'false') == 'true'
 Config.MaxSpikes = 5
+Config.MaxBillAmount = 10000 -- highest fine an officer can bill in one go
+Config.MaxJailTime = 300 -- highest jail time (months) an officer can hand out
 Config.HandCuffItem = 'handcuffs'
 Config.LicenseRank = 2
 Config.ArmoryWhitelist = {}

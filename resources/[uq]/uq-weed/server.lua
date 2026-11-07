@@ -36,12 +36,17 @@ end)
 RegisterNetEvent('uq-weed:server:harvestPlant', function(house, amount, plantName, plantId)
     local src = source
     local Player = exports['uq-core']:GetPlayer(src)
+    if not Player then return end
+    -- the seed count is the client's roll (1-6): keep it in that range
+    amount = math.floor(tonumber(amount) or 1)
+    if amount < 1 then amount = 1 elseif amount > 6 then amount = 6 end
     local weedBag = Player.GetItemByName('empty_weed_bag')
     local sndAmount = math.random(12, 16)
     if weedBag ~= nil and weedBag.amount >= sndAmount then
         if house ~= nil then
             local result = MySQL.query.await('SELECT * FROM house_plants WHERE plantid = ? AND building = ?', { plantId, house })
             if result[1] ~= nil then
+                plantName = result[1].sort -- the plant type comes from the database, not from the client
                 exports['uq-inventory']:AddItem(src, 'weed_' .. plantName .. '_seed', amount, false, false, 'uq-weed:server:harvestPlant')
                 exports['uq-inventory']:AddItem(src, 'weed_' .. plantName, sndAmount, false, false, 'uq-weed:server:harvestPlant')
                 exports['uq-inventory']:RemoveItem(src, 'empty_weed_bag', sndAmount, false, 'uq-weed:server:harvestPlant')

@@ -108,34 +108,58 @@ RegisterNetEvent('police:server:PutPlayerInVehicle', function(playerId)
     end
 end)
 
+local lastBill = {}
+
 RegisterNetEvent('police:server:BillPlayer', function(playerId, price)
     local src = source
-    local playerPed = GetPlayerPed(src)
-    local targetPed = GetPlayerPed(playerId)
-    local playerCoords = GetEntityCoords(playerPed)
-    local targetCoords = GetEntityCoords(targetPed)
-    if #(playerCoords - targetCoords) > 2.5 then return DropPlayer(src, 'Attempted exploit abuse') end
+    playerId = tonumber(playerId)
+    price = tonumber(price)
+    -- the fine amount comes from the client: whole, finite and inside the configured limit
+    if not playerId or playerId == src or not price or price ~= price or price == math.huge then return end
+    price = math.floor(price)
+    if price < 1 or price > (Config.MaxBillAmount or 10000) then return end
 
     local Player = exports['uq-core']:GetPlayer(src)
     local OtherPlayer = exports['uq-core']:GetPlayer(playerId)
-    if not Player or not OtherPlayer or Player.PlayerData.job.type ~= 'leo' then return end
+    if not Player or not OtherPlayer then return end
+    if Player.PlayerData.job.type ~= 'leo' or not Player.PlayerData.job.onduty then return end
 
-    OtherPlayer.Functions.RemoveMoney('bank', price, 'paid-bills')
+    local playerCoords = GetEntityCoords(GetPlayerPed(src))
+    local targetCoords = GetEntityCoords(GetPlayerPed(playerId))
+    if #(playerCoords - targetCoords) > 2.5 then return DropPlayer(src, 'Attempted exploit abuse') end
+
+    local now = GetGameTimer()
+    if lastBill[src] and now - lastBill[src] < 5000 then return end
+    lastBill[src] = now
+
+    -- collect first, only then credit the police account
+    if not OtherPlayer.Functions.RemoveMoney('bank', price, 'paid-bills') then
+        return TriggerClientEvent('UQCore:Notify', src, 'This person cannot pay that fine', 'error')
+    end
     exports['uq-banking']:AddMoney('police', price, 'Fine paid')
     TriggerClientEvent('UQCore:Notify', OtherPlayer.PlayerData.source, Lang:t('info.fine_received', { fine = price }))
 end)
 
+AddEventHandler('playerDropped', function()
+    lastBill[source] = nil
+end)
+
 RegisterNetEvent('police:server:JailPlayer', function(playerId, time)
     local src = source
-    local playerPed = GetPlayerPed(src)
-    local targetPed = GetPlayerPed(playerId)
-    local playerCoords = GetEntityCoords(playerPed)
-    local targetCoords = GetEntityCoords(targetPed)
-    if #(playerCoords - targetCoords) > 2.5 then return DropPlayer(src, 'Attempted exploit abuse') end
+    playerId = tonumber(playerId)
+    time = tonumber(time)
+    if not playerId or playerId == src or not time or time ~= time or time == math.huge then return end
+    time = math.floor(time)
+    if time < 1 or time > (Config.MaxJailTime or 300) then return end
 
     local Player = exports['uq-core']:GetPlayer(src)
     local OtherPlayer = exports['uq-core']:GetPlayer(playerId)
-    if not Player or not OtherPlayer or Player.PlayerData.job.type ~= 'leo' then return end
+    if not Player or not OtherPlayer then return end
+    if Player.PlayerData.job.type ~= 'leo' or not Player.PlayerData.job.onduty then return end
+
+    local playerCoords = GetEntityCoords(GetPlayerPed(src))
+    local targetCoords = GetEntityCoords(GetPlayerPed(playerId))
+    if #(playerCoords - targetCoords) > 2.5 then return DropPlayer(src, 'Attempted exploit abuse') end
 
     local currentDate = os.date('*t')
     if currentDate.day == 31 then

@@ -57,6 +57,10 @@ end)
 RegisterNetEvent('uq-gangmenu:server:GradeUpdate', function(data)
 	local src = source
 	local Player = exports['uq-core']:GetPlayer(src)
+	if not Player or type(data) ~= 'table' or type(data.cid) ~= 'string' then return end
+	local newGrade = tonumber(data.grade)
+	if not newGrade or newGrade ~= math.floor(newGrade) or newGrade < 0 then return end
+	data.grade = newGrade
 	local Employee = UQCore.Functions.GetPlayerByCitizenId(data.cid) or UQCore.Functions.GetOfflinePlayerByCitizenId(data.cid)
 
 	if not Player.PlayerData.gang.isboss then
@@ -69,6 +73,7 @@ RegisterNetEvent('uq-gangmenu:server:GradeUpdate', function(data)
 	end
 
 	if Employee then
+		if Employee.PlayerData.gang.name ~= Player.PlayerData.gang.name then return end -- only your own gang members
 		if Employee.Functions.SetGang(Player.PlayerData.gang.name, data.grade) then
 			TriggerClientEvent('UQCore:Notify', src, 'Successfully promoted!', 'success')
 			Employee.Functions.Save()
@@ -95,6 +100,7 @@ RegisterNetEvent('uq-gangmenu:server:FireMember', function(target)
 	end
 
 	if Employee then
+		if Employee.PlayerData.gang.name ~= Player.PlayerData.gang.name then return end -- only your own gang members
 		if target == Player.PlayerData.citizenid then
 			TriggerClientEvent('UQCore:Notify', src, 'You can\'t kick yourself out of the gang!', 'error')
 			return

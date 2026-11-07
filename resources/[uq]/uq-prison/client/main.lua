@@ -282,21 +282,15 @@ end)
 
 CreateThread(function()
 	TriggerEvent('prison:client:JailAlarm', false)
-	while true do
-		local sleep = 1000
-		if jailTime > 0 and inJail then
-			Wait(1000 * 60)
-			sleep = 0
-			if jailTime > 0 and inJail then
-				jailTime -= 1
-				if jailTime <= 0 then
-					jailTime = 0
-					UQCore.Functions.Notify(Lang:t('success.timesup'), 'success', 10000)
-				end
-				TriggerServerEvent('prison:server:SetJailStatus', jailTime)
-			end
-		end
-		Wait(sleep)
+end)
+
+-- Server pushes the remaining time once a minute and after a job time cut
+RegisterNetEvent('prison:client:SyncJailTime', function(time)
+	time = tonumber(time)
+	if not time or not inJail then return end
+	jailTime = math.max(time, 0)
+	if jailTime <= 0 then
+		UQCore.Functions.Notify(Lang:t('success.timesup'), 'success', 10000)
 	end
 end)
 

@@ -50,10 +50,7 @@ end
 --- @return nil
 local function JobDone()
     if not Config.Locations.jobs[currentJob][currentLocation].done then return end
-    if math.random(1, 100) <= 50 then
-        UQCore.Functions.Notify(Lang:t('success.time_cut'))
-        jailTime -= math.random(1, 2)
-    end
+    TriggerServerEvent('prison:server:JobDone') -- the server decides the time cut
     if CheckAllLocations() then ResetLocations() end
     local newLocation = math.random(1, #Config.Locations.jobs[currentJob])
     while newLocation == currentLocation or Config.Locations.jobs[currentJob][newLocation].done do

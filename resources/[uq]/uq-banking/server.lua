@@ -10,6 +10,57 @@ local function getPlayerAndCitizenId(playerId)
     return Player, Player.PlayerData.citizenid
 end
 
+-- Values below come from the client: never trust them as-is
+
+-- Whole, finite, positive amount (or nil). allowZero lets 0 through (initial deposits).
+local function validAmount(value, allowZero)
+    local amount = tonumber(value)
+    if not amount or amount ~= amount or amount == math.huge or amount == -math.huge then return nil end
+    amount = math.floor(amount)
+    if amount < (allowZero and 0 or 1) or amount > 2147483647 then return nil end
+    return amount
+end
+
+local function validAccountName(name)
+    if type(name) ~= 'string' then return nil end
+    name = name:match('^%s*(.-)%s*$')
+    if #name < 1 or #name > 32 or name == 'checking' then return nil end
+    return name
+end
+
+-- Who may move money out of / into an account:
+--   job / gang accounts: the boss of that exact job / gang
+--   shared accounts: the owner or someone on the users list (exact match)
+local function hasAccountAccess(Player, citizenid, accountName)
+    local account = Accounts[accountName]
+    if not account then return false end
+    if account.account_type == 'job' then
+        local job = Player.PlayerData.job
+        return job.name == accountName and job.isboss == true
+    elseif account.account_type == 'gang' then
+        local gang = Player.PlayerData.gang
+        return gang.name == accountName and gang.isboss == true
+    end
+    if account.citizenid == citizenid then return true end
+    local users = account.users
+    if type(users) == 'string' then users = json.decode(users) end
+    if type(users) == 'table' then
+        for _, id in pairs(users) do
+            if id == citizenid then return true end
+        end
+    end
+    return false
+end
+
+local function fail(cb, key)
+    return cb({ success = false, message = Lang:t(key or 'error.error') })
+end
+
+local function cleanReason(reason, default)
+    if type(reason) ~= 'string' or reason == '' then return default end
+    return reason:sub(1, 120)
+end
+
 local function GetNumberOfAccounts(citizenid)
     local numberOfAccounts = 0
     for _, account in pairs(Accounts) do
@@ -211,159 +262,172 @@ end)
 UQCore.Functions.CreateCallback('uq-banking:server:withdraw', function(source, cb, data)
     local src = source
     local Player, citizenid = getPlayerAndCitizenId(src)
-    if not Player or not citizenid then return cb({ success = false, message = Lang:t('error.error') }) end
+    if not Player or not citizenid or type(data) ~= 'table' then return fail(cb) end
     local accountName = data.accountName
-    local withdrawAmount = tonumber(data.amount)
-    local reason = (data.reason ~= '' and data.reason) or 'Bank Withdrawal'
+    local withdrawAmount = validAmount(data.amount)
+    if type(accountName) ~= 'string' or not withdrawAmount then return fail(cb) end
+    local reason = cleanReason(data.reason, 'Bank Withdrawal')
     if accountName == 'checking' then
-        local accountBalance = Player.PlayerData.money.bank
-        if accountBalance < withdrawAmount then return cb({ success = false, message = Lang:t('error.money') }) end
-        Player.RemoveMoney('bank', withdrawAmount, 'bank withdrawal')
+        if Player.PlayerData.money.bank < withdrawAmount then return fail(cb, 'error.money') end
+        if not Player.RemoveMoney('bank', withdrawAmount, 'bank withdrawal') then return fail(cb) end
         Player.AddMoney('cash', withdrawAmount, 'bank withdrawal')
-        if not CreateBankStatement(src, 'checking', withdrawAmount, reason, 'withdraw', 'player') then return cb({ success = false, message = Lang:t('error.error') }) end
-        cb({ success = true, message = Lang:t('success.withdraw') })
+        if not CreateBankStatement(src, 'checking', withdrawAmount, reason, 'withdraw', 'player') then return fail(cb) end
+        return cb({ success = true, message = Lang:t('success.withdraw') })
     end
-    if Accounts[accountName] then
-        local job = Player.PlayerData.job
-        local gang = Player.PlayerData.gang
-        if Accounts[accountName].account_type == 'job' and job.name ~= accountName and not job.isboss then return cb({ success = false, message = Lang:t('error.access') }) end
-        if Accounts[accountName].account_type == 'gang' and gang.name ~= accountName and not gang.isboss then return cb({ success = false, message = Lang:t('error.access') }) end
-        local accountBalance = GetAccountBalance(accountName)
-        if accountBalance < withdrawAmount then return cb({ success = false, message = Lang:t('error.money') }) end
-        if not RemoveMoney(accountName, withdrawAmount) then return cb({ success = false, message = Lang:t('error.error') }) end
-        Player.AddMoney('cash', withdrawAmount, 'bank account: ' .. accountName .. ' withdrawal')
-        if not CreateBankStatement(src, accountName, withdrawAmount, reason, 'withdraw', Accounts[accountName].account_type) then return cb({ success = false, message = Lang:t('error.error') }) end
-        cb({ success = true, message = Lang:t('success.withdraw') })
-    end
+    if not Accounts[accountName] then return fail(cb) end
+    if not hasAccountAccess(Player, citizenid, accountName) then return fail(cb, 'error.access') end
+    if GetAccountBalance(accountName) < withdrawAmount then return fail(cb, 'error.money') end
+    if not RemoveMoney(accountName, withdrawAmount) then return fail(cb) end
+    Player.AddMoney('cash', withdrawAmount, 'bank account: ' .. accountName .. ' withdrawal')
+    if not CreateBankStatement(src, accountName, withdrawAmount, reason, 'withdraw', Accounts[accountName].account_type) then return fail(cb) end
+    cb({ success = true, message = Lang:t('success.withdraw') })
 end)
 
 UQCore.Functions.CreateCallback('uq-banking:server:deposit', function(source, cb, data)
     local src = source
     local Player, citizenid = getPlayerAndCitizenId(src)
-    if not Player or not citizenid then return cb({ success = false, message = Lang:t('error.error') }) end
+    if not Player or not citizenid or type(data) ~= 'table' then return fail(cb) end
     local accountName = data.accountName
-    local depositAmount = tonumber(data.amount)
-    local reason = (data.reason ~= '' and data.reason) or 'Bank Deposit'
+    local depositAmount = validAmount(data.amount)
+    if type(accountName) ~= 'string' or not depositAmount then return fail(cb) end
+    local reason = cleanReason(data.reason, 'Bank Deposit')
+    if Player.PlayerData.money.cash < depositAmount then return fail(cb, 'error.money') end
     if accountName == 'checking' then
-        local accountBalance = Player.PlayerData.money.cash
-        if accountBalance < depositAmount then return cb({ success = false, message = Lang:t('error.money') }) end
-        Player.RemoveMoney('cash', depositAmount, 'bank deposit')
+        if not Player.RemoveMoney('cash', depositAmount, 'bank deposit') then return fail(cb) end
         Player.AddMoney('bank', depositAmount, 'bank deposit')
-        if not CreateBankStatement(src, 'checking', depositAmount, reason, 'deposit', 'player') then return cb({ success = false, message = Lang:t('error.error') }) end
-        cb({ success = true, message = Lang:t('success.deposit') })
+        if not CreateBankStatement(src, 'checking', depositAmount, reason, 'deposit', 'player') then return fail(cb) end
+        return cb({ success = true, message = Lang:t('success.deposit') })
     end
-    if Accounts[accountName] then
-        local job = Player.PlayerData.job
-        local gang = Player.PlayerData.gang
-        if Accounts[accountName].account_type == 'job' and job.name ~= accountName and not job.isboss then return cb({ success = false, message = Lang:t('error.access') }) end
-        if Accounts[accountName].account_type == 'gang' and gang.name ~= accountName and not gang.isboss then return cb({ success = false, message = Lang:t('error.access') }) end
-        if Player.PlayerData.money.cash < depositAmount then return cb({ success = false, message = Lang:t('error.money') }) end
-        Player.RemoveMoney('cash', depositAmount, 'bank account: ' .. accountName .. ' deposit')
-        if not AddMoney(accountName, depositAmount) then return cb({ success = false, message = Lang:t('error.error') }) end
-        cb({ success = true, message = Lang:t('success.deposit') })
+    if not Accounts[accountName] then return fail(cb) end
+    if not hasAccountAccess(Player, citizenid, accountName) then return fail(cb, 'error.access') end
+    if not Player.RemoveMoney('cash', depositAmount, 'bank account: ' .. accountName .. ' deposit') then return fail(cb) end
+    if not AddMoney(accountName, depositAmount) then
+        Player.AddMoney('cash', depositAmount, 'bank deposit refund')
+        return fail(cb)
     end
+    cb({ success = true, message = Lang:t('success.deposit') })
 end)
 
 UQCore.Functions.CreateCallback('uq-banking:server:internalTransfer', function(source, cb, data)
     local src = source
     local Player, citizenid = getPlayerAndCitizenId(src)
-    if not Player or not citizenid then return cb({ success = false, message = Lang:t('error.error') }) end
-    local job = Player.PlayerData.job
-    local gang = Player.PlayerData.gang
+    if not Player or not citizenid or type(data) ~= 'table' then return fail(cb) end
     local fromAccountName = data.fromAccountName
     local toAccountName = data.toAccountName
-    local transferAmount = tonumber(data.amount)
-    local reason = (data.reason ~= '' and data.reason) or 'Internal transfer'
+    local transferAmount = validAmount(data.amount)
+    if type(fromAccountName) ~= 'string' or type(toAccountName) ~= 'string' or not transferAmount then return fail(cb) end
+    if fromAccountName == toAccountName then return fail(cb) end
+    local reason = cleanReason(data.reason, 'Internal transfer')
+
+    -- Both ends must exist and belong to the player before any money moves
+    if fromAccountName ~= 'checking' and not hasAccountAccess(Player, citizenid, fromAccountName) then return fail(cb, 'error.access') end
+    if toAccountName ~= 'checking' and not hasAccountAccess(Player, citizenid, toAccountName) then return fail(cb, 'error.access') end
+
     if fromAccountName == 'checking' then
-        if Player.PlayerData.money.bank < transferAmount then return cb({ success = false, message = Lang:t('error.money') }) end
-        Player.RemoveMoney('bank', transferAmount, reason)
-        if toAccountName == 'checking' then
-            Player.AddMoney('bank', transferAmount, reason)
-        else
-            if not AddMoney(toAccountName, transferAmount) then return cb({ success = false, message = Lang:t('error.error') }) end
+        if Player.PlayerData.money.bank < transferAmount then return fail(cb, 'error.money') end
+        if not Player.RemoveMoney('bank', transferAmount, reason) then return fail(cb) end
+        if not AddMoney(toAccountName, transferAmount) then
+            Player.AddMoney('bank', transferAmount, 'transfer refund')
+            return fail(cb)
         end
-        if not CreateBankStatement(src, 'checking', transferAmount, reason, 'withdraw', 'player') then return cb({ success = false, message = Lang:t('error.error') }) end
-        cb({ success = true, message = Lang:t('success.transfer') })
-    elseif toAccountName == 'checking' then
-        if Accounts[fromAccountName].account_type == 'job' and job.name ~= fromAccountName and not job.isboss then return cb({ success = false, message = Lang:t('error.access') }) end
-        if Accounts[fromAccountName].account_type == 'gang' and gang.name ~= fromAccountName and not gang.isboss then return cb({ success = false, message = Lang:t('error.access') }) end
-        local fromAccountBalance = GetAccountBalance(fromAccountName)
-        if fromAccountBalance < transferAmount then return cb({ success = false, message = Lang:t('error.money') }) end
-        if not RemoveMoney(fromAccountName, transferAmount) then return cb({ success = false, message = Lang:t('error.error') }) end
-        Player.AddMoney('bank', transferAmount, reason)
-        if not CreateBankStatement(src, 'checking', transferAmount, reason, 'deposit', 'player') then return cb({ success = false, message = Lang:t('error.error') }) end
-        cb({ success = true, message = Lang:t('success.transfer') })
-    else
-        if Accounts[fromAccountName].account_type == 'job' and job.name ~= fromAccountName and not job.isboss then return cb({ success = false, message = Lang:t('error.access') }) end
-        if Accounts[fromAccountName].account_type == 'gang' and gang.name ~= fromAccountName and not gang.isboss then return cb({ success = false, message = Lang:t('error.access') }) end
-        local fromAccountBalance = GetAccountBalance(fromAccountName)
-        if fromAccountBalance < transferAmount then return cb({ success = false, message = Lang:t('error.money') }) end
-        if not RemoveMoney(fromAccountName, transferAmount) then return cb({ success = false, message = Lang:t('error.error') }) end
-        if not AddMoney(toAccountName, transferAmount) then return cb({ success = false, message = Lang:t('error.error') }) end
-        cb({ success = true, message = Lang:t('success.transfer') })
+        if not CreateBankStatement(src, 'checking', transferAmount, reason, 'withdraw', 'player') then return fail(cb) end
+        return cb({ success = true, message = Lang:t('success.transfer') })
     end
+
+    if GetAccountBalance(fromAccountName) < transferAmount then return fail(cb, 'error.money') end
+    if not RemoveMoney(fromAccountName, transferAmount) then return fail(cb) end
+    if toAccountName == 'checking' then
+        Player.AddMoney('bank', transferAmount, reason)
+        if not CreateBankStatement(src, 'checking', transferAmount, reason, 'deposit', 'player') then return fail(cb) end
+    elseif not AddMoney(toAccountName, transferAmount) then
+        AddMoney(fromAccountName, transferAmount, 'transfer refund')
+        return fail(cb)
+    end
+    cb({ success = true, message = Lang:t('success.transfer') })
 end)
 
 UQCore.Functions.CreateCallback('uq-banking:server:externalTransfer', function(source, cb, data)
     local src = source
     local Player, citizenid = getPlayerAndCitizenId(src)
-    if not Player or not citizenid then return cb({ success = false, message = Lang:t('error.error') }) end
-    local job = Player.PlayerData.job
-    local gang = Player.PlayerData.gang
-    local toAccountName = data.toAccountNumber
-    local toPlayer = exports['uq-core']:GetPlayerByCitizenId(toAccountName)
-    if not toPlayer then return cb({ success = false, message = Lang:t('error.error') }) end
+    if not Player or not citizenid or type(data) ~= 'table' then return fail(cb) end
     local fromAccountName = data.fromAccountName
-    local transferAmount = tonumber(data.amount)
-    local reason = (data.reason ~= '' and data.reason) or 'External transfer'
+    local transferAmount = validAmount(data.amount)
+    if type(data.toAccountNumber) ~= 'string' or type(fromAccountName) ~= 'string' or not transferAmount then return fail(cb) end
+    local toPlayer = exports['uq-core']:GetPlayerByCitizenId(data.toAccountNumber)
+    if not toPlayer or toPlayer.PlayerData.citizenid == citizenid then return fail(cb) end
+    local reason = cleanReason(data.reason, 'External transfer')
     if fromAccountName == 'checking' then
-        if Player.PlayerData.money.bank < transferAmount then return cb({ success = false, message = Lang:t('error.money') }) end
-        Player.RemoveMoney('bank', transferAmount, reason)
+        if Player.PlayerData.money.bank < transferAmount then return fail(cb, 'error.money') end
+        if not Player.RemoveMoney('bank', transferAmount, reason) then return fail(cb) end
         toPlayer.AddMoney('bank', transferAmount, reason)
-        if not CreateBankStatement(src, 'checking', transferAmount, reason, 'withdraw', 'player') then return cb({ success = false, message = Lang:t('error.error') }) end
-        if not CreateBankStatement(toPlayer.PlayerData.source, 'checking', transferAmount, reason, 'deposit', 'player') then return cb({ success = false, message = Lang:t('error.error') }) end
-        cb({ success = true, message = Lang:t('success.transfer') })
-    else
-        if Accounts[fromAccountName].account_type == 'job' and job.name ~= fromAccountName and not job.isboss then return cb({ success = false, message = Lang:t('error.access') }) end
-        if Accounts[fromAccountName].account_type == 'gang' and gang.name ~= fromAccountName and not gang.isboss then return cb({ success = false, message = Lang:t('error.access') }) end
-        local fromAccountBalance = GetAccountBalance(fromAccountName)
-        if fromAccountBalance < transferAmount then return cb({ success = false, message = Lang:t('error.money') }) end
-        if not RemoveMoney(fromAccountName, transferAmount) then return cb({ success = false, message = Lang:t('error.error') }) end
-        toPlayer.AddMoney('bank', transferAmount, reason)
-        if not CreateBankStatement(toPlayer.PlayerData.source, 'checking', transferAmount, reason, 'deposit', 'player') then return cb({ success = false, message = Lang:t('error.error') }) end
-        cb({ success = true, message = Lang:t('success.transfer') })
+        if not CreateBankStatement(src, 'checking', transferAmount, reason, 'withdraw', 'player') then return fail(cb) end
+        if not CreateBankStatement(toPlayer.PlayerData.source, 'checking', transferAmount, reason, 'deposit', 'player') then return fail(cb) end
+        return cb({ success = true, message = Lang:t('success.transfer') })
     end
+    if not Accounts[fromAccountName] then return fail(cb) end
+    if not hasAccountAccess(Player, citizenid, fromAccountName) then return fail(cb, 'error.access') end
+    if GetAccountBalance(fromAccountName) < transferAmount then return fail(cb, 'error.money') end
+    if not RemoveMoney(fromAccountName, transferAmount) then return fail(cb) end
+    toPlayer.AddMoney('bank', transferAmount, reason)
+    if not CreateBankStatement(toPlayer.PlayerData.source, 'checking', transferAmount, reason, 'deposit', 'player') then return fail(cb) end
+    cb({ success = true, message = Lang:t('success.transfer') })
 end)
+
+local lastCardOrder = {}
 
 UQCore.Functions.CreateCallback('uq-banking:server:orderCard', function(source, cb, data)
     local src = source
     local Player, citizenid = getPlayerAndCitizenId(src)
-    if not Player or not citizenid then return cb({ success = false, message = Lang:t('error.error') }) end
-    local cardNumber = math.random(1000000000000000, 9999999999999999)
+    if not Player or not citizenid or type(data) ~= 'table' then return fail(cb) end
     local pinNumber = tonumber(data.pin)
-    if not pinNumber then return cb({ success = false, message = Lang:t('error.pin') }) end
+    if not pinNumber or pinNumber ~= math.floor(pinNumber) or pinNumber < 0 or pinNumber > 999999 then return fail(cb, 'error.pin') end
+
+    local now = GetGameTimer()
+    if lastCardOrder[src] and now - lastCardOrder[src] < (Config.cardCooldown or 30000) then return fail(cb) end
+
+    -- Card limit: count the cards the player is already carrying
+    local cards = exports['uq-inventory']:GetItemsByName(src, 'bank_card')
+    if cards and #cards >= (Config.maxCards or 3) then return fail(cb) end
+
+    local price = Config.cardPrice or 0
+    if price > 0 and Player.PlayerData.money.bank < price then return fail(cb, 'error.money') end
+
     local info = {
         citizenid = citizenid,
         name = Player.PlayerData.charinfo.firstname .. ' ' .. Player.PlayerData.charinfo.lastname,
-        cardNumber = cardNumber,
+        cardNumber = math.random(1000000000000000, 9999999999999999),
         cardPin = pinNumber,
     }
-    exports['uq-inventory']:AddItem(src, 'bank_card', 1, false, info, 'uq-banking:server:orderCard')
+    if price > 0 and not Player.RemoveMoney('bank', price, 'bank card fee') then return fail(cb, 'error.money') end
+    if not exports['uq-inventory']:AddItem(src, 'bank_card', 1, false, info, 'uq-banking:server:orderCard') then
+        if price > 0 then Player.AddMoney('bank', price, 'bank card refund') end
+        return fail(cb)
+    end
+    lastCardOrder[src] = now
     cb({ success = true, message = Lang:t('success.card') })
+end)
+
+AddEventHandler('playerDropped', function()
+    lastCardOrder[source] = nil
 end)
 
 UQCore.Functions.CreateCallback('uq-banking:server:openAccount', function(source, cb, data)
     local src = source
     local Player, citizenid = getPlayerAndCitizenId(src)
-    if not Player or not citizenid then return cb({ success = false, message = Lang:t('error.error') }) end
-    local accountName = data.accountName
-    local initialAmount = tonumber(data.amount)
-    if GetNumberOfAccounts(citizenid) >= Config.maxAccounts then return cb({ success = false, message = Lang:t('error.accounts') }) end
-    if Player.PlayerData.money.bank < initialAmount then return cb({ success = false, message = Lang:t('error.money') }) end
-    Player.RemoveMoney('bank', initialAmount, 'Opened account ' .. accountName)
-    if not CreatePlayerAccount(src, accountName, initialAmount, json.encode({})) then return cb({ success = false, message = Lang:t('error.error') }) end
-    if not CreateBankStatement(src, accountName, initialAmount, 'Initial deposit', 'deposit', 'shared') then return cb({ success = false, message = Lang:t('error.error') }) end
-    if not CreateBankStatement(src, 'checking', initialAmount, 'Initial deposit for ' .. accountName, 'withdraw', 'player') then return cb({ success = false, message = Lang:t('error.error') }) end
+    if not Player or not citizenid or type(data) ~= 'table' then return fail(cb) end
+    local accountName = validAccountName(data.accountName)
+    local initialAmount = validAmount(data.amount, true)
+    if not accountName or not initialAmount then return fail(cb) end
+    if Accounts[accountName] then return fail(cb) end
+    if GetNumberOfAccounts(citizenid) >= Config.maxAccounts then return fail(cb, 'error.accounts') end
+    if Player.PlayerData.money.bank < initialAmount then return fail(cb, 'error.money') end
+    if initialAmount > 0 and not Player.RemoveMoney('bank', initialAmount, 'Opened account ' .. accountName) then return fail(cb) end
+    if not CreatePlayerAccount(src, accountName, initialAmount, json.encode({})) then
+        if initialAmount > 0 then Player.AddMoney('bank', initialAmount, 'account open refund') end
+        return fail(cb)
+    end
+    if not CreateBankStatement(src, accountName, initialAmount, 'Initial deposit', 'deposit', 'shared') then return fail(cb) end
+    if not CreateBankStatement(src, 'checking', initialAmount, 'Initial deposit for ' .. accountName, 'withdraw', 'player') then return fail(cb) end
     TriggerEvent('uq-log:server:CreateLog', 'banking', 'Account Opened', 'green', string.format('**%s** opened account **%s** with an initial deposit of **$%s**', GetPlayerName(src), accountName, initialAmount))
     cb({ success = true, message = Lang:t('success.account') })
 end)
@@ -372,10 +436,12 @@ UQCore.Functions.CreateCallback('uq-banking:server:renameAccount', function(sour
     local src = source
     local Player, citizenid = getPlayerAndCitizenId(src)
     if not Player or not citizenid then return cb({ success = false, message = Lang:t('error.error') }) end
+    if type(data) ~= 'table' then return cb({ success = false, message = Lang:t('error.error') }) end
     local oldName = data.oldName
-    local newName = data.newName
-    if not Accounts[oldName] then return cb({ success = false, message = Lang:t('error.error') }) end
+    local newName = validAccountName(data.newName)
+    if type(oldName) ~= 'string' or not newName or not Accounts[oldName] then return cb({ success = false, message = Lang:t('error.error') }) end
     if Accounts[oldName].citizenid ~= citizenid then return cb({ success = false, message = Lang:t('error.access') }) end
+    if Accounts[newName] then return cb({ success = false, message = Lang:t('error.error') }) end -- never overwrite an existing account (job accounts included)
     Accounts[newName] = Accounts[oldName]
     Accounts[newName].account_name = newName
     Accounts[oldName] = nil
@@ -405,6 +471,7 @@ UQCore.Functions.CreateCallback('uq-banking:server:addUser', function(source, cb
     if not Player or not citizenid then return cb({ success = false, message = Lang:t('error.error') }) end
     local userToAdd = data.userName
     local accountName = data.accountName
+    if type(userToAdd) ~= 'string' or #userToAdd < 1 or #userToAdd > 16 or type(accountName) ~= 'string' then return cb({ success = false, message = Lang:t('error.error') }) end
     if not Accounts[accountName] then return cb({ success = false, message = Lang:t('error.account') }) end
     if Accounts[accountName].citizenid ~= citizenid then return cb({ success = false, message = Lang:t('error.access') }) end
     local account = Accounts[accountName]

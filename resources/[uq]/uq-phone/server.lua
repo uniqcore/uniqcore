@@ -287,42 +287,52 @@ UQCore.Functions.CreateCallback('uq-phone:server:GetPhoneData', function(source,
     end
 end)
 
-UQCore.Functions.CreateCallback('uq-phone:server:PayInvoice', function(source, cb, society, amount, invoiceId, sendercitizenid)
+local payingInvoices = {}
+
+-- The amount, society and sender are read from the invoice itself: the values the client sends
+-- (1st, 2nd and 4th argument) are ignored and only kept so the NUI call signature does not change.
+UQCore.Functions.CreateCallback('uq-phone:server:PayInvoice', function(source, cb, _, _, invoiceId)
     local Ply = exports['uq-core']:GetPlayer(source)
+    if not Ply or type(invoiceId) ~= 'number' or payingInvoices[invoiceId] then return cb(false) end
+    local invoice = MySQL.single.await('SELECT * FROM phone_invoices WHERE id = ? AND citizenid = ?', { invoiceId, Ply.PlayerData.citizenid })
+    if not invoice then return cb(false) end
+    local society = invoice.society
+    local amount = tonumber(invoice.amount)
+    local sendercitizenid = invoice.sendercitizenid
+    if not amount or amount < 1 then return cb(false) end
+
+    payingInvoices[invoiceId] = true -- blocks a second payment of the same invoice while this one is running
+    if not Ply.Functions.RemoveMoney('bank', amount, 'paid-invoice') then
+        payingInvoices[invoiceId] = nil
+        return cb(false)
+    end
+
+    -- only after the payer was really charged: commission / mail to the sender
     local SenderPly = UQCore.Functions.GetPlayerByCitizenId(sendercitizenid)
     local invoiceMailData = nil
-    if Ply then
-        local exists = MySQL.query.await('select count(1) as count FROM phone_invoices WHERE id = ? and citizenid = ?', { invoiceId, Ply.PlayerData.citizenid })
-
-        if exists[1] and exists[1]['count'] == 1 then
-            if SenderPly and Config.BillingCommissions[society] then
-                local commission = Round(amount * Config.BillingCommissions[society])
-                SenderPly.Functions.AddMoney('bank', commission)
-                invoiceMailData = {
-                    sender = 'Billing Department',
-                    subject = 'Commission Received',
-                    message = string.format('You received a commission check of $%s when %s %s paid a bill of $%s.', commission, Ply.PlayerData.charinfo.firstname, Ply.PlayerData.charinfo.lastname, amount)
-                }
-            elseif not SenderPly and Config.BillingCommissions[society] then
-                invoiceMailData = {
-                    sender = 'Billing Department',
-                    subject = 'Bill Paid',
-                    message = string.format('%s %s paid a bill of $%s', Ply.PlayerData.charinfo.firstname, Ply.PlayerData.charinfo.lastname, amount)
-                }
-            end
-            if Ply.Functions.RemoveMoney('bank', amount, 'paid-invoice') then
-                MySQL.query('DELETE FROM phone_invoices WHERE id = ? and citizenid = ?', { invoiceId, Ply.PlayerData.citizenid })
-                if invoiceMailData then
-                    exports['uq-phone']:sendNewMailToOffline(sendercitizenid, invoiceMailData)
-                end
-                TriggerEvent('uq-phone:server:paidInvoice', source, invoiceId)
-                exports['uq-banking']:AddMoney(society, amount, 'Phone invoice')
-                cb(true)
-                return
-            end
-        end
+    if SenderPly and Config.BillingCommissions[society] then
+        local commission = Round(amount * Config.BillingCommissions[society])
+        SenderPly.Functions.AddMoney('bank', commission)
+        invoiceMailData = {
+            sender = 'Billing Department',
+            subject = 'Commission Received',
+            message = string.format('You received a commission check of $%s when %s %s paid a bill of $%s.', commission, Ply.PlayerData.charinfo.firstname, Ply.PlayerData.charinfo.lastname, amount)
+        }
+    elseif not SenderPly and Config.BillingCommissions[society] then
+        invoiceMailData = {
+            sender = 'Billing Department',
+            subject = 'Bill Paid',
+            message = string.format('%s %s paid a bill of $%s', Ply.PlayerData.charinfo.firstname, Ply.PlayerData.charinfo.lastname, amount)
+        }
     end
-    cb(false)
+    MySQL.query('DELETE FROM phone_invoices WHERE id = ? and citizenid = ?', { invoiceId, Ply.PlayerData.citizenid })
+    if invoiceMailData then
+        exports['uq-phone']:sendNewMailToOffline(sendercitizenid, invoiceMailData)
+    end
+    TriggerEvent('uq-phone:server:paidInvoice', source, invoiceId)
+    exports['uq-banking']:AddMoney(society, amount, 'Phone invoice')
+    payingInvoices[invoiceId] = nil
+    cb(true)
 end)
 
 UQCore.Functions.CreateCallback('uq-phone:server:DeclineInvoice', function(source, cb, _, _, invoiceId)
@@ -548,23 +558,21 @@ UQCore.Functions.CreateCallback('uq-phone:server:HasPhone', function(source, cb)
 end)
 
 UQCore.Functions.CreateCallback('uq-phone:server:CanTransferMoney', function(source, cb, amount, iban)
-    -- strip bad characters from bank transfers
-    local newAmount = tostring(amount)
-    local newiban = tostring(iban)
-    for _, v in pairs(bannedCharacters) do
-        newAmount = string.gsub(newAmount, '%' .. v, '')
-        newiban = string.gsub(newiban, '%' .. v, '')
-    end
-    iban = newiban
-    amount = tonumber(newAmount)
-
     local Player = exports['uq-core']:GetPlayer(source)
+    if not Player then return cb(false) end
+    -- amount: finite, whole, positive. iban: letters and digits only, so it can never act as a LIKE wildcard
+    amount = tonumber(amount)
+    if not amount or amount ~= amount or amount == math.huge then return cb(false) end
+    amount = math.floor(amount)
+    if amount < 1 then return cb(false) end
+    if type(iban) ~= 'string' or #iban > 32 or not iban:match('^%w+$') then return cb(false) end
+
     if (Player.PlayerData.money.bank - amount) >= 0 then
         local query = '%"account":"' .. iban .. '"%'
         local result = MySQL.query.await('SELECT * FROM players WHERE charinfo LIKE ?', { query })
-        if result[1] ~= nil then
+        if result[1] ~= nil and result[1].citizenid ~= Player.PlayerData.citizenid then
             local Reciever = UQCore.Functions.GetPlayerByCitizenId(result[1].citizenid)
-            Player.RemoveMoney('bank', amount)
+            if not Player.RemoveMoney('bank', amount) then return cb(false) end
             if Reciever ~= nil then
                 Reciever.Functions.AddMoney('bank', amount)
             else
@@ -576,6 +584,8 @@ UQCore.Functions.CreateCallback('uq-phone:server:CanTransferMoney', function(sou
         else
             cb(false)
         end
+    else
+        cb(false)
     end
 end)
 
