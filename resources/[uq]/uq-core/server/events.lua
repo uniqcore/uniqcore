@@ -126,6 +126,7 @@ end)
 
 -- Client Callback
 RegisterNetEvent('UQCore:Server:TriggerClientCallback', function(name, ...)
+    if type(name) ~= 'string' then return end
     local ClientCallback = UQCore.ClientCallbacks[name .. source]
     if ClientCallback then
         ClientCallback.promise:resolve(...)
@@ -140,7 +141,7 @@ end)
 
 -- Server Callback
 RegisterNetEvent('UQCore:Server:TriggerCallback', function(name, ...)
-    if not UQCore.ServerCallbacks[name] then return end
+    if type(name) ~= 'string' or not UQCore.ServerCallbacks[name] then return end
 
     local src = source
 
@@ -151,27 +152,32 @@ end)
 
 -- Player
 
-local updateCooldowns = {}
-RegisterNetEvent('UQCore:UpdatePlayer', function()
-    local src = source
-    local now = GetGameTimer()
-    if updateCooldowns[src] and (now - updateCooldowns[src]) < 10000 then return end
-    updateCooldowns[src] = now
-    local Player = UQCore.Functions.GetPlayer(src)
-    if not Player then return end
-    local newHunger = Player.PlayerData.metadata['hunger'] - UQCore.Config.Player.HungerRate
-    local newThirst = Player.PlayerData.metadata['thirst'] - UQCore.Config.Player.ThirstRate
-    if newHunger <= 0 then
-        newHunger = 0
+-- Kept as a no-op so legacy scripts that still trigger it do not error; needs are now ticked on the server.
+RegisterNetEvent('UQCore:UpdatePlayer', function() end)
+
+CreateThread(function()
+    while true do
+        Wait(UQCore.Config.UpdateInterval * 60000)
+        local ids = {}
+        for src in pairs(UQCore.Players) do
+            ids[#ids + 1] = src
+        end
+        for i = 1, #ids do
+            local src = ids[i]
+            local Player = UQCore.Players[src]
+            if Player then
+                local metadata = Player.PlayerData.metadata
+                local newHunger = math.max((metadata['hunger'] or 100) - UQCore.Config.Player.HungerRate, 0)
+                local newThirst = math.max((metadata['thirst'] or 100) - UQCore.Config.Player.ThirstRate, 0)
+                metadata['hunger'] = newHunger
+                metadata['thirst'] = newThirst
+                Player.Functions.UpdateClient('metadata', metadata)
+                TriggerClientEvent('hud:client:UpdateNeeds', src, newHunger, newThirst)
+                Player.Functions.Save()
+                Wait(50)
+            end
+        end
     end
-    if newThirst <= 0 then
-        newThirst = 0
-    end
-    Player.PlayerData.metadata['hunger'] = newHunger
-    Player.PlayerData.metadata['thirst'] = newThirst
-    Player.Functions.UpdateClient('metadata', Player.PlayerData.metadata)
-    TriggerClientEvent('hud:client:UpdateNeeds', src, newHunger, newThirst)
-    Player.Functions.Save()
 end)
 
 RegisterNetEvent('UQCore:ToggleDuty', function()
@@ -211,49 +217,38 @@ end)
 -- BaseEvents
 
 -- Vehicles
-RegisterServerEvent('baseevents:enteringVehicle', function(veh, seat, modelName)
-    local src = source
-    local data = {
+local function forwardVehicleInfo(src, eventName, veh, seat, modelName)
+    if type(veh) ~= 'number' or type(seat) ~= 'number' or type(modelName) ~= 'string' then return end
+    TriggerClientEvent('UQCore:Client:VehicleInfo', src, {
         vehicle = veh,
         seat = seat,
         name = modelName,
-        event = 'Entering'
-    }
-    TriggerClientEvent('UQCore:Client:VehicleInfo', src, data)
+        event = eventName
+    })
+end
+
+RegisterServerEvent('baseevents:enteringVehicle', function(veh, seat, modelName)
+    forwardVehicleInfo(source, 'Entering', veh, seat, modelName)
 end)
 
 RegisterServerEvent('baseevents:enteredVehicle', function(veh, seat, modelName)
-    local src = source
-    local data = {
-        vehicle = veh,
-        seat = seat,
-        name = modelName,
-        event = 'Entered'
-    }
-    TriggerClientEvent('UQCore:Client:VehicleInfo', src, data)
+    forwardVehicleInfo(source, 'Entered', veh, seat, modelName)
 end)
 
 RegisterServerEvent('baseevents:enteringAborted', function()
-    local src = source
-    TriggerClientEvent('UQCore:Client:AbortVehicleEntering', src)
+    TriggerClientEvent('UQCore:Client:AbortVehicleEntering', source)
 end)
 
 RegisterServerEvent('baseevents:leftVehicle', function(veh, seat, modelName)
-    local src = source
-    local data = {
-        vehicle = veh,
-        seat = seat,
-        name = modelName,
-        event = 'Left'
-    }
-    TriggerClientEvent('UQCore:Client:VehicleInfo', src, data)
+    forwardVehicleInfo(source, 'Left', veh, seat, modelName)
 end)
 
 -- Non-Chat Command Calling (ex: uq-adminmenu)
 
 RegisterNetEvent('UQCore:CallCommand', function(command, args)
     local src = source
-    if not UQCore.Commands.List[command] then return end
+    if type(command) ~= 'string' or not UQCore.Commands.List[command] then return end
+    if type(args) ~= 'table' then args = {} end
     local Player = UQCore.Functions.GetPlayer(src)
     if not Player then return end
     local hasPerm = UQCore.Functions.HasPermission(src, 'command.' .. UQCore.Commands.List[command].name)
@@ -268,12 +263,78 @@ RegisterNetEvent('UQCore:CallCommand', function(command, args)
     end
 end)
 
+-- Vehicle spawn guard: model blacklist, distance check, rate limit. Configured in config.lua (UQCore.Config.VehicleSpawn)
+local spawnBlacklist = {}
+local spawnState = {}
+
+local function toHash(model)
+    if type(model) == 'string' then model = joaat(model) end
+    if type(model) ~= 'number' then return nil end
+    local int = math.tointeger(model)
+    if not int then return nil end
+    return int & 0xFFFFFFFF
+end
+
+for _, name in pairs((UQCore.Config.VehicleSpawn and UQCore.Config.VehicleSpawn.Blacklist) or {}) do
+    spawnBlacklist[toHash(name)] = true
+end
+
+local function validCoords(c)
+    local t = type(c)
+    if t == 'vector3' or t == 'vector4' then return true end
+    return t == 'table' and type(c.x) == 'number' and type(c.y) == 'number' and type(c.z) == 'number'
+end
+
+local function vehicleSpawnAllowed(src, model, coords, checkDistance)
+    local cfg = UQCore.Config.VehicleSpawn
+    if not cfg or not cfg.Enabled then return false end
+    local hash = toHash(model)
+    if not hash then return false end
+    if coords ~= nil and not validCoords(coords) then return false end
+    if not UQCore.Players[src] then return false end
+
+    local bypass = UQCore.Functions.HasPermission(src, cfg.BypassPermission)
+    if not bypass and spawnBlacklist[hash] then return false end
+
+    local now = GetGameTimer()
+    local state = spawnState[src]
+    if not state then
+        state = { last = 0, windowStart = now, count = 0 }
+        spawnState[src] = state
+    end
+    if not bypass then
+        if now - state.last < cfg.Cooldown then return false end
+        if now - state.windowStart > 60000 then
+            state.windowStart = now
+            state.count = 0
+        end
+        if state.count >= cfg.MaxPerMinute then return false end
+    end
+
+    if checkDistance and coords ~= nil and not bypass then
+        local ped = GetPlayerPed(src)
+        if ped == 0 then return false end
+        local p = GetEntityCoords(ped)
+        local dx, dy, dz = coords.x - p.x, coords.y - p.y, coords.z - p.z
+        if (dx * dx + dy * dy + dz * dz) > (cfg.MaxDistance * cfg.MaxDistance) then return false end
+    end
+
+    state.last = now
+    state.count = state.count + 1
+    return true
+end
+
+AddEventHandler('playerDropped', function()
+    spawnState[source] = nil
+end)
+
 -- Use this for player vehicle spawning
 -- Vehicle server-side spawning callback (netId)
 -- use the netid on the client with the NetworkGetEntityFromNetworkId native
 -- convert it to a vehicle via the NetToVeh native
 UQCore.Functions.CreateCallback('UQCore:Server:SpawnVehicle', function(source, cb, model, coords, warp)
-    local veh = UQCore.Functions.SpawnVehicle(source, model, coords, warp)
+    if not vehicleSpawnAllowed(source, model, coords, true) then return cb(nil) end
+    local veh = UQCore.Functions.SpawnVehicle(source, model, coords, warp == true)
     cb(DoesEntityExist(veh) and NetworkGetNetworkIdFromEntity(veh) or nil)
 end)
 
@@ -282,7 +343,8 @@ end)
 -- use the netid on the client with the NetworkGetEntityFromNetworkId native
 -- convert it to a vehicle via the NetToVeh native
 UQCore.Functions.CreateCallback('UQCore:Server:CreateVehicle', function(source, cb, model, coords, warp)
-    local veh = UQCore.Functions.CreateAutomobile(source, model, coords, warp)
+    if not vehicleSpawnAllowed(source, model, coords, false) then return cb(nil) end
+    local veh = UQCore.Functions.CreateAutomobile(source, model, coords, warp == true)
     cb(DoesEntityExist(veh) and NetworkGetNetworkIdFromEntity(veh) or nil)
 end)
 

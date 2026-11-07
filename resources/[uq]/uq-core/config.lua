@@ -105,6 +105,22 @@ UQCore.Config.Player.PlayerDefaults = {
     items = {},
 }
 
+UQCore.Config.VehicleSpawn = {}                                -- Guard for the UQCore:Server:SpawnVehicle / CreateVehicle callbacks
+UQCore.Config.VehicleSpawn.Enabled = true                      -- false disables client requested vehicle spawning completely
+UQCore.Config.VehicleSpawn.MaxDistance = 100.0                 -- Max distance between player and spawn coords (SpawnVehicle only)
+UQCore.Config.VehicleSpawn.Cooldown = 1500                     -- Minimum time between two spawns of the same player (ms)
+UQCore.Config.VehicleSpawn.MaxPerMinute = 10                   -- Max spawns per player per minute
+UQCore.Config.VehicleSpawn.BypassPermission = 'admin'          -- Ace permission that skips blacklist, cooldown, limit and distance
+UQCore.Config.VehicleSpawn.Blacklist = {                       -- Models regular players can never request
+    'rhino', 'lazer', 'hydra', 'savage', 'buzzard', 'buzzard2', 'valkyrie', 'valkyrie2', 'hunter', 'akula',
+    'annihilator', 'annihilator2', 'apc', 'khanjali', 'oppressor', 'oppressor2', 'thruster', 'scarab', 'scarab2',
+    'scarab3', 'chernobog', 'minitank', 'vigilante', 'avenger', 'avenger2', 'bombushka', 'molotok', 'nokota',
+    'pyro', 'rogue', 'starling', 'tula', 'volatol', 'strikeforce', 'barrage', 'insurgent', 'insurgent2',
+    'insurgent3', 'technical', 'technical2', 'technical3', 'halftrack', 'menacer', 'nightshark', 'crusader',
+    'barracks', 'barracks2', 'barracks3', 'cargobob', 'cargobob2', 'cargobob3', 'cargobob4', 'besra',
+    'cargoplane', 'jet', 'titan', 'blimp', 'blimp2', 'blimp3', 'dune3', 'ruiner2', 'stromberg', 'deluxo'
+}
+
 UQCore.Config.Server = {}                                    -- General server config
 UQCore.Config.Server.Closed = false                          -- Set server closed (no one can join except people with ace permission 'uqadmin.join')
 UQCore.Config.Server.ClosedReason = 'Server Closed'          -- Reason message to display when people can't join the server

@@ -48,6 +48,12 @@ UniqCore is an open-source roleplay framework for FiveM, forked from the QBCore 
 
 ## License and credits
 
-UniqCore is distributed under **GPL-3.0**, the same license as QBCore. Original license files and
-copyright notices are preserved. See [NOTICE.md](NOTICE.md). Because of the license, the framework
-source must remain open; paid add-ons, support, and hosting are separate from it.
+UniqCore is free and open source, distributed under **GPL-3.0**, the same license as QBCore. It is not sold.
+Original license files and copyright notices are preserved. See [NOTICE.md](NOTICE.md). Any fork or
+derivative must stay open source under the same license. Third-party assets (for example the K4MB1 shells in
+`uq-interior`) keep their own authors and terms.
+
+## Security
+
+Client requested vehicle spawning is guarded by `UQCore.Config.VehicleSpawn` (blacklist, distance, rate limit).
+Hunger and thirst are ticked on the server. Report vulnerabilities privately through GitHub security advisories.
