@@ -20,6 +20,7 @@ UQCore.Functions.CreateCallback('uq-hotdogjob:server:BringBack', function(source
     local Player = exports['uq-core']:GetPlayer(source)
 
     if Bail[Player.PlayerData.citizenid] then
+        Bail[Player.PlayerData.citizenid] = false
         Player.AddMoney('bank', Config.StandDeposit, 'hot dog deposit')
         cb(true)
     else

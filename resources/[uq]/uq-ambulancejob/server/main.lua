@@ -22,6 +22,8 @@ end)
 RegisterNetEvent('hospital:server:SendToBed', function(bedId, isRevive, hospitalIndex)
 	local src = source
 	local Player = exports['uq-core']:GetPlayer(src)
+	local hospital = Config.Locations['hospital'][hospitalIndex]
+	if not Player or not hospital or not hospital['beds'][bedId] then return end
 	TriggerClientEvent('hospital:client:SendToBed', src, bedId, Config.Locations['hospital'][hospitalIndex]['beds'][bedId], isRevive)
 	TriggerClientEvent('hospital:client:SetBed', -1, bedId, true, hospitalIndex)
 	Player.RemoveMoney('bank', Config.BillCost, 'respawned-at-hospital')

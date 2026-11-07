@@ -25,6 +25,16 @@ UQCore.Functions.CreateCallback('crafting:getPlayerInventory', function(source, 
 end)
 
 -- Events
+local placedBenches = {}
+
+local function isBench(benchType)
+    return type(benchType) == 'string' and type(Config[benchType]) == 'table' and Config[benchType].object ~= nil and sharedItems[benchType] ~= nil
+end
+
+AddEventHandler('playerDropped', function()
+    placedBenches[source] = nil
+end)
+
 RegisterServerEvent('uq-crafting:server:removeMaterials', function(itemName, amount)
     local src = source
     local Player = exports['uq-core']:GetPlayer(src)
@@ -37,8 +47,10 @@ end)
 RegisterNetEvent('uq-crafting:server:removeCraftingTable', function(benchType)
     local src = source
     local Player = exports['uq-core']:GetPlayer(src)
-    if not Player then return end
-    exports['uq-inventory']:RemoveItem(src, benchType, 1, false, 'uq-crafting:server:removeCraftingTable')
+    if not Player or not isBench(benchType) then return end
+    if not exports['uq-inventory']:RemoveItem(src, benchType, 1, false, 'uq-crafting:server:removeCraftingTable') then return end
+    placedBenches[src] = placedBenches[src] or {}
+    placedBenches[src][benchType] = (placedBenches[src][benchType] or 0) + 1
     TriggerClientEvent('uq-inventory:client:ItemBox', src, sharedItems[benchType], 'remove')
     TriggerClientEvent('UQCore:Notify', src, Lang:t('notifications.tablePlace'), 'success')
 end)
@@ -46,8 +58,11 @@ end)
 RegisterNetEvent('uq-crafting:server:addCraftingTable', function(benchType)
     local src = source
     local Player = exports['uq-core']:GetPlayer(src)
-    if not Player then return end
+    if not Player or not isBench(benchType) then return end
+    local placed = placedBenches[src] and placedBenches[src][benchType] or 0
+    if placed < 1 then return end
     if not exports['uq-inventory']:AddItem(src, benchType, 1, false, false, 'uq-crafting:server:addCraftingTable') then return end
+    placedBenches[src][benchType] = placed - 1
     TriggerClientEvent('uq-inventory:client:ItemBox', src, sharedItems[benchType], 'add')
 end)
 

@@ -95,6 +95,8 @@ RegisterNetEvent('uq-shops:server:DoBail', function(bool)
     end
 end)
 
+local lastPaySlip = {}
+
 RegisterNetEvent('uq-shops:server:PaySlip', function(drops)
     local src = source
     local playerPed = GetPlayerPed(src)
@@ -104,8 +106,11 @@ RegisterNetEvent('uq-shops:server:PaySlip', function(drops)
     if distance > 10 then return end
     local Player = exports['uq-core']:GetPlayer(src)
     if not Player then return end
-    local completedDrops = tonumber(drops)
-    if not drops then return end
+    local completedDrops = math.floor(tonumber(drops) or 0)
+    if completedDrops < 1 or completedDrops > (Config.MaxDrops or 30) then return end
+    local now = GetGameTimer()
+    if lastPaySlip[src] and now - lastPaySlip[src] < 60000 then return end
+    lastPaySlip[src] = now
     local payment = Config.DeliveryPrice * completedDrops
     Player.AddMoney('bank', payment, 'trucker-salary')
     Player.AddRep('delivery', completedDrops)

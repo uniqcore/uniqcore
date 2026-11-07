@@ -7,6 +7,8 @@ RegisterNetEvent('prison:server:SetJailStatus', function(jailTime)
     local src = source
     local Player = exports['uq-core']:GetPlayer(src)
     if not Player then return end
+    jailTime = tonumber(jailTime)
+    if not jailTime or jailTime < 0 then return end
     Player.SetMetaData('injail', jailTime)
     if jailTime > 0 then
         if Player.PlayerData.job.name ~= 'unemployed' then

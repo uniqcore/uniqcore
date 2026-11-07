@@ -69,6 +69,10 @@ RegisterNetEvent('uq-diving:server:TakeCoral', function(area, coral, bool)
     local src = source
     local Player = exports['uq-core']:GetPlayer(src)
     if not Player then return end
+    local areaData = Config.CoralLocations[area]
+    local coralData = areaData and areaData.coords.Coral[coral]
+    if area ~= currentDivingArea or not coralData or coralData.PickedUp then return end
+    bool = true
     local coralType = math.random(1, #Config.CoralTypes)
     local amount = math.random(1, Config.CoralTypes[coralType].maxAmount)
     local ItemData = sharedItems[Config.CoralTypes[coralType].item]

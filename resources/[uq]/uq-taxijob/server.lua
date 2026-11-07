@@ -11,9 +11,15 @@ function NearTaxi(src)
     end
 end
 
+local lastNpcPay = {}
+
 RegisterNetEvent('uq-taxi:server:NpcPay', function(_, hasReceivedBonus)
     local src = source
     local Player = exports['uq-core']:GetPlayer(src)
+    if not Player then return end
+    local now = GetGameTimer()
+    if lastNpcPay[src] and now - lastNpcPay[src] < 15000 then return end
+    lastNpcPay[src] = now
     if Player.PlayerData.job.name == Config.jobRequired then
         if NearTaxi(src) then
             local payment = math.random(65, 105)

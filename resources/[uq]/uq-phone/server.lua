@@ -856,30 +856,42 @@ end)
 RegisterNetEvent('uq-phone:server:TransferMoney', function(iban, amount)
     local src = source
     local sender = exports['uq-core']:GetPlayer(src)
+    if not sender then return end
+    amount = tonumber(amount)
+    if type(iban) ~= 'string' or #iban < 4 or #iban > 40 then return end
+    if not amount or amount <= 0 or amount ~= math.floor(amount) then return end
+    if sender.PlayerData.money.bank < amount then
+        return TriggerClientEvent('UQCore:Notify', src, 'You do not have enough money in your bank account!', 'error')
+    end
 
-    local query = '%' .. iban .. '%'
-    local result = MySQL.query.await('SELECT * FROM players WHERE charinfo LIKE ?', { query })
-    if result[1] ~= nil then
-        local reciever = UQCore.Functions.GetPlayerByCitizenId(result[1].citizenid)
+    local escaped = iban:gsub('[%%_\\]', '\\%0')
+    local rows = MySQL.query.await('SELECT citizenid, charinfo, money FROM players WHERE charinfo LIKE ?', { '%' .. escaped .. '%' })
+    local target
+    for i = 1, #(rows or {}) do
+        local info = json.decode(rows[i].charinfo)
+        if info and info.account == iban then
+            target = rows[i]
+            break
+        end
+    end
+    if not target then
+        return TriggerClientEvent('UQCore:Notify', src, "This account number doesn't exist!", 'error')
+    end
+    if target.citizenid == sender.PlayerData.citizenid then return end
 
-        if reciever ~= nil then
-            local PhoneItem = reciever.Functions.GetItemByName('phone')
-            reciever.Functions.AddMoney('bank', amount, 'phone-transfered-from-' .. sender.PlayerData.citizenid)
-            sender.Functions.RemoveMoney('bank', amount, 'phone-transfered-to-' .. reciever.PlayerData.citizenid)
+    if not sender.Functions.RemoveMoney('bank', amount, 'phone-transfered-to-' .. target.citizenid) then return end
 
-            if PhoneItem ~= nil then
-                TriggerClientEvent('uq-phone:client:TransferMoney', reciever.PlayerData.source, amount,
-                    reciever.PlayerData.money.bank)
-            end
-        else
-            local moneyInfo = json.decode(result[1].money)
-            moneyInfo.bank = Round(moneyInfo.bank + amount)
-            MySQL.update('UPDATE players SET money = ? WHERE citizenid = ?',
-                { json.encode(moneyInfo), result[1].citizenid })
-            sender.Functions.RemoveMoney('bank', amount, 'phone-transfered')
+    local reciever = UQCore.Functions.GetPlayerByCitizenId(target.citizenid)
+    if reciever ~= nil then
+        reciever.Functions.AddMoney('bank', amount, 'phone-transfered-from-' .. sender.PlayerData.citizenid)
+        local PhoneItem = reciever.Functions.GetItemByName('phone')
+        if PhoneItem ~= nil then
+            TriggerClientEvent('uq-phone:client:TransferMoney', reciever.PlayerData.source, amount, reciever.PlayerData.money.bank)
         end
     else
-        TriggerClientEvent('UQCore:Notify', src, "This account number doesn't exist!", 'error')
+        local moneyInfo = json.decode(target.money)
+        moneyInfo.bank = Round(moneyInfo.bank + amount)
+        MySQL.update('UPDATE players SET money = ? WHERE citizenid = ?', { json.encode(moneyInfo), target.citizenid })
     end
 end)
 
@@ -981,6 +993,7 @@ end)
 RegisterNetEvent('uq-phone:server:SaveMetaData', function(MData)
     local src = source
     local Player = exports['uq-core']:GetPlayer(src)
+    if not Player or type(MData) ~= 'table' or #json.encode(MData) > 16384 then return end
     local result = MySQL.query.await('SELECT * FROM players WHERE citizenid = ?', { Player.PlayerData.citizenid })
     local MetaData = json.decode(result[1].metadata)
     MetaData.phone = MData

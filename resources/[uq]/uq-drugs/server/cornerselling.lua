@@ -41,9 +41,18 @@ RegisterNetEvent('uq-drugs:server:sellCornerDrugs', function(drugType, amount, p
     local Player = exports['uq-core']:GetPlayer(src)
     local availableDrugs = getAvailableDrugs(src)
     if not availableDrugs or not Player then return end
-    local item = availableDrugs[drugType].item
+    amount = tonumber(amount)
+    price = tonumber(price)
+    if not amount or not price or amount ~= math.floor(amount) or amount < 1 or amount > 15 then return end
+    local drug = availableDrugs[drugType]
+    if not drug then return end
+    local item = drug.item
+    local priceData = Config.DrugsPrice[item]
+    if not priceData then return end
+    -- the client rolls the price (3-10 per bag when scammed, otherwise min-max per bag); reject anything outside that range
+    if price < 3 * amount or price > math.max(priceData.max, 10) * amount then return end
     local hasItem = Player.GetItemByName(item)
-    if hasItem.amount >= amount then
+    if hasItem and hasItem.amount >= amount then
         TriggerClientEvent('UQCore:Notify', src, Lang:t('success.offer_accepted'), 'success')
         exports['uq-inventory']:RemoveItem(src, item, amount, false, 'uq-drugs:server:sellCornerDrugs')
         Player.AddMoney('cash', price, 'uq-drugs:server:sellCornerDrugs')

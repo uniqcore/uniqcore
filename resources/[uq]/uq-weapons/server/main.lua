@@ -155,6 +155,9 @@ RegisterNetEvent('uq-weapons:server:TakeBackWeapon', function(k)
     local src = source
     local Player = exports['uq-core']:GetPlayer(src)
     if not Player then return end
+    local point = Config.WeaponRepairPoints[k]
+    if not point or not point.RepairingData or not point.RepairingData.Ready then return end
+    if point.RepairingData.CitizenId ~= Player.PlayerData.citizenid then return end
     local itemdata = Config.WeaponRepairPoints[k].RepairingData.WeaponData
     itemdata.info.quality = 100
     exports['uq-inventory']:AddItem(src, itemdata.name, 1, false, itemdata.info, 'uq-weapons:server:TakeBackWeapon')

@@ -1,6 +1,14 @@
 UQCore = exports['uq-core']:GetCoreObject({ 'Functions', 'Commands' })
 sharedItems = exports['uq-core']:GetShared('Items')
 
+-- Server side record of the active delivery per player. The client only reports which order it picked.
+local pendingDeliveries = {}
+local PENDING_TIMEOUT = 30 * 60000
+
+AddEventHandler('playerDropped', function()
+    pendingDeliveries[source] = nil
+end)
+
 -- Functions
 exports('GetDealers', function()
     return Config.Dealers
@@ -29,20 +37,28 @@ end)
 RegisterNetEvent('uq-drugs:server:giveDeliveryItems', function(deliveryData)
     local src = source
     local Player = exports['uq-core']:GetPlayer(src)
-    if not Player then return end
-    local item = Config.DeliveryItems[deliveryData.item].item
-    if not item then return end
-    exports['uq-inventory']:AddItem(src, item, deliveryData.amount, false, false, 'uq-drugs:server:giveDeliveryItems')
-    TriggerClientEvent('uq-inventory:client:ItemBox', src, sharedItems[item], 'add')
+    if not Player or type(deliveryData) ~= 'table' then return end
+    local pending = pendingDeliveries[src]
+    if pending and GetGameTimer() - pending.time < PENDING_TIMEOUT then return end
+    local entry = Config.DeliveryItems[deliveryData.item]
+    local amount = tonumber(deliveryData.amount)
+    if not entry or not entry.item or not amount then return end
+    if amount ~= math.floor(amount) or amount < 1 or amount > (Config.MaxDeliveryAmount or 3) then return end
+    pendingDeliveries[src] = { item = entry.item, amount = amount, payout = entry.payout, time = GetGameTimer() }
+    exports['uq-inventory']:AddItem(src, entry.item, amount, false, false, 'uq-drugs:server:giveDeliveryItems')
+    TriggerClientEvent('uq-inventory:client:ItemBox', src, sharedItems[entry.item], 'add')
 end)
 
 RegisterNetEvent('uq-drugs:server:successDelivery', function(deliveryData, inTime)
     local src = source
     local Player = exports['uq-core']:GetPlayer(src)
     if not Player then return end
-    local item = Config.DeliveryItems[deliveryData.item].item
-    local itemAmount = deliveryData.amount
-    local payout = deliveryData.itemData.payout * itemAmount
+    local pending = pendingDeliveries[src]
+    if not pending then return end
+    pendingDeliveries[src] = nil
+    local item = pending.item
+    local itemAmount = pending.amount
+    local payout = pending.payout * itemAmount
     local copsOnline = UQCore.Functions.GetDutyCount('police')
     local invItem = Player.GetItemByName(item)
     if inTime then
@@ -74,7 +90,7 @@ RegisterNetEvent('uq-drugs:server:successDelivery', function(deliveryData, inTim
             TriggerClientEvent('UQCore:Notify', src, Lang:t('error.order_not_right'), 'error') -- on time incorrect amount
             if invItem then
                 local newItemAmount = invItem.amount
-                local modifiedPayout = deliveryData.itemData.payout * newItemAmount
+                local modifiedPayout = pending.payout * newItemAmount
                 exports['uq-inventory']:RemoveItem(src, item, newItemAmount, false, 'uq-drugs:server:successDelivery')
                 TriggerClientEvent('uq-inventory:client:ItemBox', src, sharedItems[item], 'remove')
                 Player.AddMoney('cash', math.floor(modifiedPayout / Config.WrongAmountFee), 'uq-drugs:server:successDelivery')
@@ -97,7 +113,7 @@ RegisterNetEvent('uq-drugs:server:successDelivery', function(deliveryData, inTim
         else
             if invItem then -- late incorrect amount
                 local newItemAmount = invItem.amount
-                local modifiedPayout = deliveryData.itemData.payout * newItemAmount
+                local modifiedPayout = pending.payout * newItemAmount
                 TriggerClientEvent('UQCore:Notify', src, Lang:t('error.too_late'), 'error')
                 exports['uq-inventory']:RemoveItem(src, item, itemAmount, false, 'uq-drugs:server:successDelivery')
                 Player.AddMoney('cash', math.floor(modifiedPayout / Config.OverdueDeliveryFee), 'uq-drugs:server:successDelivery')

@@ -214,6 +214,9 @@ end)
 RegisterNetEvent('consumables:server:addThirst', function(amount)
     local Player = exports['uq-core']:GetPlayer(source)
     if not Player then return end
+    amount = tonumber(amount)
+    if not amount then return end
+    amount = math.max(0, math.min(100, amount))
     Player.SetMetaData('thirst', amount)
     TriggerClientEvent('hud:client:UpdateNeeds', source, Player.PlayerData.metadata.hunger, amount)
 end)
@@ -221,6 +224,9 @@ end)
 RegisterNetEvent('consumables:server:addHunger', function(amount)
     local Player = exports['uq-core']:GetPlayer(source)
     if not Player then return end
+    amount = tonumber(amount)
+    if not amount then return end
+    amount = math.max(0, math.min(100, amount))
     Player.SetMetaData('hunger', amount)
     TriggerClientEvent('hud:client:UpdateNeeds', source, amount, Player.PlayerData.metadata.thirst)
 end)

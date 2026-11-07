@@ -48,6 +48,8 @@ RegisterNetEvent('uq-tow:server:nano', function(vehNetID)
     end
 end)
 
+local lastTowPay = {}
+
 RegisterNetEvent('uq-tow:server:11101110', function(drops)
     local src = source
     local Player = UQCore.Functions.GetPlayer(src)
@@ -57,7 +59,11 @@ RegisterNetEvent('uq-tow:server:11101110', function(drops)
     if Player.PlayerData.job.name ~= 'tow' or #(playerCoords - vector3(Config.Locations['main'].coords.x, Config.Locations['main'].coords.y, Config.Locations['main'].coords.z)) > 6.0 then
         return DropPlayer(src, Lang:t('info.skick'))
     end
-    drops = tonumber(drops)
+    drops = math.floor(tonumber(drops) or 0)
+    if drops < 1 or drops > (Config.MaxDrops or 30) then return end
+    local now = GetGameTimer()
+    if lastTowPay[src] and now - lastTowPay[src] < 60000 then return end
+    lastTowPay[src] = now
     local bonus = 0
     local DropPrice = math.random(150, 170)
     if drops > 5 then

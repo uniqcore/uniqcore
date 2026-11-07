@@ -75,7 +75,15 @@ RegisterNetEvent('uq-streetraces:NewRace', function(RaceTable)
     local src = source
     local RaceId = math.random(1000, 9999)
     local xPlayer = exports['uq-core']:GetPlayer(src)
-    if xPlayer.Functions.RemoveMoney('cash', RaceTable.amount, 'streetrace-created') then
+    if not xPlayer or type(RaceTable) ~= 'table' then return end
+    local stake = tonumber(RaceTable.amount)
+    if not stake or stake < Config.MinimumStake then return end
+    RaceTable.amount = stake
+    RaceTable.pot = stake
+    RaceTable.joined = {}
+    RaceTable.started = false
+    RaceTable.paid = nil
+    if xPlayer.Functions.RemoveMoney('cash', stake, 'streetrace-created') then
         Races[RaceId] = RaceTable
         Races[RaceId].creator = src
         Races[RaceId].joined[#Races[RaceId].joined + 1] = src
@@ -91,8 +99,19 @@ end)
 RegisterNetEvent('uq-streetraces:RaceWon', function(RaceId)
     local src = source
     local xPlayer = exports['uq-core']:GetPlayer(src)
-    xPlayer.Functions.AddMoney('cash', Races[RaceId].pot, 'race-won')
-    TriggerClientEvent('UQCore:Notify', src, 'You won the race and ' .. Config.Currency .. Races[RaceId].pot .. ',- recieved', 'success')
+    local race = Races[RaceId]
+    if not xPlayer or not race or not race.started or race.paid then return end
+    local isParticipant = false
+    for _, id in pairs(race.joined or {}) do
+        if id == src then
+            isParticipant = true
+            break
+        end
+    end
+    if not isParticipant then return end
+    race.paid = true
+    xPlayer.Functions.AddMoney('cash', race.pot, 'race-won')
+    TriggerClientEvent('UQCore:Notify', src, 'You won the race and ' .. Config.Currency .. race.pot .. ',- recieved', 'success')
     TriggerClientEvent('uq-streetraces:SetRace', -1, Races)
     TriggerClientEvent('uq-streetraces:RaceDone', -1, RaceId, GetPlayerName(src))
 end)

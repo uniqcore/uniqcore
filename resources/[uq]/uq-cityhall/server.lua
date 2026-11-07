@@ -66,7 +66,10 @@ RegisterNetEvent('uq-cityhall:server:requestId', function(item, hall)
     local src = source
     local Player = exports['uq-core']:GetPlayer(src)
     if not Player then return end
-    local itemInfo = Config.Cityhalls[hall].licenses[item]
+    local hallData = Config.Cityhalls[hall]
+    local itemInfo = hallData and hallData.licenses and hallData.licenses[item]
+    if not itemInfo then return end
+    if #(GetEntityCoords(GetPlayerPed(src)) - hallData.coords) > 20.0 then return end
     if not Player.RemoveMoney('cash', itemInfo.cost, 'cityhall id') then return TriggerClientEvent('UQCore:Notify', src, ('You don\'t have enough money on you, you need %s cash'):format(itemInfo.cost), 'error') end
     local info = {}
     if item == 'id_card' then
@@ -114,7 +117,7 @@ RegisterNetEvent('uq-cityhall:server:sendDriverTest', function(instructors)
     TriggerClientEvent('UQCore:Notify', src, 'An email has been sent to driving schools, and you will be contacted automatically', 'success', 5000)
 end)
 
-RegisterNetEvent('uq-cityhall:server:ApplyJob', function(job, cityhallCoords)
+RegisterNetEvent('uq-cityhall:server:ApplyJob', function(job, _)
     local src = source
     local Player = exports['uq-core']:GetPlayer(src)
     if not Player then return end
@@ -125,7 +128,14 @@ RegisterNetEvent('uq-cityhall:server:ApplyJob', function(job, cityhallCoords)
         ['src'] = src,
         ['job'] = job
     }
-    if #(pedCoords - cityhallCoords) >= 20.0 or not availableJobs[job] then
+    local atCityhall = false
+    for _, hall in pairs(Config.Cityhalls) do
+        if #(pedCoords - hall.coords) < 20.0 then
+            atCityhall = true
+            break
+        end
+    end
+    if not atCityhall or type(job) ~= 'string' or not availableJobs[job] then
         return false
     end
     local JobInfo = UQCore.Shared.Jobs[job]
