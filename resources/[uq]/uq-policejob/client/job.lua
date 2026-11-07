@@ -310,11 +310,6 @@ RegisterNUICallback('doFingerScan', function(_, cb)
     cb('ok')
 end)
 
-RegisterNetEvent('police:client:SendEmergencyMessage', function(coords, message)
-    TriggerServerEvent('police:server:SendEmergencyMessage', coords, message)
-    TriggerEvent('police:client:CallAnim')
-end)
-
 RegisterNetEvent('police:client:EmergencySound', function()
     PlaySound(-1, 'Event_Start_Text', 'GTAO_FM_Events_Soundset', 0, 0, 1)
 end)

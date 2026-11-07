@@ -158,12 +158,6 @@ UQCore.Functions.CreateCallback('uq-multicharacter:server:GetUserCharacters', fu
     end)
 end)
 
-UQCore.Functions.CreateCallback('uq-multicharacter:server:GetServerLogs', function(_, cb)
-    MySQL.query('SELECT * FROM server_logs', {}, function(result)
-        cb(result)
-    end)
-end)
-
 UQCore.Functions.CreateCallback('uq-multicharacter:server:GetNumberOfCharacters', function(source, cb)
     local src = source
     local license = UQCore.Functions.GetIdentifier(src, 'license')

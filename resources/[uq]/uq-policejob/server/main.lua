@@ -26,7 +26,9 @@ local function UpdateBlips()
             }
         end
     end
-    TriggerClientEvent('police:client:UpdateBlips', -1, dutyPlayers)
+    for i = 1, #dutyPlayers do
+        TriggerClientEvent('police:client:UpdateBlips', dutyPlayers[i].source, dutyPlayers)
+    end
 end
 
 local lastBlipUpdate = {}
