@@ -1,6 +1,23 @@
 # Changelog
 
 ## Unreleased
+- Security (round 2, server-side validation of client-controlled values):
+  - `uq-banking`: amounts must be whole, finite and positive (a negative withdraw from a shared account used to *increase* it);
+    job/gang accounts are limited to the boss of that exact job/gang (any boss could reach any job account); shared accounts
+    check owner / users list (anyone could use any shared account by name); `renameAccount` can no longer overwrite an existing
+    account (e.g. `police`); `openAccount` rejects `checking` and duplicate names before taking money; `orderCard` now charges
+    `Config.cardPrice`, caps cards (`Config.maxCards`) and has a cooldown
+  - `uq-phone`: `PayInvoice` reads amount/society/sender from the invoice instead of the client (it allowed paying $1 for any
+    invoice, or $0) and no longer pays commission before the payer is charged; `CanTransferMoney` got the same validation as `TransferMoney`
+  - `uq-core`: `AddMoney` / `RemoveMoney` / `SetMoney` reject NaN and infinity
+  - `uq-policejob`: `BillPlayer` validates the amount (`Config.MaxBillAmount`), needs an on-duty officer and only credits the
+    police account after the fine was collected; `JailPlayer` validates the time (`Config.MaxJailTime`); `/unjail` validates the target
+  - `uq-prison`: jail time is now counted on the server (the client only displays it); prison jobs cut time through
+    `prison:server:JobDone`; items are returned only after the sentence or a verified escape; the $80 starter cash is once per sentence
+  - `uq-shops`: `UpdateShopItems` is server-only (a client could edit stock); `RestockShopItems` has a cooldown
+  - `uq-inventory`: shop purchases require a whole amount >= 1 and a successful payment
+  - `uq-weed`: harvest reads the plant type from the database and caps the seed amount
+  - `uq-management`: boss/gang menus can only promote or fire members of their own job/gang
 - Added shared NUI kit `ui/kit` (`@uq/kit`: design tokens, base styles, Tailwind preset, `useNuiEvent` / `fetchNui` / `useTheme`) and
   `ui/template` for new script NUIs; `uq-progressbar` now builds on the kit instead of carrying its own copy. Added docs/UI.md
 - Added `uq-ui` (core UI theme: brand color, radius, font per player, `/uitheme`, broadcast to every NUI) and `uq-progressbar`

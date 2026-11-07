@@ -138,6 +138,9 @@ UQCore.Commands.Add('unjail', Lang:t('commands.unjail_player'), { { name = 'id',
     local Player = exports['uq-core']:GetPlayer(src)
     if Player.PlayerData.job.type == 'leo' and Player.PlayerData.job.onduty then
         local targetId = tonumber(args[1])
+        local Target = targetId and exports['uq-core']:GetPlayer(targetId)
+        if not Target then return TriggerClientEvent('UQCore:Notify', src, Lang:t('error.none_nearby'), 'error') end
+        Target.Functions.SetMetaData('injail', 0) -- the server is the authority on jail time
         TriggerClientEvent('prison:client:UnjailPerson', targetId)
     else
         TriggerClientEvent('UQCore:Notify', src, Lang:t('error.on_duty_police_only'), 'error')

@@ -76,6 +76,10 @@ end)
 RegisterNetEvent('uq-bossmenu:server:GradeUpdate', function(data)
 	local src = source
 	local Player = exports['uq-core']:GetPlayer(src)
+	if not Player or type(data) ~= 'table' or type(data.cid) ~= 'string' then return end
+	local newGrade = tonumber(data.grade)
+	if not newGrade or newGrade ~= math.floor(newGrade) or newGrade < 0 then return end
+	data.grade = newGrade
 	local Employee = UQCore.Functions.GetPlayerByCitizenId(data.cid) or UQCore.Functions.GetOfflinePlayerByCitizenId(data.cid)
 
 	if not Player.PlayerData.job.isboss then
@@ -88,6 +92,7 @@ RegisterNetEvent('uq-bossmenu:server:GradeUpdate', function(data)
 	end
 
 	if Employee then
+		if Employee.PlayerData.job.name ~= Player.PlayerData.job.name then return end -- only your own employees
 		if Employee.Functions.SetJob(Player.PlayerData.job.name, data.grade) then
 			TriggerClientEvent('UQCore:Notify', src, 'Sucessfully promoted!', 'success')
 			Employee.Functions.Save()
@@ -114,6 +119,7 @@ RegisterNetEvent('uq-bossmenu:server:FireEmployee', function(target)
 	end
 
 	if Employee then
+		if Employee.PlayerData.job.name ~= Player.PlayerData.job.name then return end -- only your own employees
 		if target == Player.PlayerData.citizenid then
 			TriggerClientEvent('UQCore:Notify', src, 'You can\'t fire yourself', 'error')
 			return

@@ -4,6 +4,9 @@ Config = {
     useDailyLimit = true,
     dailyLimit = 5000,
     maxAccounts = 2,
+    cardPrice = 50,        -- bank fee for ordering a card (0 = free)
+    maxCards = 3,          -- bank cards a player may carry at once
+    cardCooldown = 30000,  -- ms between card orders
     blipInfo = {
         name = 'Bank',
         sprite = 108,

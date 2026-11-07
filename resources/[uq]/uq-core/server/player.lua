@@ -186,7 +186,7 @@ function Player:AddMoney(moneytype, amount, reason)
     reason    = reason or 'unknown'
     moneytype = moneytype:lower()
     amount    = tonumber(amount)
-    if not amount or amount < 0 then return end
+    if not amount or amount ~= amount or amount == math.huge or amount < 0 then return end
     if not self.PlayerData.money[moneytype] then return false end
     self.PlayerData.money[moneytype] = self.PlayerData.money[moneytype] + amount
     if not self.Offline then
@@ -210,7 +210,7 @@ function Player:RemoveMoney(moneytype, amount, reason)
     reason    = reason or 'unknown'
     moneytype = moneytype:lower()
     amount    = tonumber(amount)
-    if not amount or amount < 0 then return end
+    if not amount or amount ~= amount or amount == math.huge or amount < 0 then return end
     if not self.PlayerData.money[moneytype] then return false end
     for _, mtype in pairs(UQCore.Config.Money.DontAllowMinus) do
         if mtype == moneytype and (self.PlayerData.money[moneytype] - amount) < 0 then
@@ -243,7 +243,7 @@ function Player:SetMoney(moneytype, amount, reason)
     reason    = reason or 'unknown'
     moneytype = moneytype:lower()
     amount    = tonumber(amount)
-    if not amount or amount < 0 then return false end
+    if not amount or amount ~= amount or amount == math.huge or amount < 0 then return false end
     if not self.PlayerData.money[moneytype] then return false end
     local difference = amount - self.PlayerData.money[moneytype]
     self.PlayerData.money[moneytype] = amount

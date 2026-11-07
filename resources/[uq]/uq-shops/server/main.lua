@@ -47,10 +47,14 @@ end
 
 -- Deliveries
 
+local lastRestock = {}
+
 RegisterNetEvent('uq-shops:server:RestockShopItems', function(shop)
     local src = source
-    if not shop then return end
-    if not Config.Locations[shop] then return end
+    if type(shop) ~= 'string' or not Config.Locations[shop] then return end
+    local now = GetGameTimer()
+    if lastRestock[src] and now - lastRestock[src] < 45000 then return end
+    lastRestock[src] = now
     deliveryPay(src, shop)
     if not Config.Locations[shop].useStock then return end
     local randAmount = math.random(10, 50)
@@ -59,13 +63,18 @@ RegisterNetEvent('uq-shops:server:RestockShopItems', function(shop)
     TriggerClientEvent('uq-shops:client:SetShopItems', -1, shop, Config.Locations[shop].products)
 end)
 
-RegisterNetEvent('uq-shops:server:UpdateShopItems', function(shop, itemData, amount) -- called from inventory
-    if not shop or not itemData or not amount then return end
-    if not Config.Locations[shop] then return end
-    if not Config.Locations[shop].useStock then return end
-    Config.Locations[shop].products[itemData.slot].amount -= amount
-    if Config.Locations[shop].products[itemData.slot].amount < 0 then
-        Config.Locations[shop].products[itemData.slot].amount = 0
+-- Server-only: uq-inventory triggers this after a verified purchase. Declared with AddEventHandler
+-- (not RegisterNetEvent) so a client can never trigger it and edit shop stock.
+AddEventHandler('uq-shops:server:UpdateShopItems', function(shop, itemData, amount)
+    if type(shop) ~= 'string' or type(itemData) ~= 'table' or type(amount) ~= 'number' then return end
+    if amount ~= amount or amount < 1 or amount ~= math.floor(amount) then return end
+    local location = Config.Locations[shop]
+    if not location or not location.useStock then return end
+    local product = location.products[itemData.slot]
+    if not product then return end
+    product.amount -= amount
+    if product.amount < 0 then
+        product.amount = 0
     end
     saveShopInv(shop, Config.Locations[shop].products)
     TriggerClientEvent('uq-shops:client:SetShopItems', -1, shop, Config.Locations[shop].products)
@@ -74,6 +83,7 @@ end)
 RegisterNetEvent('uq-shops:server:DoBail', function(bool)
     local src = source
     local Player = exports['uq-core']:GetPlayer(src)
+    if not Player then return end
     if bool then
         if Player.RemoveMoney('cash', Config.TruckDeposit, 'tow-received-bail') then
             Bail[Player.PlayerData.citizenid] = Config.TruckDeposit

@@ -405,12 +405,14 @@ UQCore.Functions.CreateCallback('uq-inventory:server:createDrop', function(sourc
 end)
 
 UQCore.Functions.CreateCallback('uq-inventory:server:attemptPurchase', function(source, cb, data)
+    if type(data) ~= 'table' or type(data.item) ~= 'table' or type(data.shop) ~= 'string' then cb(false) return end
     local itemInfo = data.item
     local amount = data.amount
     local shop = string.gsub(data.shop, 'shop%-', '')
     local Player = UQCore.Functions.GetPlayer(source)
 
-    if amount < 0 then cb(false) return end
+    -- whole, finite, at least 1 (a fractional or zero amount would be bought at a fractional or zero price)
+    if type(amount) ~= 'number' or amount ~= amount or amount < 1 or amount ~= math.floor(amount) then cb(false) return end
 
     if not Player then
         cb(false)
@@ -433,7 +435,7 @@ UQCore.Functions.CreateCallback('uq-inventory:server:attemptPurchase', function(
         end
     end
 
-    if shopInfo.items[itemInfo.slot].name ~= itemInfo.name then -- Check if item name passed is the same as the item in that slot
+    if type(itemInfo.slot) ~= 'number' or not shopInfo.items[itemInfo.slot] or shopInfo.items[itemInfo.slot].name ~= itemInfo.name then -- Check if item name passed is the same as the item in that slot
         cb(false)
         return
     end
@@ -455,7 +457,7 @@ UQCore.Functions.CreateCallback('uq-inventory:server:attemptPurchase', function(
         local shopType = GetInventoryType(shop)
         local hookData = buildHookData('ItemBought', shopType, shop, itemInfo.slot, amount, source)
         if TriggerHook('ItemBought', shopType, hookData) == false then cb(false) return end
-        Player.Functions.RemoveMoney('cash', price, 'shop-purchase')
+        if not Player.Functions.RemoveMoney('cash', price, 'shop-purchase') then cb(false) return end
         AddItem(source, itemInfo.name, amount, nil, itemInfo.info, 'shop-purchase')
         shopInfo.items[itemInfo.slot].amount -= amount
         TriggerEvent('uq-shops:server:UpdateShopItems', shop, itemInfo, amount)
