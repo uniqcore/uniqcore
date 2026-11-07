@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- Added `tools/discord-setup`: builds the English community Discord (roles, channels, forums, rules/FAQ) and wires GitHub
+  releases, commits, pull requests and issues into `#releases` / `#github-feed` via webhooks
+- Added release workflow: pushing a `v*` tag creates a GitHub release
 - Added txAdmin deployment recipe (`txAdminRecipe/uniqcore.yaml`) and its `server.cfg`: installs UniqCore, oxmysql, ox_lib,
   menuv, PolyZone, interact-sound, progressbar, pma-voice and imports `sql/install.sql`
 - Added `es_extended` bridge resource (`resources/[uq]/es_extended`): ESX server + client API on top of uq-core / uq-inventory
