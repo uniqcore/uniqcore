@@ -3,6 +3,14 @@
 Progress bar for UniqCore. Drop-in replacement for `progressbar` (same `Progress` export, so
 `UQCore.Functions.Progressbar` and legacy scripts keep working). It also `provide`s `progressbar`.
 
+![uq-progressbar](preview.png)
+
+With a custom theme (`/uitheme #ff3b4e 0.5`):
+
+![uq-progressbar with a custom theme](preview-theme.png)
+
+<sub>Previews are rendered in a headless browser from the committed build on a mock background (`python3 tools/ui-preview.py uq-progressbar`). In game the bar sits on top of the game view.</sub>
+
 ```lua
 exports['uq-progressbar']:Progress({
     name = 'repair',

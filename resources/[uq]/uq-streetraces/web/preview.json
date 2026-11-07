@@ -1,0 +1,30 @@
+{
+  "shots": [
+    {
+      "file": "preview.png",
+      "steps": [
+        { "after": 0, "message": { "action": "SHOW_UI" } },
+        { "after": 100, "message": { "action": "UPDATE_RACE_INFO", "racers": 3, "currency": "$", "prizepool": 4500 } },
+        { "after": 100, "message": { "action": "COUNTDOWN", "payload": 5 } },
+        { "after": 100, "message": { "action": "COUNTDOWN", "payload": 4 } },
+        { "after": 100, "message": { "action": "COUNTDOWN", "payload": 3 } }
+      ],
+      "wait": 900,
+      "selector": "#root > div",
+      "pad": 40
+    },
+    {
+      "file": "preview-go.png",
+      "theme": { "brand": "#ff3b4e", "radius": 0.5, "condensed": true },
+      "steps": [
+        { "after": 0, "message": { "action": "SHOW_UI" } },
+        { "after": 100, "message": { "action": "UPDATE_RACE_INFO", "racers": 1, "currency": "$", "prizepool": 15000 } },
+        { "after": 100, "message": { "action": "COUNTDOWN", "payload": 1 } },
+        { "after": 100, "message": { "action": "COUNTDOWN", "payload": "GO" } }
+      ],
+      "wait": 900,
+      "selector": "#root > div",
+      "pad": 40
+    }
+  ]
+}

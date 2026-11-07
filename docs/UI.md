@@ -47,6 +47,22 @@ npm run build    # writes ../html, commit it: servers do not run npm
 
 The `web/` folder must stay exactly two levels below the resource and the resource inside `resources/[uq]/`,
 because `vite.config.ts`, `tailwind.config.js` and `tsconfig.json` reference `ui/kit` as `../../../../ui/kit`.
+
+## Porting an existing script UI
+
+Keep the Lua side untouched: the callback names and message formats are the contract with the rest of the framework.
+
+- Lua that sends `SendNUIMessage({ action = 'x', data = {...} })`: use `useNuiEvent('x', data => ...)`.
+- Lua that sends the fields next to the action (`SendNUIMessage({ action = 'x', racers = 3 })`): use `useNuiMessage('x', msg => ...)`.
+- `python3 tools/check-nui-contract.py <resource>` fails when a message or NUI callback of the Lua code has no counterpart in `web/src`.
+- Add `client_script '@uq-ui/shared/theme.lua'` to the manifest and call `useTheme()` once.
+
+## Preview images
+
+Every ported resource gets preview images in its README. Describe the shots in `web/preview.json` (NUI messages to play, what to crop)
+and run `python3 tools/ui-preview.py <resource>`. It renders the committed build in headless Chrome on a mock background and writes the
+PNGs next to the README. Needs `pip install playwright` (the installed Chrome/Chromium is used, set `CHROME_PATH` if it is not found).
+Rebuild (`npm run build`) before re-rendering after a UI change.
 In `fxmanifest.lua`:
 
 ```lua
