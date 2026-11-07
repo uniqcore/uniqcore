@@ -1,0 +1,8 @@
+{
+  "name": "@uq/kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "UniqCore shared NUI kit (tokens, theme, NUI hooks). Consumed by source, see ui/README.md",
+  "peerDependencies": { "react": "^18.3.1" }
+}
