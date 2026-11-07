@@ -69,7 +69,12 @@ RegisterNetEvent('evidence:server:UpdateStatus', function(data)
     PlayerStatus[src] = data
 end)
 
-RegisterNetEvent('evidence:server:CreateBloodDrop', function(citizenid, bloodtype, coords)
+RegisterNetEvent('evidence:server:CreateBloodDrop', function(_, _, coords)
+    local src = source
+    local Player = exports['uq-core']:GetPlayer(src)
+    if not Player or type(coords) ~= 'vector3' and type(coords) ~= 'table' then return end
+    local citizenid = Player.PlayerData.citizenid
+    local bloodtype = Player.PlayerData.metadata['bloodtype']
     local bloodId = CreateBloodId()
     BloodDrops[bloodId] = {
         dna = citizenid,
@@ -87,7 +92,9 @@ RegisterNetEvent('evidence:server:CreateFingerDrop', function(coords)
 end)
 
 RegisterNetEvent('evidence:server:ClearBlooddrops', function(blooddropList)
-    if blooddropList and next(blooddropList) then
+    local Player = exports['uq-core']:GetPlayer(source)
+    if not Player or Player.PlayerData.job.type ~= 'leo' or not Player.PlayerData.job.onduty then return end
+    if type(blooddropList) == 'table' and next(blooddropList) then
         for _, v in pairs(blooddropList) do
             TriggerClientEvent('evidence:client:RemoveBlooddrop', -1, v)
             BloodDrops[v] = nil
@@ -95,10 +102,23 @@ RegisterNetEvent('evidence:server:ClearBlooddrops', function(blooddropList)
     end
 end)
 
+local function DnaHash(str)
+    return (string.gsub(str, '.', function(c) return string.format('%02x', string.byte(c)) end))
+end
+
+local function cleanStreet(info)
+    local street = type(info) == 'table' and info.street
+    if type(street) ~= 'string' then return '' end
+    return street:sub(1, 64)
+end
+
 RegisterNetEvent('evidence:server:AddBlooddropToInventory', function(bloodId, bloodInfo)
     local src = source
+    local drop = BloodDrops[bloodId]
+    if not drop then return end
+    local info = { label = Lang:t('info.blood'), type = 'blood', street = cleanStreet(bloodInfo), dnalabel = DnaHash(drop.dna), bloodtype = drop.bloodtype }
     if exports['uq-inventory']:RemoveItem(src, 'empty_evidence_bag', 1, false, 'evidence:server:AddBlooddropToInventory') then
-        if exports['uq-inventory']:AddItem(src, 'filled_evidence_bag', 1, false, bloodInfo, 'evidence:server:AddBlooddropToInventory') then
+        if exports['uq-inventory']:AddItem(src, 'filled_evidence_bag', 1, false, info, 'evidence:server:AddBlooddropToInventory') then
             TriggerClientEvent('uq-inventory:client:ItemBox', src, sharedItems['filled_evidence_bag'], 'add')
             TriggerClientEvent('evidence:client:RemoveBlooddrop', -1, bloodId)
             BloodDrops[bloodId] = nil
@@ -110,8 +130,11 @@ end)
 
 RegisterNetEvent('evidence:server:AddFingerprintToInventory', function(fingerId, fingerInfo)
     local src = source
+    local fingerprint = FingerDrops[fingerId]
+    if not fingerprint then return end
+    local info = { label = Lang:t('info.fingerprint'), type = 'fingerprint', street = cleanStreet(fingerInfo), fingerprint = fingerprint }
     if exports['uq-inventory']:RemoveItem(src, 'empty_evidence_bag', 1, false, 'evidence:server:AddFingerprintToInventory') then
-        if exports['uq-inventory']:AddItem(src, 'filled_evidence_bag', 1, false, fingerInfo, 'evidence:server:AddFingerprintToInventory') then
+        if exports['uq-inventory']:AddItem(src, 'filled_evidence_bag', 1, false, info, 'evidence:server:AddFingerprintToInventory') then
             TriggerClientEvent('uq-inventory:client:ItemBox', src, sharedItems['filled_evidence_bag'], 'add')
             TriggerClientEvent('evidence:client:RemoveFingerprint', -1, fingerId)
             FingerDrops[fingerId] = nil

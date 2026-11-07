@@ -361,9 +361,11 @@ end
 UQCore.Functions.CreateCallback('uq-weapons:server:RemoveAttachment', function(source, cb, AttachmentData, WeaponData)
     local src = source
     local Player = exports['uq-core']:GetPlayer(src)
+    if not Player or type(AttachmentData) ~= 'table' or type(WeaponData) ~= 'table' then return cb(false) end
     local Inventory = Player.PlayerData.items
     local allAttachments = WeaponAttachments
-    local AttachmentComponent = allAttachments[AttachmentData.attachment][WeaponData.name]
+    local AttachmentComponent = allAttachments[AttachmentData.attachment] and allAttachments[AttachmentData.attachment][WeaponData.name]
+    if not AttachmentComponent then return cb(false) end
     if Inventory[WeaponData.slot] then
         if Inventory[WeaponData.slot].info.attachments and next(Inventory[WeaponData.slot].info.attachments) then
             local HasAttach, key = HasAttachment(AttachmentComponent, Inventory[WeaponData.slot].info.attachments)

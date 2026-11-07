@@ -23,13 +23,18 @@ end)
 RegisterNetEvent('uq-drugs:server:updateDealerItems', function(itemData, amount, dealer)
     local src = source
     local Player = exports['uq-core']:GetPlayer(src)
-    if not Player then return end
-    if Config.Dealers[dealer]['products'][itemData.slot].amount - 1 >= 0 then
-        Config.Dealers[dealer]['products'][itemData.slot].amount = Config.Dealers[dealer]['products'][itemData.slot].amount - amount
+    if not Player or type(itemData) ~= 'table' then return end
+    amount = tonumber(amount)
+    if not amount or amount ~= math.floor(amount) or amount < 1 or amount > 100 then return end
+    local dealerData = Config.Dealers[dealer]
+    local product = dealerData and dealerData['products'] and dealerData['products'][itemData.slot]
+    if not product then return end
+    if product.amount - 1 >= 0 then
+        product.amount = math.max(product.amount - amount, 0)
         TriggerClientEvent('uq-drugs:client:setDealerItems', -1, itemData, amount, dealer)
     else
-        exports['uq-inventory']:RemoveItem(src, itemData.name, amount, false, 'uq-drugs:server:updateDealerItems')
-        Player.AddMoney('cash', amount * Config.Dealers[dealer]['products'][itemData.slot].price, 'uq-drugs:server:updateDealerItems')
+        if not exports['uq-inventory']:RemoveItem(src, product.name, amount, false, 'uq-drugs:server:updateDealerItems') then return end
+        Player.AddMoney('cash', amount * product.price, 'uq-drugs:server:updateDealerItems')
         TriggerClientEvent('UQCore:Notify', src, Lang:t('error.item_unavailable'), 'error')
     end
 end)
