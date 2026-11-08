@@ -9,7 +9,7 @@ ui/
 resources/[uq]/
   uq-ui/            core theme resource (stores the theme, broadcasts changes)
   uq-progressbar/   first script built on the kit
-  uq-streetraces/, uq-menu/, uq-input/, uq-scoreboard/   ported to the kit (preview images in their README)
+  uq-streetraces/, uq-menu/, uq-input/, uq-scoreboard/, uq-target/   ported to the kit (preview images in their README)
 ```
 
 ## Theme (uq-ui)
@@ -55,6 +55,7 @@ Keep the Lua side untouched: the callback names and message formats are the cont
 
 - Lua that sends `SendNUIMessage({ action = 'x', data = {...} })`: use `useNuiEvent('x', data => ...)`.
 - Lua that sends the fields next to the action (`SendNUIMessage({ action = 'x', racers = 3 })`): use `useNuiMessage('x', msg => ...)`.
+- Lua that tags the message with `response` instead of `action` (`SendNUIMessage({ response = 'x', data = ... })`, qb-target style): use `useNuiResponse('x', msg => ...)`.
 - `python3 tools/check-nui-contract.py <resource>` fails when a message or NUI callback of the Lua code has no counterpart in `web/src`.
 - Add `client_script '@uq-ui/shared/theme.lua'` to the manifest and call `useTheme()` once.
 

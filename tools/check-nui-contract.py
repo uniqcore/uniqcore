@@ -2,7 +2,7 @@
 """
 Checks the Lua <-> NUI contract of a resource that has a web/ folder built on the UniqCore UI kit.
 
-  * every SendNUIMessage({ action = '...' }) in the resource's Lua files must be handled in web/src
+  * every SendNUIMessage({ action = '...' }) (or { response = '...' } for qb-target style messages) in the resource's Lua files must be handled in web/src
   * every RegisterNUICallback('...') in the resource's Lua files must be called from web/src (fetchNui)
   * every action / callback the React code uses should exist in the Lua code (reported as a warning)
 
@@ -21,8 +21,8 @@ RES_DIR = os.path.join(ROOT, 'resources', '[uq]')
 THEME = {'uq:getTheme', 'uq:theme'}
 
 SEND = re.compile(r'SendNUIMessage\s*\(\s*\{(.*?)\}\s*\)', re.S)
-ACTION_LIT = re.compile(r'\baction\s*=\s*[\'"]([^\'"]+)[\'"]')
-ACTION_ANY = re.compile(r'\baction\s*=\s*([^\s,}]+)')
+ACTION_LIT = re.compile(r'\b(?:action|response)\s*=\s*[\'"]([^\'"]+)[\'"]')
+ACTION_ANY = re.compile(r'\b(?:action|response)\s*=\s*([^\s,}]+)')
 CALLBACK = re.compile(r'RegisterNUICallback\s*\(\s*[\'"]([^\'"]+)[\'"]')
 LITERAL = re.compile(r'[\'"`]([^\'"`\n]+)[\'"`]')
 
@@ -74,7 +74,7 @@ def check(resource):
     # UI side: strings passed to useNuiEvent / useNuiMessage / fetchNui that Lua never uses
     used = set()
     for _, text in read_files(src, ('.ts', '.tsx')):
-        used.update(re.findall(r'(?:useNuiEvent|useNuiMessage)(?:<[^()]*>)?\(\s*[\'"]([^\'"]+)[\'"]', text))
+        used.update(re.findall(r'(?:useNuiEvent|useNuiMessage|useNuiResponse)(?:<[^()]*>)?\(\s*[\'"]([^\'"]+)[\'"]', text))
         used.update(re.findall(r'fetchNui(?:<[^()]*>)?\(\s*[\'"]([^\'"]+)[\'"]', text))
     for u in sorted(used - actions - callbacks - THEME):
         print(f'  warn    UI uses "{u}" but the Lua code of this resource never sends or registers it')

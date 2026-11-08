@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- UI: `uq-target` now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`: the eye and the option list use the brand color, Barlow +
+  Font Awesome are bundled instead of the Exo 2 / jsDelivr CDNs). The Lua side, its `response`-tagged messages and the NUI callbacks are unchanged.
+  `ui/kit` got `useNuiResponse` (listen to messages tagged with `response` instead of `action`) and `debugData` accepts such messages;
+  `tools/check-nui-contract.py` understands `response =` messages too
 - UI: `uq-scoreboard` now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, no emoji status icons: Available / Busy / `N police`,
   rows sorted by required police, police on duty added). The Lua side and its message format are unchanged; the activity labels are
   read from every `open` message, so the panel no longer depends on the one-time `setup` message

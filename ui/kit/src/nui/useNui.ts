@@ -35,8 +35,28 @@ export function useNuiMessage<T extends { action: string } = { action: string; [
   }, [action])
 }
 
-/** Browser-only (npm run dev): fake NUI messages so you can build without the game. Flat messages work too. */
-export function debugData(events: Array<{ action: string; data?: any; delay?: number; [key: string]: any }>) {
+/**
+ * For scripts whose Lua tags the message with `response` instead of `action` (qb-target style):
+ *   SendNUIMessage({ response = 'foundTarget', data = icon, options = list })
+ * The handler receives the whole message.
+ */
+export function useNuiResponse<T extends { response: string } = { response: string; [key: string]: any }>(
+  response: string,
+  handler: (message: T) => void,
+) {
+  const saved = useRef(handler)
+  useEffect(() => { saved.current = handler }, [handler])
+  useEffect(() => {
+    const listener = (e: MessageEvent<T>) => {
+      if (e.data?.response === response) saved.current(e.data)
+    }
+    window.addEventListener('message', listener)
+    return () => window.removeEventListener('message', listener)
+  }, [response])
+}
+
+/** Browser-only (npm run dev): fake NUI messages so you can build without the game. Flat messages work too (`action` or `response` tagged). */
+export function debugData(events: Array<{ action?: string; response?: string; data?: any; delay?: number; [key: string]: any }>) {
   if (!import.meta.env.DEV || (window as any).invokeNative) return
   events.forEach(ev =>
     setTimeout(() => window.dispatchEvent(new MessageEvent('message', { data: ev })), ev.delay ?? 500))
