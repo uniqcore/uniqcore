@@ -1,6 +1,16 @@
 # uq-lapraces
 Race Track Creation For UQ-Core
 
+![uq-lapraces race panel](preview.png)
+
+Race editor with a custom theme (`/uitheme #ff3b4e 0.5`):
+
+![uq-lapraces race editor with a custom theme](preview-theme.png)
+
+<sub>Previews are rendered in a headless browser from the committed build on a mock background (`python3 tools/ui-preview.py uq-lapraces`).</sub>
+
+Colors, radius and font come from `uq-ui` (`/uitheme`). The UI source is in `web/` (React + Vite + Tailwind on `ui/kit`), the build in `html/` is committed.
+
 # License
 
     QBCore Framework

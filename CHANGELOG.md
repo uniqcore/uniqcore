@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- UI: `uq-lapraces` now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, bundled Barlow instead of the Google Fonts CDN, jQuery CDN removed).
+  The Lua side and its `Update` message (`creator` / `race`) are unchanged; the editor and race panels show the same values and key hints as before (race panel replaces the editor panel while a race runs)
 - UI: `uq-vehicleshop` README now has preview images of its real menus and dialogs (rendered from `uq-menu` / `uq-input`, which it uses and which are on `ui/kit`), replacing the old qb-vehicleshop screenshots. No code change
 - `tools/ui-preview.py`: a shot can set `"ui": "<resource>"` to render the build of another resource, for scripts that use `uq-menu` / `uq-input` and have no NUI of their own
 - UI: `uq-multicharacter` now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, Vue 2 + Vuetify + SweetAlert2 + axios + Google Fonts / jsDelivr / cdnjs CDNs
