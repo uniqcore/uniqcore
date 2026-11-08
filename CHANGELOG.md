@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- UI: `uq-bankrobbery` thermite minigame now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, bundled Barlow, jQuery / jQuery UI / Font Awesome / Google Fonts CDNs removed).
+  The Lua side, the `openThermite` message and the `thermiteclick` / `thermitefailed` / `thermitesuccess` / `closethermite` callbacks are unchanged. Same rules: a pointer sweeps the ring, a click on the dot is a hit
+  (same 25 px hit distance as an angle), a miss fails, `amount` hits win, the attempt fails after 15 s (red disc), Esc closes the UI and the pending failure still fires when the 15 s are over.
+  Differences: hit detection is computed from the pointer angle instead of DOM positions, the sweep reverses from where the pointer is instead of jumping, the prompt reads "Click" with the number of hits left,
+  and the failure / success timer no longer fires a stray `closethermite` after the game has ended
 - UI: `uq-mechanicjob` tuner chip now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, bundled Barlow instead of the Google Fonts CDN). The Lua side, the `openTuner` message and the
   `saveTune` / `reset` / `closeTuner` callbacks are unchanged; tabs, fields, ranges and hover descriptions are the same and Reset still closes the tuner. Differences: edits are kept when switching tabs and Save
   sends every edited field of all tabs (the old UI sent only the open tab and dropped edits of the others), out-of-range fields are marked and block Save, empty fields are not sent

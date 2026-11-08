@@ -1,0 +1,23 @@
+{
+  "shots": [
+    {
+      "file": "preview.png",
+      "steps": [
+        { "after": 0, "message": { "action": "openThermite", "amount": 7 } }
+      ],
+      "wait": 5000,
+      "selector": "#root > div > div",
+      "pad": 60
+    },
+    {
+      "file": "preview-theme.png",
+      "theme": { "brand": "#ff3b4e", "radius": 0.5, "condensed": true },
+      "steps": [
+        { "after": 0, "message": { "action": "openThermite", "amount": 5 } }
+      ],
+      "wait": 9000,
+      "selector": "#root > div > div",
+      "pad": 60
+    }
+  ]
+}
