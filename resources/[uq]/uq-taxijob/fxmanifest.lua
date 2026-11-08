@@ -14,6 +14,7 @@ shared_scripts {
 }
 
 client_scripts {
+    '@uq-ui/shared/theme.lua',
     '@PolyZone/client.lua',
     '@PolyZone/BoxZone.lua',
     '@PolyZone/EntityZone.lua',
@@ -24,10 +25,9 @@ client_scripts {
 
 server_script 'server.lua'
 
-ui_page 'html/meter.html'
+ui_page 'html/index.html'
 
 files {
-    'html/meter.css',
-    'html/meter.html',
-    'html/meter.js',
+    'html/index.html',
+    'html/**/*',
 }

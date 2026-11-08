@@ -1,0 +1,26 @@
+{
+  "shots": [
+    {
+      "file": "preview.png",
+      "steps": [
+        { "after": 0, "message": { "action": "openMeter", "toggle": true, "meterData": { "defaultPrice": 2.5 } } },
+        { "after": 50, "message": { "action": "toggleMeter" } },
+        { "after": 50, "message": { "action": "updateMeter", "meterData": { "currentFare": 18, "distanceTraveled": 3.42 } } }
+      ],
+      "wait": 600,
+      "selector": "#root > div > div",
+      "pad": 40
+    },
+    {
+      "file": "preview-theme.png",
+      "theme": { "brand": "#ff3b4e", "radius": 0.5, "condensed": true },
+      "steps": [
+        { "after": 0, "message": { "action": "openMeter", "toggle": true, "meterData": { "defaultPrice": 4 } } },
+        { "after": 50, "message": { "action": "updateMeter", "meterData": { "currentFare": 0, "distanceTraveled": 0 } } }
+      ],
+      "wait": 600,
+      "selector": "#root > div > div",
+      "pad": 40
+    }
+  ]
+}
