@@ -9,7 +9,7 @@ ui/
 resources/[uq]/
   uq-ui/            core theme resource (stores the theme, broadcasts changes)
   uq-progressbar/   first script built on the kit
-  uq-streetraces/, uq-menu/, uq-input/   ported to the kit (preview images in their README)
+  uq-streetraces/, uq-menu/, uq-input/, uq-scoreboard/   ported to the kit (preview images in their README)
 ```
 
 ## Theme (uq-ui)

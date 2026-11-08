@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- UI: `uq-scoreboard` now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, no emoji status icons: Available / Busy / `N police`,
+  rows sorted by required police, police on duty added). The Lua side and its message format are unchanged; the activity labels are
+  read from every `open` message, so the panel no longer depends on the one-time `setup` message
 - UI: `uq-input` now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, no jQuery, form values are controlled React state).
   The Lua side, `ShowInput` and the returned values are unchanged. Differences: `header` is shown as text (no raw HTML), a click outside
   the form no longer cancels it (Esc still does), number inputs accept decimals, custom `html/styles/*.css` files are gone (the theme replaces them)
