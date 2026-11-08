@@ -2,7 +2,15 @@
 Radio Script With UI
 
 The UI is a React + Vite + Tailwind NUI on the UniqCore UI kit (`ui/kit`): colors, radius and font come from `uq-ui` (`/uitheme`).
-The source is in `web/`, the build in `html/` is committed (servers do not run npm). Preview images: `python3 tools/ui-preview.py uq-radio`.
+The source is in `web/`, the build in `html/` is committed (servers do not run npm). 
+## Preview
+![uq-radio](preview.png)
+
+With a custom theme (`/uitheme #ff3b4e 0.5`):
+
+![uq-radio with a custom theme](preview-theme.png)
+
+<sub>Previews are rendered in a headless browser from the committed build on a mock background (`python3 tools/ui-preview.py uq-radio`).</sub>
 
 # License
 
