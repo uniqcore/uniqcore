@@ -1,0 +1,6 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes uq-expand { from { transform: scale(0) } to { transform: scale(1) } }
+@keyframes uq-pulse { 0%, 100% { box-shadow: 0 0 0 1px rgb(var(--brand)) } 50% { box-shadow: 0 0 0 3px rgb(var(--brand)) } }

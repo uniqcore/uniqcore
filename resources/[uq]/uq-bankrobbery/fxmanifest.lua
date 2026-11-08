@@ -17,6 +17,7 @@ shared_scripts {
 }
 
 client_scripts {
+    '@uq-ui/shared/theme.lua',
     '@PolyZone/client.lua',
     '@PolyZone/BoxZone.lua',
     'cl_config.lua', -- Client config
@@ -33,7 +34,8 @@ server_scripts {
 }
 
 files {
-    'html/*',
+    'html/index.html',
+    'html/**/*',
 }
 
 dependency 'PolyZone'
