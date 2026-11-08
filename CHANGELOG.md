@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- UI: `uq-loading` now has a React + Vite + Tailwind NUI on `ui/kit` (Vue 3 + Quasar + jQuery + Google Fonts / Font Awesome Pro CDNs replaced by bundled React, Barlow and
+  Font Awesome 6 Free, so the screen no longer needs internet access to the CDNs while the player downloads the server). Same cfx loadscreen events and progress counting,
+  same image / video background switch, audio, tips, keybind pages and settings. Texts, keybinds and background are edited in `web/src/lib/content.ts`.
+  `tools/ui-preview.py` now serves the resource root (like `nui://<resource>/`, so `/assets/...` resolves) and supports `scale` and `click` in `preview.json`
 - UI: `uq-hud` now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, Vue 3 + Quasar + jQuery + Google Fonts / cdnfonts / Font Awesome Pro CDNs
   replaced by bundled React, Barlow and Font Awesome 6 Free). Status rings, money popups, vehicle gauges, compass and the settings menu keep their behavior and
   the Lua side, its messages and the 30 NUI callbacks are unchanged. Settings that Lua loads (`{ test = true, event, toggle }`) now sync every switch, not only the

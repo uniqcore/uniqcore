@@ -18,9 +18,11 @@ web/preview.json:
       "file": "preview.png",                      // written next to the README of the resource
       "theme": { "brand": "#ff3b4e", "radius": 0.5, "condensed": true },   // optional, sent like uq-ui does
       "steps": [ { "after": 400, "message": { "action": "...", "data": {} } } ],   // "after" = ms since previous step
+      "click": "button.x",                        // optional CSS selector to click after the steps
       "wait": 3000,                               // ms to wait after the last step before the screenshot
       "selector": "#root > div",                  // element to crop around
-      "pad": 36                                   // px around the element
+      "pad": 36,                                  // px around the element
+      "scale": 2                                  // optional device scale factor (1 = smaller files for full-screen shots)
     }
   ]
 }
@@ -72,13 +74,13 @@ def render(resource, browser):
     with open(config, encoding='utf-8') as fh:
         shots = json.load(fh)['shots']
 
-    server = serve(html)
+    server = serve(path)
     try:
         for shot in shots:
-            page = browser.new_page(viewport={'width': 1920, 'height': 1080}, device_scale_factor=2)
+            page = browser.new_page(viewport={'width': 1920, 'height': 1080}, device_scale_factor=shot.get('scale', 2))
             errors = []
             page.on('pageerror', lambda e: errors.append(str(e)))
-            page.goto(f'http://127.0.0.1:{server.server_address[1]}/index.html')
+            page.goto(f'http://127.0.0.1:{server.server_address[1]}/html/index.html')
             page.add_style_tag(content=BACKDROP)
             page.evaluate('document.fonts.ready')
             page.wait_for_timeout(300)
@@ -88,6 +90,8 @@ def render(resource, browser):
             for step in shot['steps']:
                 page.wait_for_timeout(step.get('after', 0))
                 page.evaluate(post, step['message'])
+            if shot.get('click'):
+                page.click(shot['click'])
             page.wait_for_timeout(shot.get('wait', 500))
             box = page.locator(shot['selector']).first.bounding_box()
             if not box:
