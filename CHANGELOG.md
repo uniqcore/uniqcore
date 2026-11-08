@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- UI: `uq-hud` now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, Vue 3 + Quasar + jQuery + Google Fonts / cdnfonts / Font Awesome Pro CDNs
+  replaced by bundled React, Barlow and Font Awesome 6 Free). Status rings, money popups, vehicle gauges, compass and the settings menu keep their behavior and
+  the Lua side, its messages and the 30 NUI callbacks are unchanged. Settings that Lua loads (`{ test = true, event, toggle }`) now sync every switch, not only the
+  FPS / map shape ones, and the old `eval` is gone. Speed unit and currency live in `web/src/lib/config.ts`; the per-resolution `responsive.css` is replaced by rem sizing
 - UI: `uq-radialmenu` now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, no jQuery / jQuery UI / Google Fonts CDNs, the 1.1 MB
   inline Font Awesome 5 icon table is replaced by the bundled Font Awesome 6 Free webfont). Sector layout, numbering, wheel / number-key / Backspace / Esc
   behavior and the `closeRadial` / `selectItem` callbacks are unchanged, so `config.lua` and the Lua side need no changes. Item titles are plain text now

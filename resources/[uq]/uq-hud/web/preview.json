@@ -1,0 +1,36 @@
+{
+  "shots": [
+    {
+      "file": "preview.png",
+      "steps": [
+        { "after": 0, "message": { "action": "hudtick", "show": true, "health": 82, "armor": 40, "hunger": 64, "thirst": 38, "stress": 22, "oxygen": 100, "voice": 2, "talking": true, "radio": 0, "dynamicHealth": false, "dynamicArmor": false, "dynamicHunger": false, "dynamicThirst": false, "dynamicStress": false, "dynamicOxygen": true, "dynamicEngine": false, "dynamicNitro": false, "engine": 71, "nos": 60, "armed": true, "parachute": -1, "cruise": false, "harness": false, "playerDead": false } },
+        { "after": 50, "message": { "action": "car", "show": true, "speed": 87, "fuel": 54, "altitude": 120, "showAltitude": true, "showSeatbelt": true, "seatbelt": false, "showSquareB": false, "showCircleB": true } },
+        { "after": 50, "message": { "action": "baseplate", "show": true, "street1": "Vinewood Blvd", "street2": "Alta St", "showCompass": true, "showStreets": true, "showPointer": true, "showDegrees": true } },
+        { "after": 50, "message": { "action": "update", "value": "48" } },
+        { "after": 50, "message": { "action": "updatemoney", "cash": 4250, "bank": 18300, "amount": 250, "minus": false, "type": "cash" } }
+      ],
+      "wait": 400,
+      "selector": "html",
+      "pad": 0
+    },
+    {
+      "file": "preview-menu.png",
+      "steps": [
+        { "after": 0, "message": { "action": "open" } }
+      ],
+      "wait": 400,
+      "selector": "#hud-menu",
+      "pad": 40
+    },
+    {
+      "file": "preview-theme.png",
+      "theme": { "brand": "#ff3b4e", "radius": 0.5, "condensed": true },
+      "steps": [
+        { "after": 0, "message": { "action": "open" } }
+      ],
+      "wait": 400,
+      "selector": "#hud-menu",
+      "pad": 40
+    }
+  ]
+}
