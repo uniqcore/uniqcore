@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- UI: `uq-input` now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, no jQuery, form values are controlled React state).
+  The Lua side, `ShowInput` and the returned values are unchanged. Differences: `header` is shown as text (no raw HTML), a click outside
+  the form no longer cancels it (Esc still does), number inputs accept decimals, custom `html/styles/*.css` files are gone (the theme replaces them)
 - UI: `uq-menu` now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, bundled Barlow + Font Awesome instead of the jQuery /
   Google Fonts / cdnjs CDNs, item text is escaped except `<b>`, `<i>`, `<br>`). The Lua side, its message format and the menu item
   fields are unchanged; preview images added to the README

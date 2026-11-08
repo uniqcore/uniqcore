@@ -1,0 +1,42 @@
+{
+  "shots": [
+    {
+      "file": "preview.png",
+      "steps": [
+        { "after": 0, "message": { "action": "OPEN_MENU", "data": {
+          "header": "Issue bill", "submitText": "Bill",
+          "inputs": [
+            { "type": "text", "text": "Citizen ID (#)", "name": "citizenid", "default": "CID-1234", "isRequired": true },
+            { "type": "number", "text": "Bill price ($)", "name": "billprice", "default": 250 },
+            { "type": "radio", "text": "Bill type", "name": "billtype", "default": "bank", "options": [
+              { "value": "bill", "text": "Bill" }, { "value": "cash", "text": "Cash" }, { "value": "bank", "text": "Bank" } ] },
+            { "type": "checkbox", "text": "Include tax?", "name": "taxincl", "options": [
+              { "value": "gst", "text": "10% incl." }, { "value": "business", "text": "35% incl.", "checked": true } ] },
+            { "type": "select", "text": "Reason", "name": "reason", "default": "speeding", "options": [
+              { "value": "none", "text": "None" }, { "value": "speeding", "text": "Speeding" } ] }
+          ] } } }
+      ],
+      "wait": 600,
+      "selector": "#root form",
+      "pad": 40
+    },
+    {
+      "file": "preview-theme.png",
+      "theme": { "brand": "#ff3b4e", "radius": 0.5, "condensed": true },
+      "steps": [
+        { "after": 0, "message": { "action": "OPEN_MENU", "data": {
+          "header": "Create account", "submitText": "Create",
+          "inputs": [
+            { "type": "text", "text": "Account name", "name": "name", "isRequired": true },
+            { "type": "password", "text": "PIN", "name": "pin", "default": "1234" },
+            { "type": "color", "text": "Card color", "name": "color", "default": "#ff3b4e" },
+            { "type": "radio", "text": "Account type", "name": "type", "options": [
+              { "value": "personal", "text": "Personal" }, { "value": "shared", "text": "Shared" } ] }
+          ] } } }
+      ],
+      "wait": 600,
+      "selector": "#root form",
+      "pad": 40
+    }
+  ]
+}
