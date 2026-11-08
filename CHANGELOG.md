@@ -1,6 +1,13 @@
 # Changelog
 
 ## Unreleased
+- UI: `uq-storerobbery` now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, bundled Barlow, jQuery / GSAP / Google Fonts CDNs and the three external lockpick images removed; the lock is drawn in SVG).
+  The Lua side, its messages (`ui`, `openKeypad`, `closeKeypad`, `kekw`) and the callbacks (`success`, `fail`, `exit`, `TryCombination`, `PadLockClose`, `CombinationFail`, `callcops`, `PadLockSuccess`) are unchanged.
+  Same rules: the mouse aims the pick, W / A / S / D or the arrows turn the lock, pushing past the sweet spot damages the pick (five hits break it), Esc exits. Differences:
+  every lockpick attempt gets a new sweet spot (it used to keep the old one after a failed attempt and kept stale pick / lock angles after a success), the keypad ignores Enter on an empty code
+  (it used to hide the keypad without sending anything and left the NUI focus on it), `CombinationFail` is sent only for a wrong code (`false != null` made it fire after every code, including the right one),
+  Esc on the keypad no longer throws, Esc in the lockpick always sends `exit` (the old UI kept treating it as a keypad after one had been used), the keypad also takes the keyboard, the lockpick shows the pick durability,
+  and the `kekw` easter egg (a meme image from a CDN) is a no-op. The padlock dial is ported too, although nothing in Lua sends `openPadlock` today; its number under the arrow is the one that is checked
 - UI: `uq-bankrobbery` thermite minigame now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, bundled Barlow, jQuery / jQuery UI / Font Awesome / Google Fonts CDNs removed).
   The Lua side, the `openThermite` message and the `thermiteclick` / `thermitefailed` / `thermitesuccess` / `closethermite` callbacks are unchanged. Same rules: a pointer sweeps the ring, a click on the dot is a hit
   (same 25 px hit distance as an angle), a miss fails, `amount` hits win, the attempt fails after 15 s (red disc), Esc closes the UI and the pending failure still fires when the 15 s are over.
