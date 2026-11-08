@@ -1,0 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes uq-fly-a { to { transform: translate(-3.5rem, -2rem) rotate(-400deg); opacity: 0; } }
+@keyframes uq-fly-b { to { transform: translate(3.5rem, 2rem) rotate(400deg); opacity: 0; } }
+@keyframes uq-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-0.3rem); } 75% { transform: translateX(0.3rem); } }

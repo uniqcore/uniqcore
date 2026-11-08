@@ -15,12 +15,13 @@ shared_scripts {
     'locales/*.lua'
 }
 
-client_script 'client.lua'
+client_scripts {
+    '@uq-ui/shared/theme.lua',
+    'client.lua'
+}
 server_script 'server.lua'
 
 files {
     'html/index.html',
-    'html/script.js',
-    'html/style.css',
-    'html/reset.css'
+    'html/**/*'
 }

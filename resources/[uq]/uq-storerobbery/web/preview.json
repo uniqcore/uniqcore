@@ -1,0 +1,32 @@
+{
+  "shots": [
+    {
+      "file": "preview.png",
+      "steps": [
+        { "after": 0, "message": { "action": "ui", "toggle": true } }
+      ],
+      "wait": 600,
+      "selector": "#root > div > div",
+      "pad": 40
+    },
+    {
+      "file": "preview-keypad.png",
+      "theme": { "brand": "#ff3b4e", "radius": 0.5, "condensed": true },
+      "steps": [
+        { "after": 0, "message": { "action": "openKeypad" } }
+      ],
+      "wait": 600,
+      "selector": "#root > div > div",
+      "pad": 40
+    },
+    {
+      "file": "preview-padlock.png",
+      "steps": [
+        { "after": 0, "message": { "action": "openPadlock", "combination": [7, 22, 31] } }
+      ],
+      "wait": 600,
+      "selector": "#root > div > div",
+      "pad": 40
+    }
+  ]
+}
