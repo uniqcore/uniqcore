@@ -28,3 +28,14 @@ exports['LegacyFuel']:GetFuel(vehicle)
 ```
 
 This will make it easier to change from _LegacyFuel_ to _uq-fuel_.
+
+## Preview
+![uq-fuel](preview.png)
+
+With a custom theme (`/uitheme #ff3b4e 0.5`, Spanish locale):
+
+![uq-fuel with a custom theme](preview-theme.png)
+
+<sub>Previews are rendered in a headless browser from the committed build on a mock background (`python3 tools/ui-preview.py uq-fuel`).</sub>
+
+Colors, radius and font come from `uq-ui` (`/uitheme`). The UI source is in `web/` (React + Vite + Tailwind on `ui/kit`), the build in `html/` is committed.
