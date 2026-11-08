@@ -1,0 +1,151 @@
+{
+  "shots": [
+    {
+      "file": "preview.png",
+      "steps": [
+        {
+          "after": 0,
+          "message": {
+            "action": "ui",
+            "toggle": true,
+            "nChar": 4,
+            "enableDeleteButton": true,
+            "customNationality": false,
+            "translations": {},
+            "countries": [
+              "Austria",
+              "Brazil",
+              "Germany",
+              "Turkey",
+              "United States"
+            ]
+          }
+        },
+        {
+          "after": 1000,
+          "message": {
+            "action": "setupCharacters",
+            "characters": [
+              {
+                "cid": 1,
+                "citizenid": "ABC12345",
+                "job": {
+                  "label": "Police Officer"
+                },
+                "money": {
+                  "cash": 1250,
+                  "bank": 48210
+                },
+                "charinfo": {
+                  "firstname": "Jack",
+                  "lastname": "Miller"
+                }
+              },
+              {
+                "cid": 2,
+                "citizenid": "DEF67890",
+                "job": {
+                  "label": "Unemployed"
+                },
+                "money": {
+                  "cash": 80,
+                  "bank": 5400
+                },
+                "charinfo": {
+                  "firstname": "Mia",
+                  "lastname": "Torres"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "after": 3500,
+          "message": {
+            "action": "noop"
+          }
+        }
+      ],
+      "click": "[data-slot='1']",
+      "wait": 600,
+      "selector": "#root > div",
+      "pad": 40
+    },
+    {
+      "file": "preview-register.png",
+      "theme": {
+        "brand": "#ff3b4e",
+        "radius": 0.5,
+        "condensed": true
+      },
+      "steps": [
+        {
+          "after": 0,
+          "message": {
+            "action": "ui",
+            "toggle": true,
+            "nChar": 4,
+            "enableDeleteButton": true,
+            "customNationality": false,
+            "translations": {},
+            "countries": [
+              "Austria",
+              "Brazil",
+              "Germany",
+              "Turkey",
+              "United States"
+            ]
+          }
+        },
+        {
+          "after": 1000,
+          "message": {
+            "action": "setupCharacters",
+            "characters": [
+              {
+                "cid": 1,
+                "citizenid": "ABC12345",
+                "job": {
+                  "label": "Police Officer"
+                },
+                "money": {
+                  "cash": 1250,
+                  "bank": 48210
+                },
+                "charinfo": {
+                  "firstname": "Jack",
+                  "lastname": "Miller"
+                }
+              },
+              {
+                "cid": 2,
+                "citizenid": "DEF67890",
+                "job": {
+                  "label": "Unemployed"
+                },
+                "money": {
+                  "cash": 80,
+                  "bank": 5400
+                },
+                "charinfo": {
+                  "firstname": "Mia",
+                  "lastname": "Torres"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "after": 3500,
+          "message": {
+            "action": "noop"
+          }
+        }
+      ],
+      "click": "[data-slot='3']",
+      "wait": 600,
+      "selector": "#root > form",
+      "pad": 40
+    }
+  ]
+}
