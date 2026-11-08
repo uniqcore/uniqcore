@@ -1,0 +1,27 @@
+{
+  "shots": [
+    {
+      "file": "preview.png",
+      "scale": 1,
+      "steps": [
+        { "after": 0, "message": { "eventName": "startInitFunctionOrder", "count": 100 } },
+        { "after": 50, "message": { "eventName": "initFunctionInvoking", "idx": 62 } }
+      ],
+      "wait": 1200,
+      "selector": "html",
+      "pad": 0
+    },
+    {
+      "file": "preview-settings.png",
+      "scale": 1,
+      "steps": [
+        { "after": 0, "message": { "eventName": "startInitFunctionOrder", "count": 100 } },
+        { "after": 50, "message": { "eventName": "initFunctionInvoking", "idx": 88 } }
+      ],
+      "click": "[aria-label='Settings']",
+      "wait": 1200,
+      "selector": "html",
+      "pad": 0
+    }
+  ]
+}
