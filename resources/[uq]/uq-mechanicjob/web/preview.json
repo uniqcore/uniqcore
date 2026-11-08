@@ -1,0 +1,28 @@
+{
+  "shots": [
+    {
+      "file": "preview.png",
+      "steps": [
+        { "after": 0, "message": { "action": "openTuner", "stats": {
+          "fMass": 1600, "fInitialDragCoeff": 10.5, "fDownforceModifier": 8, "nInitialDriveGears": 6, "fInitialDriveForce": 0.32,
+          "fDriveInertia": 1, "fDriveBiasFront": 0.4, "fInitialDriveMaxFlatVel": 180, "fClutchChangeRateScaleUpShift": 2.4,
+          "fClutchChangeRateScaleDownShift": 2.4 } } }
+      ],
+      "wait": 600,
+      "selector": "#root > div > div",
+      "pad": 40
+    },
+    {
+      "file": "preview-theme.png",
+      "theme": { "brand": "#ff3b4e", "radius": 0.5, "condensed": true },
+      "steps": [
+        { "after": 0, "message": { "action": "openTuner", "stats": {
+          "fSteeringLock": 0.7, "fBrakeForce": 1.1, "fBrakeBiasFront": 0.55, "fHandBrakeForce": 0.8 } } }
+      ],
+      "click": ".display.flex-1:nth-of-type(2)",
+      "wait": 600,
+      "selector": "#root > div > div",
+      "pad": 40
+    }
+  ]
+}

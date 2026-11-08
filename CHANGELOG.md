@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- UI: `uq-mechanicjob` tuner chip now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, bundled Barlow instead of the Google Fonts CDN). The Lua side, the `openTuner` message and the
+  `saveTune` / `reset` / `closeTuner` callbacks are unchanged; tabs, fields, ranges and hover descriptions are the same and Reset still closes the tuner. Differences: edits are kept when switching tabs and Save
+  sends every edited field of all tabs (the old UI sent only the open tab and dropped edits of the others), out-of-range fields are marked and block Save, empty fields are not sent
 - UI: `uq-lapraces` now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, bundled Barlow instead of the Google Fonts CDN, jQuery CDN removed).
   The Lua side and its `Update` message (`creator` / `race`) are unchanged; the editor and race panels show the same values and key hints as before (race panel replaces the editor panel while a race runs)
 - UI: `uq-vehicleshop` README now has preview images of its real menus and dialogs (rendered from `uq-menu` / `uq-input`, which it uses and which are on `ui/kit`), replacing the old qb-vehicleshop screenshots. No code change
