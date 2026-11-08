@@ -16,6 +16,7 @@ web/preview.json:
   "shots": [
     {
       "file": "preview.png",                      // written next to the README of the resource
+      "ui": "uq-menu",                            // optional: render the build of another resource (scripts that use uq-menu / uq-input and have no NUI of their own)
       "theme": { "brand": "#ff3b4e", "radius": 0.5, "condensed": true },   // optional, sent like uq-ui does
       "steps": [ { "after": 400, "message": { "action": "...", "data": {} } } ],   // "after" = ms since previous step
       "click": "button.x",                        // optional CSS selector to click after the steps
@@ -69,14 +70,19 @@ def render(resource, browser):
     path = resource if os.path.isdir(resource) else os.path.join(RES_DIR, resource)
     name = os.path.basename(os.path.normpath(path))
     html, config = os.path.join(path, 'html'), os.path.join(path, 'web', 'preview.json')
-    if not os.path.isfile(os.path.join(html, 'index.html')) or not os.path.isfile(config):
-        print(f'{name}: needs html/index.html (build it) and web/preview.json'); return False
+    if not os.path.isfile(config):
+        print(f'{name}: needs web/preview.json'); return False
     with open(config, encoding='utf-8') as fh:
         shots = json.load(fh)['shots']
+    # a shot can name another resource ("ui") whose build is rendered instead of the resource's own html/
+    folders = {shot.get('ui'): os.path.join(RES_DIR, shot['ui']) if shot.get('ui') else path for shot in shots}
+    if any(not os.path.isfile(os.path.join(folder, 'html', 'index.html')) for folder in folders.values()):
+        print(f'{name}: needs html/index.html (build it) of every resource that is rendered'); return False
 
-    server = serve(path)
+    servers = {ui: serve(folder) for ui, folder in folders.items()}
     try:
         for shot in shots:
+            server = servers[shot.get('ui')]
             page = browser.new_page(viewport={'width': 1920, 'height': 1080}, device_scale_factor=shot.get('scale', 2))
             errors = []
             page.on('pageerror', lambda e: errors.append(str(e)))
@@ -106,7 +112,8 @@ def render(resource, browser):
             if errors:
                 return False
     finally:
-        server.shutdown()
+        for server in servers.values():
+            server.shutdown()
     return True
 
 

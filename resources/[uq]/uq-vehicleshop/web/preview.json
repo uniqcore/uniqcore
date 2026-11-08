@@ -1,0 +1,243 @@
+{
+  "shots": [
+    {
+      "file": "preview-header.png",
+      "ui": "uq-menu",
+      "steps": [
+        {
+          "after": 0,
+          "message": {
+            "action": "SHOW_HEADER",
+            "data": [
+              {
+                "header": "Vehicle Options",
+                "txt": "Interact with the current vehicle",
+                "icon": "fa-solid fa-car"
+              }
+            ]
+          }
+        }
+      ],
+      "wait": 600,
+      "selector": "#root > div",
+      "pad": 40
+    },
+    {
+      "file": "preview.png",
+      "ui": "uq-menu",
+      "steps": [
+        {
+          "after": 0,
+          "message": {
+            "action": "OPEN_MENU",
+            "data": [
+              {
+                "header": "TRUFFADE ADDER - $1,000,000",
+                "icon": "fa-solid fa-circle-info",
+                "isMenuHeader": true
+              },
+              {
+                "header": "Test Drive",
+                "txt": "Test drive currently selected vehicle",
+                "icon": "fa-solid fa-car-on"
+              },
+              {
+                "header": "Buy Vehicle",
+                "txt": "Purchase currently selected vehicle",
+                "icon": "fa-solid fa-hand-holding-dollar"
+              },
+              {
+                "header": "Finance Vehicle",
+                "txt": "Finance currently selected vehicle",
+                "icon": "fa-solid fa-coins"
+              },
+              {
+                "header": "Swap Vehicle",
+                "txt": "Change currently selected vehicle",
+                "icon": "fa-solid fa-arrow-rotate-left"
+              }
+            ]
+          }
+        }
+      ],
+      "wait": 600,
+      "selector": "#root > div",
+      "pad": 40
+    },
+    {
+      "file": "preview-finance.png",
+      "ui": "uq-input",
+      "steps": [
+        {
+          "after": 0,
+          "message": {
+            "action": "OPEN_MENU",
+            "data": {
+              "header": "TRUFFADE ADDER - $1,000,000",
+              "submitText": "Submit",
+              "inputs": [
+                {
+                  "type": "number",
+                  "isRequired": true,
+                  "name": "downPayment",
+                  "text": "Down Payment Amount - Min 10%"
+                },
+                {
+                  "type": "number",
+                  "isRequired": true,
+                  "name": "paymentAmount",
+                  "text": "Total Payments - Max 24"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "wait": 600,
+      "selector": "#root form",
+      "pad": 40
+    },
+    {
+      "file": "preview-theme.png",
+      "ui": "uq-menu",
+      "theme": {
+        "brand": "#ff3b4e",
+        "radius": 0.5,
+        "condensed": true
+      },
+      "steps": [
+        {
+          "after": 0,
+          "message": {
+            "action": "OPEN_MENU",
+            "data": [
+              {
+                "header": "TRUFFADE ADDER - $1,000,000",
+                "icon": "fa-solid fa-circle-info",
+                "isMenuHeader": true
+              },
+              {
+                "header": "Test Drive",
+                "txt": "Allow player for test drive",
+                "icon": "fa-solid fa-user-plus"
+              },
+              {
+                "header": "Sell Vehicle",
+                "txt": "Sell vehicle to Player",
+                "icon": "fa-solid fa-cash-register"
+              },
+              {
+                "header": "Finance Vehicle",
+                "txt": "Finance vehicle to Player",
+                "icon": "fa-solid fa-coins"
+              },
+              {
+                "header": "Swap Vehicle",
+                "txt": "Change currently selected vehicle",
+                "icon": "fa-solid fa-arrow-rotate-left"
+              }
+            ]
+          }
+        }
+      ],
+      "wait": 600,
+      "selector": "#root > div",
+      "pad": 40
+    },
+    {
+      "file": "preview-finance-header.png",
+      "ui": "uq-menu",
+      "steps": [
+        {
+          "after": 0,
+          "message": {
+            "action": "SHOW_HEADER",
+            "data": [
+              {
+                "header": "Financed Vehicles",
+                "txt": "Browse your owned vehicles",
+                "icon": "fa-solid fa-user-ninja"
+              }
+            ]
+          }
+        }
+      ],
+      "wait": 600,
+      "selector": "#root > div",
+      "pad": 40
+    },
+    {
+      "file": "preview-finance-list.png",
+      "ui": "uq-menu",
+      "steps": [
+        {
+          "after": 0,
+          "message": {
+            "action": "OPEN_MENU",
+            "data": [
+              {
+                "header": "Truffade Adder",
+                "txt": "Plate: UQ 4821",
+                "icon": "fa-solid fa-car-side"
+              },
+              {
+                "header": "Pegassi Zentorno",
+                "txt": "Plate: UQ 1093",
+                "icon": "fa-solid fa-car-side"
+              }
+            ]
+          }
+        }
+      ],
+      "wait": 600,
+      "selector": "#root > div",
+      "pad": 40
+    },
+    {
+      "file": "preview-finance-pay.png",
+      "ui": "uq-menu",
+      "steps": [
+        {
+          "after": 0,
+          "message": {
+            "action": "OPEN_MENU",
+            "data": [
+              {
+                "header": "Go Back"
+              },
+              {
+                "header": "Total Balance Remaining",
+                "txt": "$742,500",
+                "icon": "fa-solid fa-sack-dollar",
+                "isMenuHeader": true
+              },
+              {
+                "header": "Total Payments Remaining",
+                "txt": 18,
+                "icon": "fa-solid fa-hashtag",
+                "isMenuHeader": true
+              },
+              {
+                "header": "Recurring Payment Amount",
+                "txt": "$41,250",
+                "icon": "fa-solid fa-sack-dollar",
+                "isMenuHeader": true
+              },
+              {
+                "header": "Make a payment",
+                "icon": "fa-solid fa-hand-holding-dollar"
+              },
+              {
+                "header": "Payoff vehicle",
+                "icon": "fa-solid fa-hand-holding-dollar"
+              }
+            ]
+          }
+        }
+      ],
+      "wait": 600,
+      "selector": "#root > div",
+      "pad": 40
+    }
+  ]
+}
