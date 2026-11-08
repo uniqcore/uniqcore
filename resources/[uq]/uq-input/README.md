@@ -1,6 +1,16 @@
 # UQCore Input
 
-NUI input system for UQCore
+NUI input system for UQCore. Drop-in replacement for `qb-input` (same `ShowInput` export, it also `provide`s `qb-input`).
+
+![uq-input](preview.png)
+
+With a custom theme (`/uitheme #ff3b4e 0.5`):
+
+![uq-input with a custom theme](preview-theme.png)
+
+<sub>Previews are rendered in a headless browser from the committed build on a mock background (`python3 tools/ui-preview.py uq-input`). In game the form sits on top of the game view.</sub>
+
+Colors, radius and font come from `uq-ui` (`/uitheme`). Values are returned exactly as before: every value is a string and a checkbox group returns one `"true"` / `"false"` entry per option value.
 
 This is a modified version of **[NH Keyboard](https://forum.cfx.re/t/no-longer-supported-standalone-nerohiro-s-keyboard-dynamic-nui-keyboard-input/2506326)** by **[NeroHiro](https://github.com/nerohiro)**
 
@@ -106,13 +116,15 @@ RegisterCommand('testinput', function()
 end, false)
 ```
 
-## Contributing Custom Styles
+## Styling
 
-- Create a copy of `html/styles/default.css` and name it whatever you want for example `custom.css`
-- Make the desired changes
-- Test the changes out by setting `Config.Style = "custom"` and restarting the script
-- Once changes are finalized, set `Config.Style = "default"`
-- Create a Pull Request with the custom CSS
+The look follows the player's `uq-ui` theme (brand color, corner radius, display font), so custom CSS files are no longer needed.
+`Config.Style` in `client.lua` is kept only so older setups do not break; it has no effect.
+
+## NUI development
+
+Shared tokens, hooks and theme come from `ui/kit` (see [docs/UI.md](../../../docs/UI.md)).
+`cd web && npm i && npm run dev` (browser demo), `npm run build` writes `../html` (committed, no build step on the server).
 
 ## License
 
