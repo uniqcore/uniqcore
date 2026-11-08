@@ -1,6 +1,12 @@
 # Changelog
 
 ## Unreleased
+- UI: `uq-policejob` now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, bundled Barlow; Bootstrap 4, jQuery, Popper, Vue 2, Google Fonts CDNs and the unused `tablet-frame.png`, `fingerprint.png` and `vcr-ocd.ttf` removed; `ui_page` is still `html/index.html`).
+  The Lua side is unchanged: the messages `enablecam` / `disablecam` (security cameras), `heliopen` / `heliclose` / `heliscan` / `heliupdateinfo` / `disablescan` (helicopter camera HUD), `fingerprintOpen` / `updateFingerprintId` and the callbacks `closeFingerprint` / `doFingerScan` work as before.
+  `updatecam`, `updatecamtime` and `fingerprintClose` are still handled although nothing in Lua sends them. Camera and helicopter overlays keep their old layout, texts and colors (fixed, they do not follow the theme). Differences:
+  the fingerprint scanner is a themed panel (result, Scan button, close button) instead of the picture of a scanner with invisible click areas, the scan bar of the helicopter HUD empties when the target is lost (`disablescan`, it stayed full until the next scan started),
+  Esc only closes the scanner while it is open, and the dead `Databank` code (`databank` / `closedatabank` messages, `closeDatabank` callback, no element and no Lua behind it) is gone
+- `ui/kit`: new `useNuiType` hook for legacy Lua that tags messages with `type = '...'`; `tools/check-nui-contract.py` knows it. `THIRD_PARTY.md` no longer lists the files removed by the radio, hotdogjob and policejob ports
 - UI: `uq-hotdogjob` stock panel now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, bundled Barlow, jQuery / jQuery UI / Google Fonts CDNs removed, the 2 MB hotdog icon is bundled as a 192 px PNG; `ui_page` is now `html/index.html`).
   The Lua side and its `UpdateUI` message (`IsActive`, `Stock`, `Level`, sent every second while the job is active) are unchanged: stock per quality (A / B / C) as `current / max` for the current level, level and xp, hidden with a fade when the job ends.
   Differences: the panel keeps its last values while it fades out, a level without a max entry shows `?` instead of `undefined`, and the labels (Stock, Level) are English only, as before

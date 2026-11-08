@@ -1,6 +1,25 @@
 # uq-policejob
 Police Job for UQ-Core Framework :police_officer:
 
+## Preview
+Fingerprint scanner:
+
+![uq-policejob fingerprint scanner](preview-fingerprint.png)
+
+With a custom theme (`/uitheme #ff3b4e 0.5`):
+
+![uq-policejob fingerprint scanner with a custom theme](preview-fingerprint-theme.png)
+
+Security camera overlay and helicopter camera HUD (fixed layout, they do not follow the theme):
+
+![uq-policejob security camera](preview-camera.png)
+
+![uq-policejob helicopter camera](preview-heli.png)
+
+<sub>Previews are rendered in a headless browser from the committed build on a mock background (`python3 tools/ui-preview.py uq-policejob`, the two full screen ones are downscaled to 1280x720).</sub>
+
+The UI source is in `web/` (React + Vite + Tailwind on `ui/kit`), the build in `html/` is committed.
+
 # License
 
     QBCore Framework
