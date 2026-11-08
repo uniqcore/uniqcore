@@ -22,6 +22,7 @@ THEME = {'uq:getTheme', 'uq:theme'}
 
 SEND = re.compile(r'SendNUIMessage\s*\(\s*\{(.*?)\}\s*\)', re.S)
 ACTION_LIT = re.compile(r'\b(?:action|response)\s*=\s*[\'"]([^\'"]+)[\'"]')
+TYPE_LIT = re.compile(r'\btype\s*=\s*[\'"]([^\'"]+)[\'"]')  # legacy messages tagged with `type` (only used when there is no action / response)
 ACTION_ANY = re.compile(r'\b(?:action|response)\s*=\s*([^\s,}]+)')
 CALLBACK = re.compile(r'RegisterNUICallback\s*\(\s*[\'\"]([^\'\"]+)[\'\"]', re.I)
 LITERAL = re.compile(r'[\'"`]([^\'"`\n]+)[\'"`]')
@@ -49,6 +50,7 @@ def check(resource):
         for body in SEND.findall(text):
             lit = ACTION_LIT.search(body)
             if lit: actions.add(lit.group(1))
+            elif TYPE_LIT.search(body): actions.add(TYPE_LIT.search(body).group(1))
             else:
                 any_ = ACTION_ANY.search(body)
                 dynamic.append(f'{os.path.relpath(file, path)}: action = {any_.group(1) if any_ else "?"}')
