@@ -1,0 +1,32 @@
+{
+  "shots": [
+    {
+      "file": "preview.png",
+      "steps": [
+        { "after": 0, "message": { "type": "setDoorText", "enable": true, "text": "[E] Locked", "color": "rgb(210, 55, 70)" } }
+      ],
+      "wait": 1000,
+      "selector": "#root > div",
+      "pad": 28
+    },
+    {
+      "file": "preview-theme.png",
+      "theme": { "brand": "#ff3b4e", "radius": 0.5, "condensed": true },
+      "steps": [
+        { "after": 0, "message": { "type": "setDoorText", "enable": true, "text": "[E] Unlocked", "color": "rgb(60, 190, 110)" } }
+      ],
+      "wait": 1000,
+      "selector": "#root > div",
+      "pad": 28
+    },
+    {
+      "file": "preview-config.png",
+      "steps": [
+        { "after": 0, "message": { "type": "setText", "aim": "none", "details": "block", "coords": "vec3(-1.5, 25.2, 71.7)", "heading": "340.0", "hash": "-1156020871" } }
+      ],
+      "wait": 600,
+      "selector": "#root > div",
+      "pad": 28
+    }
+  ]
+}
