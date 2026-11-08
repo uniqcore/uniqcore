@@ -7,6 +7,17 @@
 - Auto creation of job/gang accounts on bank first open
 - Boss-only access to job/gang accounts
 
+![uq-banking](preview.png)
+
+ATM PIN entry, and the account options with a custom theme (`/uitheme #ff3b4e 0.5`):
+
+![uq-banking pin pad](preview-pin.png)
+![uq-banking with a custom theme](preview-theme.png)
+
+<sub>Previews are rendered in a headless browser from the committed build on a mock background (`python3 tools/ui-preview.py uq-banking`).</sub>
+
+Colors, radius and font come from `uq-ui` (`/uitheme`). The UI source is in `web/` (React + Vite + Tailwind on `ui/kit`), the build in `html/` is committed.
+
 Documentation: https://github.com/uniqcore/uniqcore/tree/main/docs
 
 # License

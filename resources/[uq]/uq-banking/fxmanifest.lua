@@ -14,6 +14,7 @@ shared_scripts {
 }
 
 client_scripts {
+    '@uq-ui/shared/theme.lua',
     '@PolyZone/client.lua',
     '@PolyZone/BoxZone.lua',
     '@PolyZone/EntityZone.lua',
@@ -31,6 +32,5 @@ ui_page 'html/index.html'
 
 files {
     'html/index.html',
-    'html/script.js',
-    'html/style.css',
+    'html/**/*',
 }

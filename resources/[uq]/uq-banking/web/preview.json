@@ -1,0 +1,216 @@
+{
+  "shots": [
+    {
+      "file": "preview.png",
+      "steps": [
+        {
+          "after": 0,
+          "message": {
+            "action": "openBank",
+            "playerData": {
+              "citizenid": "UQ48211",
+              "charinfo": {
+                "firstname": "Mert"
+              },
+              "money": {
+                "cash": 1850
+              }
+            },
+            "accounts": [
+              {
+                "id": 1,
+                "account_name": "checking",
+                "account_type": "checking",
+                "account_balance": 24850,
+                "users": "[]"
+              },
+              {
+                "id": 2,
+                "account_name": "savings",
+                "account_type": "savings",
+                "account_balance": 120400,
+                "users": "[]"
+              },
+              {
+                "id": 3,
+                "account_name": "garage-fund",
+                "account_type": "shared",
+                "account_balance": 8200,
+                "users": "[\"UQ48211\",\"UQ77310\"]"
+              }
+            ],
+            "statements": {
+              "checking": [
+                {
+                  "id": 1,
+                  "date": 1762300800000,
+                  "reason": "Salary",
+                  "amount": 3200,
+                  "statement_type": "deposit",
+                  "citizenid": "UQ48211"
+                },
+                {
+                  "id": 2,
+                  "date": 1762387200000,
+                  "reason": "Rent",
+                  "amount": 1100,
+                  "statement_type": "withdraw",
+                  "citizenid": "UQ48211"
+                },
+                {
+                  "id": 3,
+                  "date": 1762473600000,
+                  "reason": "Vehicle repair",
+                  "amount": 460,
+                  "statement_type": "withdraw",
+                  "citizenid": "UQ48211"
+                },
+                {
+                  "id": 4,
+                  "date": 1762560000000,
+                  "reason": "Refund",
+                  "amount": 75,
+                  "statement_type": "deposit",
+                  "citizenid": "UQ48211"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "wait": 600,
+      "selector": "#root > div > div",
+      "pad": 40
+    },
+    {
+      "file": "preview-theme.png",
+      "theme": {
+        "brand": "#ff3b4e",
+        "radius": 0.5,
+        "condensed": true
+      },
+      "steps": [
+        {
+          "after": 0,
+          "message": {
+            "action": "openBank",
+            "playerData": {
+              "citizenid": "UQ48211",
+              "charinfo": {
+                "firstname": "Mert"
+              },
+              "money": {
+                "cash": 1850
+              }
+            },
+            "accounts": [
+              {
+                "id": 1,
+                "account_name": "checking",
+                "account_type": "checking",
+                "account_balance": 24850,
+                "users": "[]"
+              },
+              {
+                "id": 2,
+                "account_name": "savings",
+                "account_type": "savings",
+                "account_balance": 120400,
+                "users": "[]"
+              },
+              {
+                "id": 3,
+                "account_name": "garage-fund",
+                "account_type": "shared",
+                "account_balance": 8200,
+                "users": "[\"UQ48211\",\"UQ77310\"]"
+              }
+            ],
+            "statements": {
+              "checking": [
+                {
+                  "id": 1,
+                  "date": 1762300800000,
+                  "reason": "Salary",
+                  "amount": 3200,
+                  "statement_type": "deposit",
+                  "citizenid": "UQ48211"
+                },
+                {
+                  "id": 2,
+                  "date": 1762387200000,
+                  "reason": "Rent",
+                  "amount": 1100,
+                  "statement_type": "withdraw",
+                  "citizenid": "UQ48211"
+                },
+                {
+                  "id": 3,
+                  "date": 1762473600000,
+                  "reason": "Vehicle repair",
+                  "amount": 460,
+                  "statement_type": "withdraw",
+                  "citizenid": "UQ48211"
+                },
+                {
+                  "id": 4,
+                  "date": 1762560000000,
+                  "reason": "Refund",
+                  "amount": 75,
+                  "statement_type": "deposit",
+                  "citizenid": "UQ48211"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "click": "nav button:nth-child(4)",
+      "wait": 700,
+      "selector": "#root > div > div",
+      "pad": 40
+    },
+    {
+      "file": "preview-pin.png",
+      "steps": [
+        {
+          "after": 0,
+          "message": {
+            "action": "openATM",
+            "pinNumbers": [
+              1234
+            ],
+            "playerData": {
+              "citizenid": "UQ48211",
+              "charinfo": {
+                "firstname": "Mert"
+              },
+              "money": {
+                "cash": 1850
+              }
+            },
+            "accounts": [
+              {
+                "id": 1,
+                "account_name": "checking",
+                "account_type": "checking",
+                "account_balance": 24850,
+                "users": "[]"
+              },
+              {
+                "id": 2,
+                "account_name": "savings",
+                "account_type": "savings",
+                "account_balance": 120400,
+                "users": "[]"
+              }
+            ]
+          }
+        }
+      ],
+      "wait": 600,
+      "selector": "#root > div > div",
+      "pad": 40
+    }
+  ]
+}
