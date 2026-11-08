@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- UI: `uq-taxijob` taxi meter now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, bundled Barlow, jQuery / jQuery UI / Google Fonts CDNs removed; `ui_page` is now `html/index.html`).
+  The Lua side, the `openMeter` / `toggleMeter` / `updateMeter` / `resetMeter` messages and the `enableMeter` callback are unchanged: it is still a HUD without NUI focus, `toggleMeter` flips started / stopped and reports it,
+  the state survives hiding the meter, price per mile comes from `Config.Meter.defaultPrice`. The old "Started / Stopped" button never had a click handler, so it is now a status badge
 - UI: `uq-storerobbery` now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, bundled Barlow, jQuery / GSAP / Google Fonts CDNs and the three external lockpick images removed; the lock is drawn in SVG).
   The Lua side, its messages (`ui`, `openKeypad`, `closeKeypad`, `kekw`) and the callbacks (`success`, `fail`, `exit`, `TryCombination`, `PadLockClose`, `CombinationFail`, `callcops`, `PadLockSuccess`) are unchanged.
   Same rules: the mouse aims the pick, W / A / S / D or the arrows turn the lock, pushing past the sweet spot damages the pick (five hits break it), Esc exits. Differences:
