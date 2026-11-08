@@ -1,0 +1,27 @@
+{
+  "shots": [
+    {
+      "file": "preview.png",
+      "steps": [
+        { "after": 0, "message": { "action": "showUi", "status": true, "translations": { "where_would_you_like_to_start": "Where would you like to start?", "last_location": "Last location", "confirm": "Confirm" } } },
+        { "after": 100, "message": { "action": "setupLocations", "isNew": false, "locations": { "legion": { "label": "Legion Square" }, "policedp": { "label": "Police Department" }, "paleto": { "label": "Paleto Bay" }, "motel": { "label": "Motels" } }, "houses": [ { "house": "vinewood-1", "label": "3 Vinewood Hills" } ] } }
+      ],
+      "click": "button:nth-of-type(3)",
+      "wait": 600,
+      "selector": "#root > div",
+      "pad": 40
+    },
+    {
+      "file": "preview-theme.png",
+      "theme": { "brand": "#ff3b4e", "radius": 0.5, "condensed": true },
+      "steps": [
+        { "after": 0, "message": { "action": "showUi", "status": true, "translations": { "where_would_you_like_to_start": "Where would you like to start?", "last_location": "Last location", "confirm": "Confirm" } } },
+        { "after": 100, "message": { "action": "setupAppartements", "isNew": true, "locations": { "apartment1": { "label": "South Rockford Drive" }, "apartment2": { "label": "Morningwood Blvd" }, "apartment3": { "label": "Integrity Way" } } } }
+      ],
+      "click": "button:nth-of-type(2)",
+      "wait": 600,
+      "selector": "#root > div",
+      "pad": 40
+    }
+  ]
+}

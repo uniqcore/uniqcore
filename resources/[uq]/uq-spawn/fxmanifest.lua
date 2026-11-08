@@ -15,7 +15,10 @@ shared_scripts {
     '@uq-apartments/config.lua',
 }
 
-client_script 'client.lua'
+client_scripts {
+    '@uq-ui/shared/theme.lua',
+    'client.lua',
+}
 
 server_scripts {
     '@oxmysql/lib/MySQL.lua',
@@ -26,7 +29,5 @@ ui_page 'html/index.html'
 
 files {
     'html/index.html',
-    'html/style.css',
-    'html/vue.js',
-    'html/reset.css'
+    'html/**/*',
 }
