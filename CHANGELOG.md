@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- UI: `uq-menu` now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, bundled Barlow + Font Awesome instead of the jQuery /
+  Google Fonts / cdnjs CDNs, item text is escaped except `<b>`, `<i>`, `<br>`). The Lua side, its message format and the menu item
+  fields are unchanged; preview images added to the README
 - UI: `uq-streetraces` now has a React + Vite + Tailwind NUI on `ui/kit` (start lights, racer count, prize pool; theme from `uq-ui`,
   fonts bundled instead of the Google Fonts CDN, no jQuery). The Lua side and its message format are unchanged.
   `ui/kit` got `useNuiMessage` (listen to messages that carry their fields next to `action`) and `debugData` accepts such messages.
