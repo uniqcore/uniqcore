@@ -14,6 +14,7 @@ shared_scripts {
 }
 
 client_scripts {
+    '@uq-ui/shared/theme.lua',
     '@PolyZone/client.lua',
     '@PolyZone/BoxZone.lua',
     '@PolyZone/EntityZone.lua',
@@ -26,12 +27,9 @@ server_scripts {
     'server.lua'
 }
 
-ui_page 'html/ui.html'
+ui_page 'html/index.html'
 
 files {
-    'html/logo.svg',
-    'html/ui.css',
-    'html/ui.html',
-    'html/vue.min.js',
-    'html/ui.js',
+    'html/index.html',
+    'html/**/*',
 }
