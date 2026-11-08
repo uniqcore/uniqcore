@@ -23,6 +23,7 @@ shared_scripts {
 }
 
 client_scripts {
+    '@uq-ui/shared/theme.lua',
     'client/functions.lua',
     'client/loops.lua',
     'client/events.lua',
@@ -43,9 +44,7 @@ ui_page 'html/index.html'
 
 files {
     'html/index.html',
-    'html/css/style.css',
-    'html/css/drawtext.css',
-    'html/js/*.js'
+    'html/**/*'
 }
 
 dependency 'oxmysql'

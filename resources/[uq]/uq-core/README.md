@@ -2,6 +2,21 @@
 
 ### [Official UQCore Documentation](https://github.com/uniqcore/uniqcore/tree/main/docs)
 
+## Notifications and draw text
+
+![uq-core notifications](preview.png)
+
+With a custom theme (`/uitheme #ff3b4e 0.5`):
+
+![uq-core notifications with a custom theme](preview-theme.png)
+
+![uq-core draw text](preview-drawtext.png)
+
+<sub>Previews are rendered in a headless browser from the committed build on a mock background (`python3 tools/ui-preview.py uq-core`).</sub>
+
+Colors, radius and font come from `uq-ui` (`/uitheme`). The UI source is in `web/` (React + Vite + Tailwind on `ui/kit`), the build in `html/` is committed.
+Notification position, progress bar and variants (`classes`, `icon` as a Material Icons name or a Font Awesome solid class) still come from `UQCore.Config.Notify`.
+
 # License
 
     QBCore Framework

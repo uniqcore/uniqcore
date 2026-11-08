@@ -1,0 +1,39 @@
+{
+  "shots": [
+    {
+      "file": "preview.png",
+      "steps": [
+        { "after": 0, "message": { "action": "notify", "text": "You received $500", "type": "success", "length": 60000 } },
+        { "after": 60, "message": { "action": "notify", "text": "Something went wrong", "caption": "Try again in a moment", "type": "error", "length": 60000 } },
+        { "after": 60, "message": { "action": "notify", "text": "Dispatch: 10-31 at Vespucci Blvd", "type": "police", "length": 60000 } },
+        { "after": 60, "message": { "action": "notify", "text": "Medic requested<br>Pillbox Hill", "type": "ambulance", "length": 60000 } },
+        { "after": 60, "message": { "action": "notify", "text": "Your phone battery is low", "type": "warning", "length": 60000 } },
+        { "after": 60, "message": { "action": "notify", "text": "Welcome to the city", "type": "primary", "length": 60000 } }
+      ],
+      "wait": 900,
+      "selector": "#notify",
+      "pad": 40
+    },
+    {
+      "file": "preview-theme.png",
+      "theme": { "brand": "#ff3b4e", "radius": 0.5, "condensed": true },
+      "steps": [
+        { "after": 0, "message": { "action": "notify", "text": "Welcome to the city", "type": "primary", "length": 60000 } },
+        { "after": 60, "message": { "action": "notify", "text": "Something went wrong", "caption": "Try again in a moment", "type": "error", "length": 60000 } },
+        { "after": 60, "message": { "action": "notify", "text": "You received $500", "type": "success", "length": 60000 } }
+      ],
+      "wait": 900,
+      "selector": "#notify",
+      "pad": 40
+    },
+    {
+      "file": "preview-drawtext.png",
+      "steps": [
+        { "after": 0, "message": { "action": "DRAW_TEXT", "data": { "text": "<strong>[E]</strong> Open stash", "position": "top" } } }
+      ],
+      "wait": 1200,
+      "selector": "#drawtext",
+      "pad": 40
+    }
+  ]
+}
