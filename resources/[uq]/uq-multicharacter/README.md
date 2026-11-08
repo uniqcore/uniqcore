@@ -3,6 +3,16 @@ Multi Character Feature for UQ-Core Framework :people_holding_hands:
 
 Added support for setting default number of characters per player per Rockstar license
 
+![uq-multicharacter](preview.png)
+
+Character registration with a custom theme (`/uitheme #ff3b4e 0.5`):
+
+![uq-multicharacter registration](preview-register.png)
+
+<sub>Previews are rendered in a headless browser from the committed build on a mock background (`python3 tools/ui-preview.py uq-multicharacter`). In game the panels sit next to the character ped.</sub>
+
+Colors, radius and font come from `uq-ui` (`/uitheme`). The UI source is in `web/` (React + Vite + Tailwind on `ui/kit`), the build in `html/` is committed.
+
 # License
 
     QBCore Framework

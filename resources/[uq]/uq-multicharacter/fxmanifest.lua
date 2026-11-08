@@ -15,7 +15,8 @@ shared_scripts {
 }
 
 client_scripts {
-    'client.lua'
+    '@uq-ui/shared/theme.lua',
+    'client.lua',
 }
 
 server_scripts {
@@ -28,14 +29,7 @@ ui_page 'html/index.html'
 
 files {
     'html/index.html',
-    'html/style.css',
-    'html/reset.css',
-    'html/vue.js',
-    'html/swal2.js',
-    'html/profanity.js',
-    'html/translations.js',
-    'html/validation.js',
-    'html/app.js'
+    'html/**/*',
 }
 
 dependencies {

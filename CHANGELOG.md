@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- UI: `uq-multicharacter` now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, Vue 2 + Vuetify + SweetAlert2 + axios + Google Fonts / jsDelivr / cdnjs CDNs
+  replaced by bundled React, Barlow and Font Awesome 6 Free). The Lua side, its messages (`ui`, `setupCharacters`) and the callbacks the UI used (`setupCharacters`, `removeBlur`, `cDataPed`,
+  `selectCharacter`, `removeCharacter`, `createNewCharacter`) are unchanged: loading screen timing, slot / play / delete flow, the validation rules (name length, profanity list, date range)
+  and the translated gender value sent to Lua are the same. Differences: validation errors show in the form instead of a SweetAlert popup, the birth date uses the native date input
+  instead of the Vuetify picker, empty slots open the registration on click. Lua registers `closeUI` and `disconnectButton` but the old UI never called them either
 - UI: `uq-garages` now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, bundled Barlow instead of the Google Fonts CDN, no DOM-building script).
   The Lua side, the `VehicleList` message and the `closeGarage` / `takeOutVehicle` / `takeOutDepo` / `trackVehicle` callbacks are unchanged; the Drive / Out / Depot / Impound / `$price`
   button rules and the fuel / engine / body bars behave as before. The old `qbcore` logo is gone and the list has a close button next to Esc
