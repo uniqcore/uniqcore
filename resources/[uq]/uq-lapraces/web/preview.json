@@ -1,0 +1,27 @@
+{
+  "shots": [
+    {
+      "file": "preview.png",
+      "steps": [
+        { "after": 0, "message": { "action": "Update", "type": "race", "active": true,
+          "data": { "RaceName": "Vinewood Sprint", "CurrentCheckpoint": 4, "TotalCheckpoints": 9, "CurrentLap": 2, "TotalLaps": 3,
+                    "Time": 47, "BestLap": 92, "TotalTime": 139 }, "racedata": {} } }
+      ],
+      "wait": 600,
+      "selector": "#root > div",
+      "pad": 40
+    },
+    {
+      "file": "preview-theme.png",
+      "theme": { "brand": "#ff3b4e", "radius": 0.5, "condensed": true },
+      "steps": [
+        { "after": 0, "message": { "action": "Update", "type": "creator", "active": true,
+          "data": { "RaceName": "Vinewood Sprint", "Checkpoints": [1, 2, 3, 4, 5], "TireDistance": 9 },
+          "racedata": { "ClosestCheckpoint": 3 } } }
+      ],
+      "wait": 600,
+      "selector": "#root > div",
+      "pad": 40
+    }
+  ]
+}
