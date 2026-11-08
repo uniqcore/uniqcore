@@ -1,6 +1,16 @@
 # uq-vehiclesales
 Used Car Sale for UQ-Core Framework :blue_car:
 
+![uq-vehiclesales buy contract](preview.png)
+
+Sell contract with a custom theme (`/uitheme #ff3b4e 0.5`):
+
+![uq-vehiclesales sell contract with a custom theme](preview-theme.png)
+
+<sub>Previews are rendered in a headless browser from the committed build on a mock background (`python3 tools/ui-preview.py uq-vehiclesales`).</sub>
+
+Colors, radius and font come from `uq-ui` (`/uitheme`). The UI source is in `web/` (React + Vite + Tailwind on `ui/kit`), the build in `html/` is committed.
+
 # License
 
     QBCore Framework

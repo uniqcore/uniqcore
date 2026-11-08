@@ -1,0 +1,30 @@
+{
+  "shots": [
+    {
+      "file": "preview.png",
+      "steps": [
+        { "after": 0, "message": { "action": "buyVehicle", "showTakeBackOption": false,
+          "bizName": "Vehicle Sales Contract - Larry's Vehicle Sales",
+          "sellerData": { "firstname": "Mert", "lastname": "Aydin", "account": "UQ01B4821", "phone": "555-0142" },
+          "plate": "UQ 4821",
+          "vehicleData": { "desc": "Low mileage, fresh service, new tires. Clean title.", "price": 38500 } } }
+      ],
+      "wait": 600,
+      "selector": "#root > div > div",
+      "pad": 40
+    },
+    {
+      "file": "preview-theme.png",
+      "theme": { "brand": "#ff3b4e", "radius": 0.5, "condensed": true },
+      "steps": [
+        { "after": 0, "message": { "action": "sellVehicle", "showTakeBackOption": false,
+          "bizName": "Vehicle Sales Contract - Larry's Vehicle Sales",
+          "sellerData": { "firstname": "Mert", "lastname": "Aydin", "account": "UQ01B4821", "phone": "555-0142" },
+          "plate": "UQ 4821" } }
+      ],
+      "wait": 600,
+      "selector": "#root > div > div",
+      "pad": 40
+    }
+  ]
+}
