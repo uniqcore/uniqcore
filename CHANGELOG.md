@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- UI: `uq-core` notifications and draw text now have a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, bundled Barlow, Material Icons and Font Awesome Free instead of the Google Fonts / cdnjs CDNs).
+  The Lua side, the `notify` message, `DRAW_TEXT` / `CHANGE_TEXT` / `HIDE_TEXT` / `KEY_PRESSED` and the `getNotifyConfig` callback are unchanged: `UQCore.Config.Notify` still sets the position, progress bar and variants
+  (`icon` is a Material Icons name or a Font Awesome solid class), `length = 0` still stays on screen, text and caption still accept HTML. Differences: colors follow the theme (primary / error) instead of fixed Material colors,
+  a missing or partial notify config falls back to the defaults per field, and a new draw text event cancels the pending steps of the previous one (a `HIDE_TEXT` followed quickly by `DRAW_TEXT` used to hide the new text)
 - UI: `uq-taxijob` taxi meter now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, bundled Barlow, jQuery / jQuery UI / Google Fonts CDNs removed; `ui_page` is now `html/index.html`).
   The Lua side, the `openMeter` / `toggleMeter` / `updateMeter` / `resetMeter` messages and the `enableMeter` callback are unchanged: it is still a HUD without NUI focus, `toggleMeter` flips started / stopped and reports it,
   the state survives hiding the meter, price per mile comes from `Config.Meter.defaultPrice`. The old "Started / Stopped" button never had a click handler, so it is now a status badge
