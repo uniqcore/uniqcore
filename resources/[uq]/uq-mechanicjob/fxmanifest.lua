@@ -14,6 +14,7 @@ shared_scripts {
 }
 
 client_scripts {
+    '@uq-ui/shared/theme.lua',
     'client/*.lua',
 }
 
@@ -25,7 +26,8 @@ server_scripts {
 ui_page 'html/index.html'
 
 files {
-    'html/*',
+    'html/index.html',
+    'html/**/*',
     'carcols_gen9.meta',
     'carmodcols_gen9.meta'
 }

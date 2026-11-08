@@ -9,7 +9,7 @@ ui/
 resources/[uq]/
   uq-ui/            core theme resource (stores the theme, broadcasts changes)
   uq-progressbar/   first script built on the kit
-  uq-streetraces/, uq-menu/, uq-input/, uq-scoreboard/, uq-target/, uq-radialmenu/, uq-hud/, uq-loading/, uq-spawn/, uq-fuel/, uq-garages/, uq-banking/, uq-doorlock/, uq-vehiclesales/, uq-lapraces/, uq-multicharacter/   ported to the kit (preview images in their README)
+  uq-streetraces/, uq-menu/, uq-input/, uq-scoreboard/, uq-target/, uq-radialmenu/, uq-hud/, uq-loading/, uq-spawn/, uq-fuel/, uq-garages/, uq-banking/, uq-doorlock/, uq-vehiclesales/, uq-lapraces/, uq-mechanicjob/, uq-multicharacter/   ported to the kit (preview images in their README)
   uq-vehicleshop/   uses uq-menu / uq-input (no NUI of its own), preview images of its menus in the README
 ```
 
