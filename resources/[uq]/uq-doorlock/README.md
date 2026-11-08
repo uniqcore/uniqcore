@@ -9,6 +9,19 @@ This doorlock system is based on [nui_doorlock by thelindat](https://github.com/
 * [uq-input](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-input) - For Making New Doors
 * [uq-minigames](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-minigames) - For Lockpicking Doors
 
+## Preview
+
+![uq-doorlock locked](preview.png)
+
+With a custom theme (`/uitheme #ff3b4e 0.5`) and the config helper (`/newdoor`):
+
+![uq-doorlock with a custom theme](preview-theme.png)
+![uq-doorlock door config helper](preview-config.png)
+
+<sub>Previews are rendered in a headless browser from the committed build on a mock background (`python3 tools/ui-preview.py uq-doorlock`).</sub>
+
+Colors, radius and font come from `uq-ui` (`/uitheme`). The UI source is in `web/` (React + Vite + Tailwind on `ui/kit`), the build in `html/` is committed (the door sounds live in `web/public/sounds`).
+
 ## Features
 
 * Quick in-game door creation with /newdoor
