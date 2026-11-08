@@ -23,7 +23,7 @@ THEME = {'uq:getTheme', 'uq:theme'}
 SEND = re.compile(r'SendNUIMessage\s*\(\s*\{(.*?)\}\s*\)', re.S)
 ACTION_LIT = re.compile(r'\b(?:action|response)\s*=\s*[\'"]([^\'"]+)[\'"]')
 ACTION_ANY = re.compile(r'\b(?:action|response)\s*=\s*([^\s,}]+)')
-CALLBACK = re.compile(r'RegisterNUICallback\s*\(\s*[\'"]([^\'"]+)[\'"]')
+CALLBACK = re.compile(r'RegisterNUICallback\s*\(\s*[\'\"]([^\'\"]+)[\'\"]', re.I)
 LITERAL = re.compile(r'[\'"`]([^\'"`\n]+)[\'"`]')
 
 

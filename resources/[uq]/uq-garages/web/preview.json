@@ -1,0 +1,30 @@
+{
+  "shots": [
+    {
+      "file": "preview.png",
+      "steps": [
+        { "after": 0, "message": { "action": "VehicleList", "garageLabel": "Legion Square", "vehicles": [
+          { "vehicle": "sultan", "vehicleLabel": "Sultan RS", "plate": "UQ 4821", "state": 1, "fuel": 82, "engine": 940, "body": 880, "distance": 12450, "type": "public", "index": "legion", "depotPrice": 0, "balance": 0 },
+          { "vehicle": "bati", "vehicleLabel": "Bati 801", "plate": "UQ 1093", "state": 0, "fuel": 45, "engine": 600, "body": 700, "distance": 3210, "type": "public", "index": "legion", "depotPrice": 0, "balance": 4200 },
+          { "vehicle": "kuruma", "vehicleLabel": "Kuruma", "plate": "UQ 7712", "state": 1, "fuel": 18, "engine": 400, "body": 300, "distance": 90210, "type": "depot", "index": "legion", "depotPrice": 250, "balance": 0 }
+        ] } }
+      ],
+      "wait": 600,
+      "selector": "#root > div",
+      "pad": 40
+    },
+    {
+      "file": "preview-theme.png",
+      "theme": { "brand": "#ff3b4e", "radius": 0.5, "condensed": true },
+      "steps": [
+        { "after": 0, "message": { "action": "VehicleList", "garageLabel": "Impound Lot", "vehicles": [
+          { "vehicle": "adder", "vehicleLabel": "Adder", "plate": "UQ 0001", "state": 2, "fuel": 100, "engine": 1000, "body": 950, "distance": 480, "type": "depot", "index": "impound", "depotPrice": 0, "balance": 0 },
+          { "vehicle": "kuruma", "vehicleLabel": "Kuruma", "plate": "UQ 7712", "state": 1, "fuel": 18, "engine": 400, "body": 300, "distance": 90210, "type": "depot", "index": "impound", "depotPrice": 250, "balance": 1800 }
+        ] } }
+      ],
+      "wait": 600,
+      "selector": "#root > div",
+      "pad": 40
+    }
+  ]
+}
