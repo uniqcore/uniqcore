@@ -1,5 +1,16 @@
 # uq-menu
-Menu System for the UQCore Framework
+Menu System for the UQCore Framework. Drop-in replacement for `qb-menu` (same exports, it also `provide`s `qb-menu`).
+
+![uq-menu](preview.png)
+
+With a custom theme (`/uitheme #ff3b4e 0.5`):
+
+![uq-menu with a custom theme](preview-theme.png)
+
+<sub>Previews are rendered in a headless browser from the committed build on a mock background (`python3 tools/ui-preview.py uq-menu`). In game the menu sits on top of the game view.</sub>
+
+Colors, radius and font come from `uq-ui` (`/uitheme`). `icon` accepts an image URL / `nui://` path or a Font Awesome class (`fas fa-car`), both bundled (no CDN).
+`image` shows a preview next to the menu while the item is hovered. `header` and `txt` accept `<b>`, `<i>` and `<br>`; any other markup is escaped.
 
 This is a modified version of **[NH Context](https://forum.cfx.re/t/no-longer-supported-standalone-nerohiro-s-context-menu-dynamic-event-firing-menu/2564083)** by **[NeroHiro](https://github.com/nerohiro)**
 
@@ -97,3 +108,7 @@ end)
 
     You should have received a copy of the GNU General Public License
     along with this program.  If not, see <https://www.gnu.org/licenses/>
+
+## NUI development
+Shared tokens, hooks and theme come from `ui/kit` (see [docs/UI.md](../../../docs/UI.md)).
+`cd web && npm i && npm run dev` (browser demo), `npm run build` writes `../html` (committed, no build step on the server).

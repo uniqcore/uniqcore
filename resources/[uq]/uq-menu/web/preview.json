@@ -1,0 +1,34 @@
+{
+  "shots": [
+    {
+      "file": "preview.png",
+      "steps": [
+        { "after": 0, "message": { "action": "OPEN_MENU", "data": [
+          { "header": "Mechanic Shop", "txt": "Pick a service", "isMenuHeader": true },
+          { "header": "Repair engine", "txt": "Restores engine health", "icon": "fas fa-wrench" },
+          { "header": "Paint job", "txt": "Respray the whole vehicle", "icon": "fas fa-fill-drip" },
+          { "header": "Tow vehicle", "txt": "No tow truck available", "icon": "fas fa-truck-pickup", "disabled": true },
+          { "header": "Close", "icon": "fas fa-xmark" }
+        ] } }
+      ],
+      "wait": 600,
+      "selector": "#root > div",
+      "pad": 40
+    },
+    {
+      "file": "preview-theme.png",
+      "theme": { "brand": "#ff3b4e", "radius": 0.5, "condensed": true },
+      "steps": [
+        { "after": 0, "message": { "action": "OPEN_MENU", "data": [
+          { "header": "Garage", "txt": "Your vehicles", "isMenuHeader": true },
+          { "header": "Sultan RS", "txt": "Plate: UQ 4821 | In garage", "icon": "fas fa-car" },
+          { "header": "Bati 801", "txt": "Plate: UQ 1093 | Out", "icon": "fas fa-motorcycle", "disabled": true },
+          { "header": "Close", "icon": "fas fa-xmark" }
+        ] } }
+      ],
+      "wait": 600,
+      "selector": "#root > div",
+      "pad": 40
+    }
+  ]
+}
