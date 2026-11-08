@@ -14,13 +14,11 @@ Status meaning:
 | Where | What | License | Status |
 |---|---|---|---|
 | `uq-vehiclesales/html/vue.min.js` | Vue.js v2.6.14 | MIT (Evan You) | Verified (header) |
-| `uq-policejob/html/vue.min.js` | Vue.js v2.5.13 | MIT (Evan You) | Verified (header) |
 | `uq-multicharacter/html/vue.js` | Vue.js v2.7.14 | MIT (Evan You) | Verified (header) |
 | `uq-spawn/html/vue.js` | Vue.js v2.7.8 | MIT (Evan You) | Verified (header) |
 | `uq-progressbar/html/*.woff*` | Barlow / Barlow Condensed fonts | SIL Open Font License 1.1 | Verified; keep the OFL text with the fonts |
 | `uq-radialmenu/html/js/RadialMenu.js` | Radial menu implementation | no header in the file | Check before public release |
 | `uq-menu` | Modified version of NH Context by NeroHiro (named in its README) | original terms not in the repo | Check before public release |
-| `uq-policejob/html/vcr-ocd.ttf` | VCR-style font | not stated | Check before public release |
 
 ## Game-derived and map assets
 
@@ -41,7 +39,7 @@ Status meaning:
 | `uq-loading/assets/images/*` | Loading screen images | Check before public release |
 | `uq-doorlock/html/sounds/*.ogg`, `uq-minigames/html/sounds/*.ogg` | Sound effects | Check before public release: source not recorded |
 | `uq-phone/html/img/apps/whatsapp-chat*.png`, `bank-logo.png` | App icons | WhatsApp is a trademark; replace with original artwork |
-| `uq-phone/html/img/backgrounds/*`, `uq-radio/html/img/*`, `uq-hotdogjob/html/icon.png`, `uq-policejob/html/fingerprint.png` | Images | Check before public release: source not recorded |
+| `uq-phone/html/img/backgrounds/*`, `uq-hotdogjob/web/src/assets/hotdog.png` (resized copy of the old `html/icon.png`) | Images | Check before public release: source not recorded |
 
 ## How to clear an item
 

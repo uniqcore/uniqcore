@@ -1,0 +1,43 @@
+{
+  "shots": [
+    {
+      "file": "preview-fingerprint.png",
+      "steps": [
+        { "after": 0, "message": { "type": "fingerprintOpen" } },
+        { "after": 150, "message": { "type": "updateFingerprintId", "fingerprintId": "QWE1234567" } }
+      ],
+      "wait": 500,
+      "selector": "[data-ui='fingerprint']",
+      "pad": 40
+    },
+    {
+      "file": "preview-fingerprint-theme.png",
+      "theme": { "brand": "#ff3b4e", "radius": 0.5, "condensed": true },
+      "steps": [
+        { "after": 0, "message": { "type": "fingerprintOpen" } }
+      ],
+      "wait": 500,
+      "selector": "[data-ui='fingerprint']",
+      "pad": 40
+    },
+    {
+      "file": "preview-camera.png",
+      "steps": [
+        { "after": 0, "message": { "type": "enablecam", "label": "Pacific Standard Bank", "id": 3, "connected": true, "time": "16:27" } }
+      ],
+      "wait": 400,
+      "selector": "[data-ui='camera']",
+      "pad": 0
+    },
+    {
+      "file": "preview-heli.png",
+      "steps": [
+        { "after": 0, "message": { "type": "heliopen" } },
+        { "after": 100, "message": { "type": "heliupdateinfo", "model": "Cosagnetti", "plate": "01AGB123", "speed": 142, "street": "Spanish Ave | Lagunas Pl" } }
+      ],
+      "wait": 400,
+      "selector": "[data-ui='heli']",
+      "pad": 0
+    }
+  ]
+}
