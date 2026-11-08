@@ -1,6 +1,17 @@
 # uq-hotdogjob
 Hot Dog Job For UQ-Core
 
+## Preview
+![uq-hotdogjob](preview.png)
+
+With a custom theme (`/uitheme #ff3b4e 0.5`):
+
+![uq-hotdogjob with a custom theme](preview-theme.png)
+
+<sub>Previews are rendered in a headless browser from the committed build on a mock background (`python3 tools/ui-preview.py uq-hotdogjob`).</sub>
+
+Colors, radius and font come from `uq-ui` (`/uitheme`). The UI source is in `web/` (React + Vite + Tailwind on `ui/kit`), the build in `html/` is committed.
+
 # License
 
     QBCore Framework

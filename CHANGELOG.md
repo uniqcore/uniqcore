@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- UI: `uq-hotdogjob` stock panel now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, bundled Barlow, jQuery / jQuery UI / Google Fonts CDNs removed, the 2 MB hotdog icon is bundled as a 192 px PNG; `ui_page` is now `html/index.html`).
+  The Lua side and its `UpdateUI` message (`IsActive`, `Stock`, `Level`, sent every second while the job is active) are unchanged: stock per quality (A / B / C) as `current / max` for the current level, level and xp, hidden with a fade when the job ends.
+  Differences: the panel keeps its last values while it fades out, a level without a max entry shows `?` instead of `undefined`, and the labels (Stock, Level) are English only, as before
 - UI: `uq-radio` now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, bundled Barlow, jQuery from `nui://game` and the radio PNG with invisible click areas replaced by real buttons and icons).
   The Lua side, its messages (`{ type = 'open' }` / `{ type = 'close' }`) and the callbacks (`joinRadio`, `leaveRadio`, `volumeUp`, `volumeDown`, `increaseradiochannel`, `decreaseradiochannel`, `poweredOff`, `escape`) are unchanged:
   Enter joins, Esc closes, the panel slides up from the bottom right and back down, the channel field follows the channel Lua answers with after a join / next / previous. Differences:

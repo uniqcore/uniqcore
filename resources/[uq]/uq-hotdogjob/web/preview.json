@@ -1,0 +1,47 @@
+{
+  "shots": [
+    {
+      "file": "preview.png",
+      "steps": [
+        {
+          "after": 0,
+          "message": {
+            "action": "UpdateUI",
+            "IsActive": true,
+            "Stock": {
+              "exotic": { "Current": 4, "Max": [15, 30, 45, 60] },
+              "rare": { "Current": 9, "Max": [15, 30, 45, 60] },
+              "common": { "Current": 15, "Max": [15, 30, 45, 60] }
+            },
+            "Level": { "lvl": 2, "rep": 340 }
+          }
+        }
+      ],
+      "wait": 600,
+      "selector": "#root > div",
+      "pad": 40
+    },
+    {
+      "file": "preview-theme.png",
+      "theme": { "brand": "#ff3b4e", "radius": 0.5, "condensed": true },
+      "steps": [
+        {
+          "after": 0,
+          "message": {
+            "action": "UpdateUI",
+            "IsActive": true,
+            "Stock": {
+              "exotic": { "Current": 12, "Max": [15, 30, 45, 60] },
+              "rare": { "Current": 0, "Max": [15, 30, 45, 60] },
+              "common": { "Current": 30, "Max": [15, 30, 45, 60] }
+            },
+            "Level": { "lvl": 2, "rep": 340 }
+          }
+        }
+      ],
+      "wait": 600,
+      "selector": "#root > div",
+      "pad": 40
+    }
+  ]
+}
