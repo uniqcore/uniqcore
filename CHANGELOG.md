@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- UI: `uq-spawn` now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, Vue 2 + Vuetify + axios + Google Fonts / jsDelivr / cdnjs CDNs replaced by
+  bundled React and Barlow). The Lua side, its messages (`showUi`, `setupLocations`, `setupAppartements`) and the `setCam` / `spawnplayer` / `chooseAppa` callbacks are unchanged.
+  Same behavior as before: no Esc / close, the confirm button appears once a spawn is selected and the camera preview is only requested for normal spawn points
 - UI: `uq-loading` now has a React + Vite + Tailwind NUI on `ui/kit` (Vue 3 + Quasar + jQuery + Google Fonts / Font Awesome Pro CDNs replaced by bundled React, Barlow and
   Font Awesome 6 Free, so the screen no longer needs internet access to the CDNs while the player downloads the server). Same cfx loadscreen events and progress counting,
   same image / video background switch, audio, tips, keybind pages and settings. Texts, keybinds and background are edited in `web/src/lib/content.ts`.

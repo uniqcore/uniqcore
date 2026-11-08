@@ -27,7 +27,15 @@ Spawn Selector for UQ-Core Framework :eagle:
 - [uq-garages](https://github.com/uniqcore/uniqcore/tree/main/resources/%5Buq%5D/uq-garages) - For house garages
 
 ## Screenshots
-![Spawn selector](https://i.imgur.com/nz0mPGe.png)
+![uq-spawn](preview.png)
+
+New character (apartment choice) with a custom theme (`/uitheme #ff3b4e 0.5`):
+
+![uq-spawn with a custom theme](preview-theme.png)
+
+<sub>Previews are rendered in a headless browser from the committed build on a mock background (`python3 tools/ui-preview.py uq-spawn`). In game the panel sits on top of the spawn camera.</sub>
+
+Colors, radius and font come from `uq-ui` (`/uitheme`). The UI source is in `web/` (React + Vite + Tailwind on `ui/kit`), the build in `html/` is committed.
 
 ## Features
 - Ability to select spawn after selecting the character
