@@ -6,7 +6,7 @@ author 'Kakarot'
 description 'Allows players to sell hotdogs to npcs for money'
 version '1.5.0'
 
-ui_page 'html/ui.html'
+ui_page 'html/index.html'
 
 shared_scripts {
     '@uq-core/shared/locale.lua',
@@ -16,6 +16,7 @@ shared_scripts {
 }
 
 client_scripts {
+    '@uq-ui/shared/theme.lua',
     '@PolyZone/client.lua',
     '@PolyZone/BoxZone.lua',
     '@PolyZone/EntityZone.lua',
@@ -25,8 +26,6 @@ client_scripts {
 server_script 'server.lua'
 
 files {
-    'html/ui.html',
-    'html/ui.css',
-    'html/ui.js',
-    'html/icon.png',
+    'html/index.html',
+    'html/**/*',
 }
