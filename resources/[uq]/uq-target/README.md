@@ -2,6 +2,21 @@
 
 uq-target is a targeting solution that allows interaction with any predefined entity, model, entity type or polyzone. While activated you can easily and safely replace markers and distance checking, instead relying on intuitive design to improve player experiences and optimize interaction.
 
+![uq-target](preview.png)
+
+With a custom theme (`/uitheme #ff3b4e 0.5`):
+
+![uq-target with a custom theme](preview-theme.png)
+
+<sub>Previews are rendered in a headless browser from the committed build on a mock background (`python3 tools/ui-preview.py uq-target`). In game the eye sits at the center of the screen on top of the game view.</sub>
+
+The eye and the option list follow the `uq-ui` theme (`/uitheme`). Drop-in replacement for `qb-target` (it also `provide`s `qb-target`); the exports, options format and NUI callbacks are unchanged.
+Font Awesome (the `icon` / `targeticon` classes) is bundled, no CDN.
+
+## NUI development
+Shared tokens, hooks and theme come from `ui/kit` (see [docs/UI.md](../../../docs/UI.md)).
+`cd web && npm i && npm run dev` (browser demo), `npm run build` writes `../html` (committed, no build step on the server).
+
 ## Credits
 
 * Lots of credits goes to [qtarget](https://github.com/overextended/qtarget) for rewriting all of bt-target to make it more optimized and this resource is pretty much a fork of it.

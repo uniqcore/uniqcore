@@ -1,0 +1,30 @@
+{
+  "shots": [
+    {
+      "file": "preview.png",
+      "steps": [
+        { "after": 0, "message": { "response": "openTarget" } },
+        { "after": 100, "message": { "response": "foundTarget", "data": "fas fa-eye", "options": [
+          { "icon": "fas fa-gas-pump", "label": "Refuel vehicle" },
+          { "icon": "fas fa-key", "label": "Lock vehicle" },
+          { "icon": "fas fa-box-open", "label": "Open trunk" } ] } }
+      ],
+      "wait": 600,
+      "selector": "#root > div",
+      "pad": 60
+    },
+    {
+      "file": "preview-theme.png",
+      "theme": { "brand": "#ff3b4e", "radius": 0.5, "condensed": true },
+      "steps": [
+        { "after": 0, "message": { "response": "openTarget" } },
+        { "after": 100, "message": { "response": "foundTarget", "data": "fas fa-hand", "options": [
+          { "icon": "fas fa-hand-holding-dollar", "label": "Sell items" },
+          { "icon": "fas fa-comments", "label": "Talk" } ] } }
+      ],
+      "wait": 600,
+      "selector": "#root > div",
+      "pad": 60
+    }
+  ]
+}
