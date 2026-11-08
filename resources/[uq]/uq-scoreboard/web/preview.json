@@ -1,0 +1,33 @@
+{
+  "shots": [
+    {
+      "file": "preview.png",
+      "steps": [
+        { "after": 0, "message": { "action": "open", "players": 23, "maxPlayers": 48, "currentCops": 3, "requiredCops": {
+          "storerobbery": { "minimumPolice": 1, "busy": false, "label": "Store Robbery" },
+          "bankrobbery": { "minimumPolice": 3, "busy": true, "label": "Bank Robbery" },
+          "jewellery": { "minimumPolice": 2, "busy": false, "label": "Jewelery" },
+          "pacific": { "minimumPolice": 5, "busy": false, "label": "Pacific Bank" },
+          "paleto": { "minimumPolice": 4, "busy": false, "label": "Paleto Bay Bank" } } } }
+      ],
+      "wait": 600,
+      "selector": "#root > div",
+      "pad": 40
+    },
+    {
+      "file": "preview-theme.png",
+      "theme": { "brand": "#ff3b4e", "radius": 0.5, "condensed": true },
+      "steps": [
+        { "after": 0, "message": { "action": "open", "players": 41, "maxPlayers": 48, "currentCops": 6, "requiredCops": {
+          "storerobbery": { "minimumPolice": 1, "busy": false, "label": "Store Robbery" },
+          "bankrobbery": { "minimumPolice": 3, "busy": false, "label": "Bank Robbery" },
+          "jewellery": { "minimumPolice": 2, "busy": false, "label": "Jewelery" },
+          "pacific": { "minimumPolice": 5, "busy": true, "label": "Pacific Bank" },
+          "paleto": { "minimumPolice": 7, "busy": false, "label": "Paleto Bay Bank" } } } }
+      ],
+      "wait": 600,
+      "selector": "#root > div",
+      "pad": 40
+    }
+  ]
+}
