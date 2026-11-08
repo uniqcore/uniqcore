@@ -1,0 +1,23 @@
+{
+  "shots": [
+    {
+      "file": "preview.png",
+      "steps": [
+        { "after": 0, "message": { "type": "open" } }
+      ],
+      "wait": 700,
+      "selector": "#root > div",
+      "pad": 40
+    },
+    {
+      "file": "preview-theme.png",
+      "theme": { "brand": "#ff3b4e", "radius": 0.5, "condensed": true },
+      "steps": [
+        { "after": 0, "message": { "type": "open" } }
+      ],
+      "wait": 700,
+      "selector": "#root > div",
+      "pad": 40
+    }
+  ]
+}

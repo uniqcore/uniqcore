@@ -1,6 +1,12 @@
 # Changelog
 
 ## Unreleased
+- UI: `uq-radio` now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, bundled Barlow, jQuery from `nui://game` and the radio PNG with invisible click areas replaced by real buttons and icons).
+  The Lua side, its messages (`{ type = 'open' }` / `{ type = 'close' }`) and the callbacks (`joinRadio`, `leaveRadio`, `volumeUp`, `volumeDown`, `increaseradiochannel`, `decreaseradiochannel`, `poweredOff`, `escape`) are unchanged:
+  Enter joins, Esc closes, the panel slides up from the bottom right and back down, the channel field follows the channel Lua answers with after a join / next / previous. Differences:
+  the join button is disabled and Enter does nothing while the channel field is empty (the old UI sent it and `joinRadio` raised a Lua error in `Round(nil)`), the field takes focus when the radio opens,
+  and the labels (Radio, Channel, Volume, Join, Leave) are English only for now
+- `tools/check-nui-contract.py`: Lua messages tagged with `type = '...'` (legacy qb-radio style) are checked too, when the message has no `action` / `response`
 - UI: `uq-core` notifications and draw text now have a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, bundled Barlow, Material Icons and Font Awesome Free instead of the Google Fonts / cdnjs CDNs).
   The Lua side, the `notify` message, `DRAW_TEXT` / `CHANGE_TEXT` / `HIDE_TEXT` / `KEY_PRESSED` and the `getNotifyConfig` callback are unchanged: `UQCore.Config.Notify` still sets the position, progress bar and variants
   (`icon` is a Material Icons name or a Font Awesome solid class), `length = 0` still stays on screen, text and caption still accept HTML. Differences: colors follow the theme (primary / error) instead of fixed Material colors,

@@ -1,6 +1,9 @@
 # uq-radio
 Radio Script With UI
 
+The UI is a React + Vite + Tailwind NUI on the UniqCore UI kit (`ui/kit`): colors, radius and font come from `uq-ui` (`/uitheme`).
+The source is in `web/`, the build in `html/` is committed (servers do not run npm). Preview images: `python3 tools/ui-preview.py uq-radio`.
+
 # License
 
     QBCore Framework

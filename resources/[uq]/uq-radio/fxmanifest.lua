@@ -13,18 +13,17 @@ shared_script {
 }
 
 client_scripts {
+  '@uq-ui/shared/theme.lua',
   'client.lua',
 }
 
 server_script 'server.lua'
 
-ui_page('html/ui.html')
+ui_page 'html/index.html'
 
 files {
-  'html/ui.html',
-  'html/js/script.js',
-  'html/css/style.css',
-  'html/img/radio*.png'
+  'html/index.html',
+  'html/**/*',
 }
 
 dependency 'pma-voice'
