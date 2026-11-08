@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- UI: `uq-radialmenu` now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, no jQuery / jQuery UI / Google Fonts CDNs, the 1.1 MB
+  inline Font Awesome 5 icon table is replaced by the bundled Font Awesome 6 Free webfont). Sector layout, numbering, wheel / number-key / Backspace / Esc
+  behavior and the `closeRadial` / `selectItem` callbacks are unchanged, so `config.lua` and the Lua side need no changes. Item titles are plain text now
 - UI: `uq-target` now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`: the eye and the option list use the brand color, Barlow +
   Font Awesome are bundled instead of the Exo 2 / jsDelivr CDNs). The Lua side, its `response`-tagged messages and the NUI callbacks are unchanged.
   `ui/kit` got `useNuiResponse` (listen to messages tagged with `response` instead of `action`) and `debugData` accepts such messages;

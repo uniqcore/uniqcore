@@ -2,7 +2,7 @@ fx_version 'cerulean'
 provide 'qb-radialmenu'
 game 'gta5'
 lua54 'yes'
-author 'Kakarot'
+author 'uniqers'
 description 'Allows players quick access to a menu for various actions'
 version '1.5.0'
 
@@ -16,6 +16,7 @@ shared_scripts {
 }
 
 client_scripts {
+    '@uq-ui/shared/theme.lua',
     'client/main.lua',
     'client/clothing.lua',
     'client/trunk.lua',
@@ -29,7 +30,5 @@ server_scripts {
 
 files {
     'html/index.html',
-    'html/css/main.css',
-    'html/js/main.js',
-    'html/js/RadialMenu.js',
+    'html/**/*',
 }

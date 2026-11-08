@@ -1,8 +1,25 @@
 # uq-radialmenu
 Radial Menu Used With UQ-Core :arrows_counterclockwise:
 
-**Now using FontAwesome Icons!**
-To change icons get the name from [FontAwesome](https://fontawesome.com/v5.0/icons?d=gallery&p=2&s=brands,light,regular,solid&m=free) (v5) and use the icon's name in the config.lua for the icon (no `fa-` or `#` just the name like `arrow-right`)
+![uq-radialmenu](preview.png)
+
+With a custom theme (`/uitheme #ff3b4e 0.5`):
+
+![uq-radialmenu with a custom theme](preview-theme.png)
+
+<sub>Previews are rendered in a headless browser from the committed build on a mock background (`python3 tools/ui-preview.py uq-radialmenu`). In game the menu sits on top of the game view. The hovered sector is drawn in the brand color.</sub>
+
+Drop-in replacement for `qb-radialmenu` (it also `provide`s `qb-radialmenu`); `config.lua`, the exports and the NUI callbacks are unchanged.
+
+**Icons** are Font Awesome (bundled, no CDN). Use the icon's name in `config.lua` (no `fa-` or `#`, just the name like `arrow-right`).
+The bundled set is Font Awesome 6 Free; the old v5 names keep working through its aliases and an unknown name is shown as a question mark.
+
+**Controls:** mouse (hover + click), mouse wheel changes the selection, keys `1`-`9` pick an item, `Backspace` or the center goes back one level, `Esc` closes the menu.
+Colors, radius and font come from `uq-ui` (`/uitheme`).
+
+## NUI development
+Shared tokens, hooks and theme come from `ui/kit` (see [docs/UI.md](../../../docs/UI.md)).
+`cd web && npm i && npm run dev` (browser demo), `npm run build` writes `../html` (committed, no build step on the server).
 
 # License
 

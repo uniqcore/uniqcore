@@ -1,0 +1,35 @@
+{
+  "shots": [
+    {
+      "file": "preview.png",
+      "steps": [
+        { "after": 0, "message": { "action": "ui", "radial": true, "toggle": false, "keybind": "F1", "items": [
+          { "id": "citizen", "title": "Citizen", "icon": "user", "items": [ { "id": "a", "title": "A", "icon": "car", "shouldClose": true } ] },
+          { "id": "vehicle", "title": "Vehicle", "icon": "car", "items": [ { "id": "b", "title": "B", "icon": "car", "shouldClose": true } ] },
+          { "id": "job", "title": "Job", "icon": "briefcase", "shouldClose": true },
+          { "id": "ems", "title": "Emergency", "icon": "truck-medical", "shouldClose": true },
+          { "id": "hands", "title": "Interaction", "icon": "hand", "shouldClose": true },
+          { "id": "clothing", "title": "Clothing", "icon": "shirt", "shouldClose": true }
+        ] } }
+      ],
+      "wait": 600,
+      "selector": "#root > div",
+      "pad": 70
+    },
+    {
+      "file": "preview-theme.png",
+      "theme": { "brand": "#ff3b4e", "radius": 0.5, "condensed": true },
+      "steps": [
+        { "after": 0, "message": { "action": "ui", "radial": true, "toggle": false, "keybind": "F1", "items": [
+          { "id": "doors", "title": "Doors", "icon": "door-open", "shouldClose": true },
+          { "id": "engine", "title": "Engine", "icon": "key", "shouldClose": true },
+          { "id": "seats", "title": "Seats", "icon": "chair", "shouldClose": true },
+          { "id": "extras", "title": "Extras", "icon": "wrench", "shouldClose": true }
+        ] } }
+      ],
+      "wait": 600,
+      "selector": "#root > div",
+      "pad": 70
+    }
+  ]
+}
