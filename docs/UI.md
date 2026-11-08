@@ -9,7 +9,7 @@ ui/
 resources/[uq]/
   uq-ui/            core theme resource (stores the theme, broadcasts changes)
   uq-progressbar/   first script built on the kit
-  uq-streetraces/, uq-menu/, uq-input/, uq-scoreboard/, uq-target/, uq-radialmenu/, uq-hud/, uq-loading/, uq-spawn/, uq-fuel/, uq-garages/, uq-banking/, uq-doorlock/, uq-vehiclesales/, uq-lapraces/, uq-mechanicjob/, uq-bankrobbery/, uq-storerobbery/, uq-taxijob/, uq-core/ (notifications, draw text), uq-multicharacter/, uq-radio/, uq-hotdogjob/   ported to the kit (preview images in their README)
+  uq-streetraces/, uq-menu/, uq-input/, uq-scoreboard/, uq-target/, uq-radialmenu/, uq-hud/, uq-loading/, uq-spawn/, uq-fuel/, uq-garages/, uq-banking/, uq-doorlock/, uq-vehiclesales/, uq-lapraces/, uq-mechanicjob/, uq-bankrobbery/, uq-storerobbery/, uq-taxijob/, uq-core/ (notifications, draw text), uq-multicharacter/, uq-radio/, uq-hotdogjob/, uq-policejob/ (security cameras, helicopter camera HUD, fingerprint scanner)   ported to the kit (preview images in their README)
   uq-adminmenu/, uq-ambulancejob/   no visible UI: their NUI page is only a bridge (clipboard copy / Medal clip request), nothing to port
   uq-vehicleshop/   uses uq-menu / uq-input (no NUI of its own), preview images of its menus in the README
 ```
@@ -58,6 +58,7 @@ Keep the Lua side untouched: the callback names and message formats are the cont
 - Lua that sends `SendNUIMessage({ action = 'x', data = {...} })`: use `useNuiEvent('x', data => ...)`.
 - Lua that sends the fields next to the action (`SendNUIMessage({ action = 'x', racers = 3 })`): use `useNuiMessage('x', msg => ...)`.
 - Lua that tags the message with `response` instead of `action` (`SendNUIMessage({ response = 'x', data = ... })`, qb-target style): use `useNuiResponse('x', msg => ...)`.
+- Lua that tags the message with `type` instead (`SendNUIMessage({ type = 'x', ... })`, qb-radio / qb-policejob style): use `useNuiType('x', msg => ...)`.
 - `python3 tools/check-nui-contract.py <resource>` fails when a message or NUI callback of the Lua code has no counterpart in `web/src`.
 - Add `client_script '@uq-ui/shared/theme.lua'` to the manifest and call `useTheme()` once.
 

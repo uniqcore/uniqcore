@@ -76,7 +76,7 @@ def check(resource):
     # UI side: strings passed to useNuiEvent / useNuiMessage / fetchNui that Lua never uses
     used = set()
     for _, text in read_files(src, ('.ts', '.tsx')):
-        used.update(re.findall(r'(?:useNuiEvent|useNuiMessage|useNuiResponse)(?:<[^()]*>)?\(\s*[\'"]([^\'"]+)[\'"]', text))
+        used.update(re.findall(r'(?:useNuiEvent|useNuiMessage|useNuiResponse|useNuiType)(?:<[^()]*>)?\(\s*[\'"]([^\'"]+)[\'"]', text))
         used.update(re.findall(r'fetchNui(?:<[^()]*>)?\(\s*[\'"]([^\'"]+)[\'"]', text))
     for u in sorted(used - actions - callbacks - THEME):
         print(f'  warn    UI uses "{u}" but the Lua code of this resource never sends or registers it')

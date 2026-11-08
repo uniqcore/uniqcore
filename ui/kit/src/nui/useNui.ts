@@ -55,6 +55,26 @@ export function useNuiResponse<T extends { response: string } = { response: stri
   }, [response])
 }
 
+/**
+ * For legacy scripts whose Lua tags the message with `type` (qb-radio / qb-policejob style):
+ *   SendNUIMessage({ type = 'heliscan', scanvalue = 40 })
+ * The handler receives the whole message.
+ */
+export function useNuiType<T extends { type: string } = { type: string; [key: string]: any }>(
+  type: string,
+  handler: (message: T) => void,
+) {
+  const saved = useRef(handler)
+  useEffect(() => { saved.current = handler }, [handler])
+  useEffect(() => {
+    const listener = (e: MessageEvent<T>) => {
+      if (e.data?.type === type) saved.current(e.data)
+    }
+    window.addEventListener('message', listener)
+    return () => window.removeEventListener('message', listener)
+  }, [type])
+}
+
 /** Browser-only (npm run dev): fake NUI messages so you can build without the game. Flat messages work too (`action` or `response` tagged). */
 export function debugData(events: Array<{ action?: string; response?: string; data?: any; delay?: number; [key: string]: any }>) {
   if (!import.meta.env.DEV || (window as any).invokeNative) return
