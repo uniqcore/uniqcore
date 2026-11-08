@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- UI: `uq-fuel` now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, bundled Barlow instead of the system font stack, no DOM scripts).
+  The Lua side, its messages (`show`, `hide`, `setLanguage`) and the `close` / `refill` callbacks are unchanged; en / es / nl texts are kept. The tank gauge fills with
+  current + selected liters, liters and price stay linked, and both inputs are now clamped to the free capacity of the tank (the old UI only clamped to 100)
 - UI: `uq-spawn` now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, Vue 2 + Vuetify + axios + Google Fonts / jsDelivr / cdnjs CDNs replaced by
   bundled React and Barlow). The Lua side, its messages (`showUi`, `setupLocations`, `setupAppartements`) and the `setCam` / `spawnplayer` / `chooseAppa` callbacks are unchanged.
   Same behavior as before: no Esc / close, the confirm button appears once a spawn is selected and the camera preview is only requested for normal spawn points

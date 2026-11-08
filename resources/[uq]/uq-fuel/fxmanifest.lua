@@ -15,6 +15,7 @@ shared_scripts {
 }
 
 client_scripts {
+    '@uq-ui/shared/theme.lua',
     "client/exports.lua",
     "client/main.lua"
 }
@@ -25,9 +26,7 @@ server_scripts {
 
 files {
     "html/index.html",
-    "html/app.js",
-    "html/translations.js",
-    "html/style.css"
+    "html/**/*"
 }
 
 dependency 'uq-target'
