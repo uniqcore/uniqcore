@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- UI: `uq-garages` now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, bundled Barlow instead of the Google Fonts CDN, no DOM-building script).
+  The Lua side, the `VehicleList` message and the `closeGarage` / `takeOutVehicle` / `takeOutDepo` / `trackVehicle` callbacks are unchanged; the Drive / Out / Depot / Impound / `$price`
+  button rules and the fuel / engine / body bars behave as before. The old `qbcore` logo is gone and the list has a close button next to Esc
+- `tools/check-nui-contract.py` matches `RegisterNuiCallback` regardless of case (uq-fuel registers its callbacks that way and was reported as having none)
 - UI: `uq-fuel` now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, bundled Barlow instead of the system font stack, no DOM scripts).
   The Lua side, its messages (`show`, `hide`, `setLanguage`) and the `close` / `refill` callbacks are unchanged; en / es / nl texts are kept. The tank gauge fills with
   current + selected liters, liters and price stay linked, and both inputs are now clamped to the free capacity of the tank (the old UI only clamped to 100)
