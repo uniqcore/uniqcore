@@ -10,6 +10,7 @@ resources/[uq]/
   uq-ui/            core theme resource (stores the theme, broadcasts changes)
   uq-progressbar/   first script built on the kit
   uq-streetraces/, uq-menu/, uq-input/, uq-scoreboard/, uq-target/, uq-radialmenu/, uq-hud/, uq-loading/, uq-spawn/, uq-fuel/, uq-garages/, uq-banking/, uq-doorlock/, uq-vehiclesales/, uq-multicharacter/   ported to the kit (preview images in their README)
+  uq-vehicleshop/   uses uq-menu / uq-input (no NUI of its own), preview images of its menus in the README
 ```
 
 ## Theme (uq-ui)
@@ -62,7 +63,7 @@ Keep the Lua side untouched: the callback names and message formats are the cont
 ## Preview images
 
 Every ported resource gets preview images in its README. Describe the shots in `web/preview.json` (NUI messages to play, what to crop)
-and run `python3 tools/ui-preview.py <resource>`. It renders the committed build in headless Chrome on a mock background and writes the
+and run `python3 tools/ui-preview.py <resource>` (a shot can set `"ui": "uq-menu"` / `"uq-input"` to render another resource's build, for scripts that have no NUI of their own). It renders the committed build in headless Chrome on a mock background and writes the
 PNGs next to the README. Needs `pip install playwright` (the installed Chrome/Chromium is used, set `CHROME_PATH` if it is not found).
 Rebuild (`npm run build`) before re-rendering after a UI change.
 In `fxmanifest.lua`:

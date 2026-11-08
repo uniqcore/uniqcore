@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- UI: `uq-vehicleshop` README now has preview images of its real menus and dialogs (rendered from `uq-menu` / `uq-input`, which it uses and which are on `ui/kit`), replacing the old qb-vehicleshop screenshots. No code change
+- `tools/ui-preview.py`: a shot can set `"ui": "<resource>"` to render the build of another resource, for scripts that use `uq-menu` / `uq-input` and have no NUI of their own
 - UI: `uq-multicharacter` now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, Vue 2 + Vuetify + SweetAlert2 + axios + Google Fonts / jsDelivr / cdnjs CDNs
   replaced by bundled React, Barlow and Font Awesome 6 Free). The Lua side, its messages (`ui`, `setupCharacters`) and the callbacks the UI used (`setupCharacters`, `removeBlur`, `cDataPed`,
   `selectCharacter`, `removeCharacter`, `createNewCharacter`) are unchanged: loading screen timing, slot / play / delete flow, the validation rules (name length, profanity list, date range)
