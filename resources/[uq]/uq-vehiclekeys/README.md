@@ -1,8 +1,9 @@
 # uq-vehiclekeys
 Vehicle Keys System For UQ-Core
 
-# Vehicle Key NUI Preview
-[[Preview Here]](https://www.youtube.com/watch?v=7E9TXR3lXPI)
+# Key fob UI
+The key fob is a React + Vite + Tailwind NUI on the UniqCore UI kit (`web/` is the source, `html/` the committed build:
+`cd web && npm install && npm run build`). It follows the theme set in `uq-ui`. Four buttons: unlock, lock, trunk, engine. Esc closes it.
 
 # Exports
 

@@ -16,11 +16,9 @@ shared_scripts {
 client_script 'client.lua'
 server_script 'server.lua'
 
-ui_page 'NUI/index.html'
+ui_page 'html/index.html'
 
 files {
-    'NUI/index.html',
-    'NUI/style.css',
-    'NUI/script.js',
-    'NUI/images/*',
+    'html/index.html',
+    'html/**/*',
 }
