@@ -30,10 +30,7 @@ server_scripts {
 
 files {
     'html/index.html',
-    'html/reset.css',
-    'html/style.css',
-    'html/script.js',
-    'html/img/dynasty8-logo.png'
+    'html/**/*'
 }
 
 dependencies {
