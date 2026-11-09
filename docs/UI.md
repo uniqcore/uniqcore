@@ -9,7 +9,7 @@ ui/
 resources/[uq]/
   uq-ui/            core theme resource (stores the theme, broadcasts changes)
   uq-progressbar/   first script built on the kit
-  uq-streetraces/, uq-menu/, uq-input/, uq-scoreboard/, uq-target/, uq-radialmenu/, uq-hud/, uq-loading/, uq-spawn/, uq-fuel/, uq-garages/, uq-banking/, uq-doorlock/, uq-vehiclesales/, uq-lapraces/, uq-mechanicjob/, uq-bankrobbery/, uq-storerobbery/, uq-taxijob/, uq-core/ (notifications, draw text), uq-multicharacter/, uq-radio/, uq-hotdogjob/, uq-policejob/ (security cameras, helicopter camera HUD, fingerprint scanner), uq-vehiclekeys/   ported to the kit (preview images in their README)
+  uq-streetraces/, uq-menu/, uq-input/, uq-scoreboard/, uq-target/, uq-radialmenu/, uq-hud/, uq-loading/, uq-spawn/, uq-fuel/, uq-garages/, uq-banking/, uq-doorlock/, uq-vehiclesales/, uq-lapraces/, uq-mechanicjob/, uq-bankrobbery/, uq-storerobbery/, uq-taxijob/, uq-core/ (notifications, draw text), uq-multicharacter/, uq-radio/, uq-hotdogjob/, uq-policejob/ (security cameras, helicopter camera HUD, fingerprint scanner), uq-vehiclekeys/, uq-houses/ (contract, front door camera, decoration menu)   ported to the kit (preview images in their README)
   uq-adminmenu/, uq-ambulancejob/   no visible UI: their NUI page is only a bridge (clipboard copy / Medal clip request), nothing to port
   uq-vehicleshop/   uses uq-menu / uq-input (no NUI of its own), preview images of its menus in the README
 ```

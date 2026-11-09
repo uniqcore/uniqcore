@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- UI: `uq-houses` (purchase contract, front door camera overlay, decoration menu) now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, bundled Barlow, Bootstrap 4, jQuery, Popper and their CDNs removed; the logo is bundled; `ui_page` is still `html/index.html`).
+  The Lua side is unchanged: the messages `toggle` / `setupContract` / `frontcam` / `openObjects` / `closeUI` / `objectLoaded` / `buyOption` and all callbacks work as before (Enter places the object, F5 toggles the cursor, Esc leaves decoration mode).
+  Differences: Esc only closes the decoration menu while it is open, the buy button now also calls the `HasEnoughMoney` stub (it answers `ok`, the balance is still checked on the server), the contract is a themed panel, and the labels are English only
 - UI: `uq-vehiclekeys` key fob now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, bundled Barlow, jQuery from `nui://game` and the Font Awesome CDN removed; the key picture with invisible click areas is replaced by real buttons with icons; `ui_page` is now `html/index.html`, `NUI/` is gone).
   The callbacks `unlock` / `lock` / `trunk` / `engine` / `closui` are unchanged. The only Lua change: the open message is now `{ action = 'open' }` instead of `{ casemenue = 'open' }`. Differences: the fob is no longer draggable, and the labels (Unlock, Lock, Trunk, Engine) are English only
 - UI: `uq-policejob` now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, bundled Barlow; Bootstrap 4, jQuery, Popper, Vue 2, Google Fonts CDNs and the unused `tablet-frame.png`, `fingerprint.png` and `vcr-ocd.ttf` removed; `ui_page` is still `html/index.html`).

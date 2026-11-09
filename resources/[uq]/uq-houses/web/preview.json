@@ -1,0 +1,25 @@
+{
+  "shots": [
+    {
+      "file": "preview.png",
+      "steps": [
+        { "after": 0, "message": { "type": "toggle", "status": true } },
+        { "after": 50, "message": { "type": "setupContract", "firstname": "John", "lastname": "Doe", "street": "2044 Vinewood Hills", "houseprice": 250000, "brokerfee": 12500, "bankfee": 25000, "taxes": 15000, "totalprice": 302500 } }
+      ],
+      "wait": 600,
+      "selector": "#root > div > div",
+      "pad": 40
+    },
+    {
+      "file": "preview-decorate.png",
+      "steps": [
+        { "after": 0, "message": { "type": "openObjects", "furniture": { "seating": { "label": "Seating", "items": [{ "label": "Armchair", "object": "prop_chair_01a", "price": 450 }, { "label": "Sofa", "object": "prop_couch_01", "price": 1200 }] }, "tables": { "label": "Tables", "items": [] } } } }
+      ],
+      "click": "button:nth-of-type(1)",
+      "wait": 600,
+      "selector": "#root > div",
+      "pad": 0,
+      "scale": 1
+    }
+  ]
+}

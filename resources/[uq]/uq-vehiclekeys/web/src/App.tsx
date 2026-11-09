@@ -56,7 +56,7 @@ export default function App() {
             <button
               key={a.event}
               onClick={() => press(a.event)}
-              className="flex flex-col items-center gap-2 rounded-uq bg-g6 px-4 py-5 text-paper transition-colors hover:bg-brand hover:text-g9"
+              className="flex flex-col items-center gap-2 rounded-uq bg-g6 px-4 py-5 text-paper transition-colors hover:bg-brand hover:text-on"
             >
               <Icon d={a.icon} />
               <span className="lbl">{a.label}</span>
