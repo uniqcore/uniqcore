@@ -308,7 +308,7 @@ end)
 -----------------------
 function OpenMenu()
     TriggerServerEvent('InteractSound_SV:PlayWithinDistance', 0.5, 'key', 0.3)
-    SendNUIMessage({ casemenue = 'open' })
+    SendNUIMessage({ action = 'open' })
     SetNuiFocus(true, true)
 end
 

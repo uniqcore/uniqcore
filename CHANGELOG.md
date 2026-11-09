@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- UI: `uq-vehiclekeys` key fob now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, bundled Barlow, jQuery from `nui://game` and the Font Awesome CDN removed; the key picture with invisible click areas is replaced by real buttons with icons; `ui_page` is now `html/index.html`, `NUI/` is gone).
+  The callbacks `unlock` / `lock` / `trunk` / `engine` / `closui` are unchanged. The only Lua change: the open message is now `{ action = 'open' }` instead of `{ casemenue = 'open' }`. Differences: the fob is no longer draggable, and the labels (Unlock, Lock, Trunk, Engine) are English only
 - UI: `uq-policejob` now has a React + Vite + Tailwind NUI on `ui/kit` (theme from `uq-ui`, bundled Barlow; Bootstrap 4, jQuery, Popper, Vue 2, Google Fonts CDNs and the unused `tablet-frame.png`, `fingerprint.png` and `vcr-ocd.ttf` removed; `ui_page` is still `html/index.html`).
   The Lua side is unchanged: the messages `enablecam` / `disablecam` (security cameras), `heliopen` / `heliclose` / `heliscan` / `heliupdateinfo` / `disablescan` (helicopter camera HUD), `fingerprintOpen` / `updateFingerprintId` and the callbacks `closeFingerprint` / `doFingerScan` work as before.
   `updatecam`, `updatecamtime` and `fingerprintClose` are still handled although nothing in Lua sends them. Camera and helicopter overlays keep their old layout, texts and colors (fixed, they do not follow the theme). Differences:
